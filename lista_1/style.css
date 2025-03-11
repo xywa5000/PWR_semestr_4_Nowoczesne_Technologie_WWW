@@ -10,7 +10,7 @@
 body {
     display: flex;
     flex-direction: column;
-    min-height: 100vh; /* Ustawienie wysokości na pełny ekran */
+    min-height: 100vh;
 }
 
 /* Header */
@@ -25,7 +25,7 @@ header {
 /* Kontener główny */
 .container {
     display: flex;
-    flex: 1; /* Rozciąga się, aby wypełnić wolne miejsce */
+    flex: 1;
 }
 
 /* Nawigacja (menu boczne) */
@@ -35,13 +35,73 @@ nav {
     padding: 20px;
 }
 
+/* Lista menu */
+nav ul {
+    list-style: none;
+}
+
+/* Pojedyncze opcje menu */
+nav ul li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3); /* Separator */
+    padding: 10px 0;
+    position: relative;
+}
+
+/* Ostatnia opcja bez separatora */
+nav ul li:last-child {
+    border-bottom: none;
+}
+
+/* Linki w menu */
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    display: block;
+    padding: 8px 15px;
+    transition: background 0.3s ease;
+}
+
+/* Efekt hover dla linków */
+nav ul li a:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Podmenu */
+.submenu {
+    display: none;
+    position: absolute;
+    left: 100%;
+    top: 0;
+    background: #555;
+    width: 180px;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Elementy podmenu */
+.submenu li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 5px 0;
+}
+
+.submenu li:last-child {
+    border-bottom: none;
+}
+
+/* Linki w podmenu */
+.submenu li a {
+    padding: 8px 15px;
+}
+
+/* Pokazanie podmenu przy najechaniu */
+.dropdown:hover .submenu {
+    display: block;
+}
+
 /* Główna zawartość */
 main {
-    flex-grow: 1; /* Rozciąga się na całą dostępną przestrzeń */
+    flex-grow: 1;
     padding: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center; /* Wyrównanie treści w pionie */
 }
 
 /* Sekcja "O mnie" */
@@ -62,3 +122,39 @@ footer {
     padding: 10px 0;
     width: 100%;
 }
+
+/* Tryb mobilny */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    nav {
+        width: 100%;  /* Menu zajmuje całą szerokość ekranu */
+        text-align: center;
+        padding: 10px 0;
+    }
+
+    nav ul {
+        display: block; /* Zmiana układu na pionowy */
+        padding: 0;
+    }
+
+    nav ul li {
+        display: block; /* Każda opcja menu zajmuje pełną szerokość */
+        text-align: center;
+        margin: 5px 0;
+    }
+
+    .submenu {
+        position: static;
+        display: none;
+        background: #666;
+        width: 100%;
+    }
+
+    .dropdown:hover .submenu {
+        display: block;
+    }
+}
+
