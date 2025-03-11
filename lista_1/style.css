@@ -1,0 +1,64 @@
+/* Resetowanie domyślnych stylów */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Układ strony */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Ustawienie wysokości na pełny ekran */
+}
+
+/* Header */
+header {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    width: 100%;
+}
+
+/* Kontener główny */
+.container {
+    display: flex;
+    flex: 1; /* Rozciąga się, aby wypełnić wolne miejsce */
+}
+
+/* Nawigacja (menu boczne) */
+nav {
+    width: 250px;
+    background: #444;
+    padding: 20px;
+}
+
+/* Główna zawartość */
+main {
+    flex-grow: 1; /* Rozciąga się na całą dostępną przestrzeń */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Wyrównanie treści w pionie */
+}
+
+/* Sekcja "O mnie" */
+.about img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto 15px;
+    border: 3px solid #333;
+}
+
+/* Stopka */
+footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    width: 100%;
+}
