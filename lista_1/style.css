@@ -22,32 +22,36 @@ header {
     width: 100%;
 }
 
-/* Kontener główny */
+/* Kontener główny - domyślnie kolumna dla mobile */
 .container {
     display: flex;
+    flex-direction: column;
     flex: 1;
 }
 
-/* Nawigacja (menu boczne) */
+/* Nawigacja - menu pełnej szerokości w trybie mobile */
 nav {
-    width: 250px;
+    width: 100%;
     background: #444;
-    padding: 20px;
+    text-align: center;
+    padding: 10px 0;
 }
 
 /* Lista menu */
 nav ul {
     list-style: none;
+    display: block;
+    padding: 0;
 }
 
 /* Pojedyncze opcje menu */
 nav ul li {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.3); /* Separator */
+    display: block;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
     padding: 10px 0;
     position: relative;
 }
 
-/* Ostatnia opcja bez separatora */
 nav ul li:last-child {
     border-bottom: none;
 }
@@ -62,7 +66,6 @@ nav ul li a {
     transition: background 0.3s ease;
 }
 
-/* Efekt hover dla linków */
 nav ul li a:hover {
     background: rgba(255, 255, 255, 0.2);
 }
@@ -70,15 +73,11 @@ nav ul li a:hover {
 /* Podmenu */
 .submenu {
     display: none;
-    position: absolute;
-    left: 100%;
-    top: 0;
-    background: #555;
-    width: 180px;
-    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    background: #666;
+    width: 100%;
+    position: static;
 }
 
-/* Elementy podmenu */
 .submenu li {
     border-bottom: 1px solid rgba(255, 255, 255, 0.3);
     padding: 5px 0;
@@ -88,12 +87,10 @@ nav ul li a:hover {
     border-bottom: none;
 }
 
-/* Linki w podmenu */
 .submenu li a {
     padding: 8px 15px;
 }
 
-/* Pokazanie podmenu przy najechaniu */
 .dropdown:hover .submenu {
     display: block;
 }
@@ -106,12 +103,33 @@ main {
 
 /* Sekcja "O mnie" */
 .about img {
-    width: 150px;
-    height: 150px;
+    width: 250px;
+    height: 250px;
     border-radius: 50%;
     display: block;
     margin: 0 auto 15px;
     border: 3px solid #333;
+}
+
+.about h2 {
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.contact h2 {
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+/* Styl dla sekcji kodu */
+.code-block {
+    background: #1e1e1e;
+    color: #dcdcdc;
+    padding: 15px;
+    border-radius: 5px;
+    font-family: monospace;
+    overflow-x: auto;
+    margin-top: 20px;
 }
 
 /* Stopka */
@@ -123,38 +141,34 @@ footer {
     width: 100%;
 }
 
-/* Tryb mobilny */
-@media (max-width: 768px) {
+/* Tryb desktopowy */
+@media (min-width: 768px) {
+    header {
+        text-align: center;
+        padding-left: 200px;
+    }
+
     .container {
-        flex-direction: column;
+        flex-direction: row;
     }
 
     nav {
-        width: 100%;  /* Menu zajmuje całą szerokość ekranu */
-        text-align: center;
-        padding: 10px 0;
-    }
-
-    nav ul {
-        display: block; /* Zmiana układu na pionowy */
-        padding: 0;
-    }
-
-    nav ul li {
-        display: block; /* Każda opcja menu zajmuje pełną szerokość */
-        text-align: center;
-        margin: 5px 0;
+        width: 200px;
+        padding: 0px;
+        text-align: left;
     }
 
     .submenu {
-        position: static;
+        position: absolute;
+        left: 100%;
+        top: 0;
+        background: #555;
+        width: 180px;
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
         display: none;
-        background: #666;
-        width: 100%;
     }
 
     .dropdown:hover .submenu {
         display: block;
     }
 }
-
