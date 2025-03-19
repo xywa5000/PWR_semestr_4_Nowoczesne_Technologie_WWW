@@ -1,0 +1,7 @@
+## TODO list:
+
+1. Dodać rozwijanie dla widoku mobilnego, a widok całego menu dla desktopów.
+
+2. Dodać komentarze do kodu
+
+3. Wstawić linki do social media w sekcji kontakt
