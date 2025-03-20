@@ -5,3 +5,5 @@
 2. Dodać komentarze do kodu
 
 3. Wstawić linki do social media w sekcji kontakt
+
+4. Dodać dobrze sformatowany kod
