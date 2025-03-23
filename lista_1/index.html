@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Moje Portfolio</title>
+    <title>KD Strona Główna</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,15 +15,15 @@
     <div class="container">
         <nav>
             <ul>
-                <li><a class="nav-button" href="index.html">Strona główna</a></li>
+                <li><a class="nav-button" href="index.html">Strona Główna</a></li>
         
                 <li>
                     <input type="checkbox" id="toggle-projekty">
                     <label for="toggle-projekty" class="nav-top">Projekty &#9660;</label>
                     <ul class="submenu">
-                        <li><a class="nav-button" href="projekt1.html">Projekt Kompilatora</a></li>
-                        <li><a class="nav-button" href="projekt2.html">Algorytmy Metaheurystyczne</a></li>
-                        <li><a class="nav-button" href="projekt3.html">Programowanie Funkcyjne</a></li>
+                        <li><a class="nav-button" href="projekt-kompilatora.html">Projekt Kompilatora</a></li>
+                        <li><a class="nav-button" href="algorytmy-metaheurystyczne.html">Algorytmy Metaheurystyczne</a></li>
+                        <li><a class="nav-button" href="kodowanie-danych.html">Kodowanie Danych</a></li>
                     </ul>
                 </li>
         
@@ -31,27 +31,53 @@
                     <input type="checkbox" id="toggle-zainteresowania">
                     <label for="toggle-zainteresowania" class="nav-top">Zainteresowania &#9660;</label>
                     <ul class="submenu">
-                        <li><a class="nav-button" href="matematyka.html">Matematyka</a></li>
-                        <li><a class="nav-button" href="informatyka.html">Informatyka</a></li>
-                        <li><a class="nav-button" href="inne.html">Inne</a></li>
+                        <li><a class="nav-button" href="zainteresowania-matematyka.html">Matematyka</a></li>
+                        <li><a class="nav-button" href="zainteresowania-informatyka.html">Informatyka</a></li>
+                        <li><a class="nav-button" href="zainteresowania-inne.html">Inne</a></li>
                     </ul>
                 </li>
             </ul>
         </nav>
 
-        <main>
-            <section class="about">
-                <img src="profile_photo.jpg" alt="Twoje zdjęcie">
-                <h2>O mnie</h2>
-                
-                <p>Cześć! Jestem studentem informatyki na Politechnice Wrocławskiej. Interesuję się algorytmami, programowaniem i analizą danych. Lubię także sport i podróże.</p>
-            </section>
+        <main class="main-page">
+            <div class="about">
+                <figure class="about-img">
+                    <img src="images/profile_photo.jpg" alt="Twoje zdjęcie">
+                </figure>
+                <article>
+                    <h2>O mnie</h2>
+                    <p>Vivamus congue, risus ut dignissim posuere, nibh arcu pretium nisi, in gravida eros sapien euismod nunc. Aliquam non mollis lorem, imperdiet lobortis lectus. Curabitur velit felis, semper at luctus id, lacinia tempus mauris. Phasellus in blandit nisi. Cras tempor vulputate justo, eu porttitor eros interdum vel. Duis iaculis orci augue. Phasellus lobortis nunc a tincidunt viverra. Cras sed aliquet augue. Quisque ac gravida ex, sit amet posuere risus. Nunc aliquam id libero ut euismod. Pellentesque consequat id enim quis commodo. Duis iaculis diam arcu, nec placerat ligula viverra eget. Proin pulvinar lectus vel mi malesuada, quis mollis urna imperdiet. Vestibulum accumsan mollis nulla. Sed imperdiet ultricies neque, nec sagittis mi euismod ac.</p>
+                </article>
+            </div>
             
-            <section class="contact">
-                <h2>Kontakt</h2>
-                <p>Email: twój@email.com</p>
-                <p>LinkedIn: <a href="#">Twój profil</a></p>
-            </section>
+            <div class="carrer">
+                <div class="work">
+                    <figure class="work-img">
+                        <img src="images/logo_nokia.jpg" alt="Twoje zdjęcie">
+                    </figure>
+                    <article>
+                        <h2>Praca</h2>
+                        <p>Vivamus congue, risus ut dignissim posuere, nibh arcu pretium nisi, in gravida eros sapien euismod nunc. Aliquam non mollis lorem, imperdiet lobortis lectus. Curabitur velit felis, semper at luctus id, lacinia tempus mauris. Phasellus in blandit nisi. Cras tempor vulputate justo, eu porttitor eros interdum vel. Duis iaculis orci augue. Phasellus lobortis nunc a tincidunt viverra. Cras sed aliquet augue. Quisque ac gravida ex, sit amet posuere risus. Nunc aliquam id libero ut euismod. Pellentesque consequat id enim quis commodo. Duis iaculis diam arcu, nec placerat ligula viverra eget. Proin pulvinar lectus vel mi malesuada, quis mollis urna imperdiet. Vestibulum accumsan mollis nulla. Sed imperdiet ultricies neque, nec sagittis mi euismod ac.</p>
+                    </article>
+                </div>
+                <div class="study">
+                    <figure class="study-img">
+                        <img src="images/logo_pwr.jpg" alt="Twoje zdjęcie">
+                    </figure>
+                    <article>
+                        <h2>Edukacja</h2>
+                        <p>Vivamus congue, risus ut dignissim posuere, nibh arcu pretium nisi, in gravida eros sapien euismod nunc. Aliquam non mollis lorem, imperdiet lobortis lectus. Curabitur velit felis, semper at luctus id, lacinia tempus mauris. Phasellus in blandit nisi. Cras tempor vulputate justo, eu porttitor eros interdum vel. Duis iaculis orci augue. Phasellus lobortis nunc a tincidunt viverra. Cras sed aliquet augue. Quisque ac gravida ex, sit amet posuere risus. Nunc aliquam id libero ut euismod. Pellentesque consequat id enim quis commodo. Duis iaculis diam arcu, nec placerat ligula viverra eget. Proin pulvinar lectus vel mi malesuada, quis mollis urna imperdiet. Vestibulum accumsan mollis nulla. Sed imperdiet ultricies neque, nec sagittis mi euismod ac.</p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="contact">
+                <a href="https://github.com/twoj-profil" class="btn github" target="_blank">GitHub</a>
+                <a href="https://linkedin.com/in/twoj-profil" class="btn linkedin" target="_blank">LinkedIn</a>
+                <div class="btn mail">example@gmail.com</div>
+                <a href="https://youtube.com/@twoj-kanal" class="btn youtube" target="_blank">YouTube</a>
+            </div>
+
         </main>
     </div>
 
