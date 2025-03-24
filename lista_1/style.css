@@ -15,7 +15,7 @@ body {
 
 /* Header */
 header {
-    background: #333;
+    background: #222;
     color: white;
     text-align: center;
     padding: 15px 0;
@@ -32,7 +32,7 @@ header {
 /* Nawigacja */
 nav {
     width: 100%;
-    background: #444;
+    background: #333;
     text-align: center;
     padding: 10px 0;
 }
@@ -87,7 +87,7 @@ nav ul li:last-child {
     left: 0;
     width: 100%;
     height: 100%;
-    background: #ddd;
+    background: linear-gradient(45deg, #ff0080, #43005e);
     z-index: -1;
     transition: transform 0.3s ease-in-out;
     transform: translateX(-100%);
@@ -98,7 +98,7 @@ nav ul li:last-child {
 }
 
 .nav-button:hover {
-    color: #444;
+    color: white;
 }
 
 /* Ukrywamy domyślnie submenu */
@@ -120,37 +120,234 @@ input[type="checkbox"]:checked ~ .submenu {
 /* Główna zawartość */
 main {
     flex-grow: 1;
+}
+
+.canva {
+    background: linear-gradient(45deg, #ff0080, white);
     padding: 20px;
+    height: 100%;
+}
+
+.canva-main {
+    padding: 20px;
+    height: 100%;
+}
+
+
+h2 {
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+h3 {
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+p {
+    text-align: justify;
+    line-height: 1.5;
+    margin-bottom: 5px;
+}
+
+summary {
+    margin-bottom: 5px;
 }
 
 /* Sekcja "O mnie" */
-.about img {
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-    display: block;
-    margin: 0 auto 15px;
-    border: 3px solid #333;
+.about {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: justify;
 }
 
-.about h2, .contact h2 {
-    margin: 15px 0;
+.about-img img {
+    width: 300px;
+    height: auto;
+    border-radius: 50%; /* Okrągłe zdjęcie */
+}
+
+/* Sekcja "Work" */
+.work {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: justify;
+}
+
+.work-img img {
+    width: 100%;
+    height: auto;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+/* Sekcja "Study" */
+.study {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: justify;
+}
+
+.study-img img {
+    width: 100%;
+    height: auto;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+.article-photo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: justify;
+}
+
+.article-photo-img img {
+    width: 100%;
+    height: auto;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+.hobby {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: justify;
+}
+
+.hobby-img-left img {
+    width: 300px;
+    height: auto;
+    border-radius: 50%; /* Okrągłe zdjęcie */
+}
+
+.hobby-img-right img {
+    width: 300px;
+    height: auto;
+    border-radius: 50%; /* Okrągłe zdjęcie */
+}
+
+/* Sekcja "Contact" */
+.contact {
+    display: flex;
+    flex-direction: column; /* Domyślnie układ mobilny */
+    gap: 10px;
+    width: 100%;
+    padding: 10px;
+}
+
+/* Styl przycisków */
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    padding: 15px;
+    border-radius: 5px;
+    width: 100%; /* Pełna szerokość */
+    transition: 0.3s;
+    position: relative;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+/* Kolory przycisków */
+.github { background-color: #444; } /* GitHub: ciemny */
+.linkedin { background-color: #0077b5; } /* LinkedIn: niebieski */
+.mail { background-color: #d44638; } /* Mail: czerwony (Gmail) */
+.youtube { background-color: #ff0000; } /* YouTube: czerwony */
+
+/* Efekt hover dla przycisku mail */
+.btn:hover {
+    opacity: 0.8;
+}
+
+
+/* Styl przycisków zmiany widoku */
+
+.content {
+    display: none;
+    padding: 40px;
+    border: 2px solid #333;
+    border-radius: 10px;
+    margin-top: 10px;
+    margin-bottom: 25px;
+    background: #ffffff;
+}
+
+.content-single {
+    padding: 40px;
+    border: 2px solid #333;
+    border-radius: 10px;
+    margin-top: 10px;
+    margin-bottom: 25px;
+    background: #ffffff;
+}
+
+.content-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#code-info:checked ~ #code-description,
+#code-src:checked ~ #code-source {
+    display: block;
+}
+.switch-buttons {
+    margin-bottom: 20px;
+    display: flex; /* Ustawienie kontenera jako flexbox */
+    justify-content: space-between; /* Rozmieszczenie elementów z równym odstępem */
+    width: 100%;              /* Zajmuje całą szerokość dostępnego miejsca */
+    gap: 20px;                /* Odstęp między elementami */
+}
+
+.switch-buttons label {
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 10px 20px;
+    background: #444;
+    color: white;
+    border-radius: 5px;
+    margin: 5px;
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
+    width: 100%;
+}
+input[type="radio"] {
+    display: none;
+}
+
+.switch-buttons label:hover {
+    background: linear-gradient(45deg, #ff0080, #43005e); /* Gradient na hover */
+    color: white; /* Zmiana koloru tekstu na biały, aby lepiej wyglądał na tle gradientu */
 }
 
 /* Styl dla sekcji kodu */
 .code-block {
-    background: #333;
+    background: #444;
     color: #dcdcdc;
-    padding: 5px;
+    padding: 10px;
     border-radius: 5px;
     font-family: monospace;
     overflow-x: auto;
     margin-top: 20px;
+    line-height: 1.3;
+    width: 100%;
 }
 
 /* Stopka */
 footer {
-    background: #333;
+    background: #222;
     color: white;
     text-align: center;
     padding: 10px 0;
@@ -161,7 +358,6 @@ footer {
 @media (min-width: 768px) {
     header {
         text-align: center;
-        padding-left: 200px;
     }
 
     .container {
@@ -185,12 +381,122 @@ footer {
         display: none;
     }
 
-    .about img {
-        width: 400px;
-        height: 400px;
-        border-radius: 50%;
-        display: block;
-        margin: 0 auto 15px;
-        border: 3px solid #333;
+    main {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
     }
+
+    .main-page {
+        justify-content: space-evenly;
+    }
+
+    .canva {
+        background: linear-gradient(45deg, #444, white);
+        padding: 20px;
+        height: 100%;
+    }
+
+    .about {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        text-align: justify;
+        padding: 30px;
+    }
+
+    .about-img img {
+        width: 200px;
+        height: auto;
+        border-radius: 50%; /* Okrągłe zdjęcie */
+    }
+
+    .about article {
+        margin-left: 50px;
+    }
+
+    .work {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        text-align: justify;
+        padding: 30px;
+    }
+
+    .work-img img {
+        width: 200px;
+        height: auto;
+    }
+
+    .work article {
+        margin-left: 50px;
+    }
+
+    .study {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        text-align: justify;
+        padding: 30px;
+    }
+
+    .study-img img {
+        width: 200px;
+        height: auto;
+    }
+
+    .study article {
+        margin-left: 50px;
+    }
+
+    .contact {
+        flex-direction: row;
+    }
+
+    .article-photo {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        text-align: justify;
+    }
+
+    .article-photo-img img {
+        width: 400px;
+    }
+
+    .article-photo article {
+        margin-right: 50px;
+    }
+
+    .hobby {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        text-align: justify;
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+
+    .hobby-img-left img {
+        width: 250px;
+        height: auto;
+        border-radius: 50%; /* Okrągłe zdjęcie */
+        margin-right: 50px;
+    }
+
+    .hobby-img-right img {
+        width: 250px;
+        height: auto;
+        border-radius: 50%; /* Okrągłe zdjęcie */
+        margin-left: 50px;
+    }
+
+    .content-side {
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        width: 100%;
+        gap: 20px;
+    }
+
 }
