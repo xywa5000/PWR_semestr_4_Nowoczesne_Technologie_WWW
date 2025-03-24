@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krzysztof Dobrucki - Kodowanie Danych</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Kodowanie Danych</h1>
+    </header>
+
+    <div class="container">
+        <nav>
+            <ul>
+                <li><a class="nav-button" href="index.html">Strona Główna</a></li>
+        
+                <li>
+                    <input type="checkbox" id="toggle-projekty">
+                    <label for="toggle-projekty" class="nav-top">Projekty &#9660;</label>
+                    <ul class="submenu">
+                        <li><a class="nav-button" href="projekt-kompilatora.html">Projekt Kompilatora</a></li>
+                        <li><a class="nav-button" href="algorytmy-metaheurystyczne.html">Algorytmy Metaheurystyczne</a></li>
+                        <li><a class="nav-button" href="kodowanie-danych.html">Kodowanie Danych</a></li>
+                    </ul>
+                </li>
+        
+                <li>
+                    <input type="checkbox" id="toggle-zainteresowania">
+                    <label for="toggle-zainteresowania" class="nav-top">Zainteresowania &#9660;</label>
+                    <ul class="submenu">
+                        <li><a class="nav-button" href="zainteresowania-matematyka.html">Matematyka</a></li>
+                        <li><a class="nav-button" href="zainteresowania-informatyka.html">Informatyka</a></li>
+                        <li><a class="nav-button" href="zainteresowania-w-czasie-wolnym.html">W Czasie Wolnym</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <main>
+            <div class="canva">
+                <div class="switch-buttons">
+                    <label for="code-info">Opis Projektu</label>
+                    <label for="code-src">Kod Źródłowy</label>
+                </div>
+            
+                <!-- Radio buttons -->
+                <input type="radio" id="code-info" name="content" checked>
+                <input type="radio" id="code-src" name="content">
+            
+                <div id="code-description" class="content">
+                    <div class="article-photo">
+                        <article>
+                            <h2>Kodowanie Danych</h2>
+                            <p>To proces reprezentowania informacji w określonym formacie, który umożliwia jej efektywne przechowywanie, przesyłanie lub przetwarzanie. Może mieć na celu zwiększenie bezpieczeństwa, poprawę odporności na błędy (np. kodowanie korekcyjne) lub optymalizację pod kątem wydajności.</p>
+                            <h2>Kompresja Danych</h2>
+                            <p>To technika zmniejszania rozmiaru danych poprzez eliminację nadmiarowości (kompresja bezstratna, np. Huffman, LZW) lub poprzez utratę części informacji mniej istotnych dla odbiorcy (kompresja stratna, np. JPEG, MP3). Celem kompresji jest ograniczenie ilości miejsca potrzebnego do przechowywania danych oraz zmniejszenie czasu ich przesyłania w sieciach komputerowych.</p>
+                            <h2>Co jest w repozytorium?</h2>
+                            <details>
+                                <summary>Lista pierwsza</summary>
+                                <p>Entropia i entropia warunkowa podanego pliku. Analiza ilości informacji w pliku oraz wpływ kontekstu na kompresję. Metody oceny stopnia skompresowania danych i ich przewidywalności.</p>
+                                <p><strong>Lista na zaliczenie.</strong></p>
+                            </details>
+                        
+                            <details>
+                                <summary>Lista druga</summary>
+                                <p>Adaptacyjne kodowanie Huffmana. Dynamiczna metoda kompresji danych, która dostosowuje kodowanie do zmieniających się statystyk źródła, co pozwala na efektywniejsze wykorzystanie bitów.</p>
+                                <p><strong>Lista na ocenę: 4.</strong></p>
+                            </details>
+                        
+                            <details>
+                                <summary>Lista trzecia</summary>
+                                <p>Algorytm LZW oraz kodowania uniwersalne: delta, gamma, omega, kodowanie Fibonacciego. Analiza ich zastosowania w kompresji danych oraz skuteczności dla różnych typów informacji.</p>
+                                <p><strong>Lista na ocenę: 5.</strong></p>
+                            </details>
+                        
+                            <details>
+                                <summary>Lista czwarta</summary>
+                                <p>Predykatory JPEG-LS, w tym 7 standardowych oraz nowy standard. Badanie ich skuteczności w redukcji błędów predykcji oraz ich wpływu na stopień kompresji obrazów.</p>
+                                <p><strong>Lista na zaliczenie.</strong></p>
+                            </details>
+                        
+                            <details>
+                                <summary>Lista piąta</summary>
+                                <p>Kwantyzacja równomierna oraz kwantyzacja wektorowa wraz z algorytmem Linndego-Buza-Graya (LBG). Analiza ich zastosowań w redukcji ilości danych przy zachowaniu kluczowych informacji.</p>
+                                <p><strong>Lista na ocenę: 5.</strong></p>
+                            </details>
+                        
+                            <details>
+                                <summary>Lista szósta</summary>
+                                <p>Filtry górno- i dolnoprzepustowe. Badanie ich zastosowania w przetwarzaniu sygnałów oraz obrazu, w tym eliminacji szumów i poprawy jakości danych.</p>
+                                <p><strong>Lista na ocenę: 4.</strong></p>
+                            </details>
+                        
+                            <details>
+                                <summary>Lista siódma</summary>
+                                <p>Badanie podatności na szum cyklicznego kodu Hamminga (8,4). Analiza jego skuteczności w wykrywaniu i korygowaniu błędów w transmisji danych.</p>
+                                <p><strong>Lista na zaliczenie.</strong></p>
+                            </details>
+                        </article>
+                        <figure class="article-photo-img">
+                            <img src="images/convolution.gif" alt="convolution">
+                        </figure>
+                    </div>
+                </div>
+            
+                <div id="code-source" class="content">
+                    <h2>Entropia</h2>
+                    <p>Entropia pliku to miara nieuporządkowania lub ilości informacji w pliku, obliczana na podstawie rozkładu prawdopodobieństwa występowania poszczególnych symboli (np. bajtów). Wysoka entropia oznacza, że dane są bardziej losowe (np. plik skompresowany lub zaszyfrowany), a niska entropia wskazuje na bardziej przewidywalną strukturę (np. tekst w języku naturalnym).</p>
+                    <p>Entropia warunkowa określa ilość dodatkowej informacji potrzebnej do przewidzenia wartości symbolu przy znajomości poprzednich symboli. Mierzy zależności między elementami pliku – im mniejsza, tym bardziej przewidywalna struktura danych.</p>
+                    <pre class="code-block">
+                        <code>
+    <span style='color:#9999a9; '>// Funkcja obliczająca entropię</span>
+    <span style='color:#e66170; font-weight:bold; '>double</span> entropy<span style='color:#d2cd86; '>(</span><span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>map</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>unsigned</span> <span style='color:#e66170; font-weight:bold; '>char</span><span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#b060b0; '>></span><span style='color:#d2cd86; '>&amp;</span> freq<span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>int</span> num_of_symbols<span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
+        <span style='color:#e66170; font-weight:bold; '>double</span> H <span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>0</span><span style='color:#b060b0; '>;</span>
+        <span style='color:#e66170; font-weight:bold; '>for</span> <span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>const</span> <span style='color:#e66170; font-weight:bold; '>auto</span><span style='color:#d2cd86; '>&amp;</span> <span style='color:#e66170; font-weight:bold; '>pair</span> <span style='color:#b060b0; '>:</span> freq<span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
+            <span style='color:#e66170; font-weight:bold; '>double</span> probability <span style='color:#d2cd86; '>=</span> <span style='color:#e66170; font-weight:bold; '>static_cast</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>double</span><span style='color:#b060b0; '>></span><span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>pair</span><span style='color:#d2cd86; '>.</span>second<span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>/</span> num_of_symbols<span style='color:#b060b0; '>;</span>
+            H <span style='color:#d2cd86; '>+</span><span style='color:#d2cd86; '>=</span> probability <span style='color:#d2cd86; '>*</span> <span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>-</span>log2<span style='color:#d2cd86; '>(</span>probability<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
+        <span style='color:#b060b0; '>}</span>
+        <span style='color:#e66170; font-weight:bold; '>return</span> H<span style='color:#b060b0; '>;</span>
+    <span style='color:#b060b0; '>}</span>
+    
+    <span style='color:#9999a9; '>// Funkcja obliczająca warunkową entropię</span>
+    <span style='color:#e66170; font-weight:bold; '>double</span> cond_entropy<span style='color:#d2cd86; '>(</span><span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>map</span><span style='color:#d2cd86; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>unsigned</span> <span style='color:#e66170; font-weight:bold; '>char</span><span style='color:#d2cd86; '>,</span> <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>map</span><span style='color:#d2cd86; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>unsigned</span> <span style='color:#e66170; font-weight:bold; '>char</span><span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#d2cd86; '>></span><span style='color:#d2cd86; '>></span><span style='color:#d2cd86; '>&amp;</span> cond_freq<span style='color:#d2cd86; '>,</span> <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>map</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>unsigned</span> <span style='color:#e66170; font-weight:bold; '>char</span><span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#b060b0; '>></span><span style='color:#d2cd86; '>&amp;</span> freq<span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>int</span> num_of_symbols<span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
+        <span style='color:#e66170; font-weight:bold; '>double</span> H <span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>0</span><span style='color:#b060b0; '>;</span>
+        <span style='color:#e66170; font-weight:bold; '>for</span> <span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>const</span> <span style='color:#e66170; font-weight:bold; '>auto</span><span style='color:#d2cd86; '>&amp;</span> i <span style='color:#b060b0; '>:</span> freq<span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
+            <span style='color:#e66170; font-weight:bold; '>double</span> symbol_entropy <span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>0</span><span style='color:#b060b0; '>;</span>
+            <span style='color:#e66170; font-weight:bold; '>for</span> <span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>const</span> <span style='color:#e66170; font-weight:bold; '>auto</span><span style='color:#d2cd86; '>&amp;</span> j <span style='color:#b060b0; '>:</span> cond_freq<span style='color:#d2cd86; '>[</span>i<span style='color:#d2cd86; '>.</span>first<span style='color:#d2cd86; '>]</span><span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
+                <span style='color:#e66170; font-weight:bold; '>double</span> probability <span style='color:#d2cd86; '>=</span> <span style='color:#e66170; font-weight:bold; '>static_cast</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>double</span><span style='color:#b060b0; '>></span><span style='color:#d2cd86; '>(</span>j<span style='color:#d2cd86; '>.</span>second<span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>/</span> i<span style='color:#d2cd86; '>.</span>second<span style='color:#b060b0; '>;</span>
+                symbol_entropy <span style='color:#d2cd86; '>+</span><span style='color:#d2cd86; '>=</span> probability <span style='color:#d2cd86; '>*</span> <span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>-</span>log2<span style='color:#d2cd86; '>(</span>probability<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
+            <span style='color:#b060b0; '>}</span>
+            H <span style='color:#d2cd86; '>+</span><span style='color:#d2cd86; '>=</span> <span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>static_cast</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>double</span><span style='color:#b060b0; '>></span><span style='color:#d2cd86; '>(</span>i<span style='color:#d2cd86; '>.</span>second<span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>/</span> num_of_symbols<span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>*</span> symbol_entropy<span style='color:#b060b0; '>;</span>
+        <span style='color:#b060b0; '>}</span>
+        <span style='color:#e66170; font-weight:bold; '>return</span> H<span style='color:#b060b0; '>;</span>
+    <span style='color:#b060b0; '>}</span>
+                        </code>
+                    </pre>
+                    <h2>Algorytm LBG</h2>
+                    <p>To metoda kwantyzacji wektorowej stosowana w kompresji danych i rozpoznawaniu wzorców. Polega na iteracyjnym dzieleniu przestrzeni cech na klastry za pomocą algorytmu k-średnich, minimalizując błąd kwantyzacji. Algorytm rozpoczyna się od początkowego centroidu i stopniowo go rozszczepia, dopasowując do rozkładu danych. Dzięki temu pozwala efektywnie redukować liczbę reprezentowanych wektorów przy zachowaniu istotnych informacji.</p>
+                    <pre class="code-block">
+                        <code>
+    <span style='color:#9999a9; '># Algorytm LBG do kwantyzacji wektorów pikseli.</span>
+    <span style='color:#e66170; font-weight:bold; '>def</span> LBG<span style='color:#d2cd86; '>(</span>pixels<span style='color:#d2cd86; '>,</span> iterations<span style='color:#d2cd86; '>,</span> eps<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>:</span>
+        size <span style='color:#d2cd86; '>=</span> <span style='color:#e66170; font-weight:bold; '>len</span><span style='color:#d2cd86; '>(</span>pixels<span style='color:#d2cd86; '>)</span>
+        codebook <span style='color:#d2cd86; '>=</span> <span style='color:#d2cd86; '>[</span><span style='color:#d2cd86; '>]</span>
+        codebook<span style='color:#d2cd86; '>.</span>append<span style='color:#d2cd86; '>(</span>avg<span style='color:#d2cd86; '>(</span>pixels<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span>
+        distortion <span style='color:#d2cd86; '>=</span> first_distortion<span style='color:#d2cd86; '>(</span>pixels<span style='color:#d2cd86; '>,</span> codebook<span style='color:#d2cd86; '>[</span><span style='color:#008c00; '>0</span><span style='color:#d2cd86; '>]</span><span style='color:#d2cd86; '>,</span> size<span style='color:#d2cd86; '>)</span>
+        <span style='color:#e66170; font-weight:bold; '>print</span><span style='color:#d2cd86; '>(</span><span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>   iterations : codebook</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>)</span>
+        <span style='color:#e66170; font-weight:bold; '>while</span> <span style='color:#e66170; font-weight:bold; '>len</span><span style='color:#d2cd86; '>(</span>codebook<span style='color:#d2cd86; '>)</span> <span style='color:#00dddd; '>&lt;</span> iterations<span style='color:#d2cd86; '>:</span>
+            codebook<span style='color:#d2cd86; '>,</span> distortion <span style='color:#d2cd86; '>=</span> divide<span style='color:#d2cd86; '>(</span>pixels<span style='color:#d2cd86; '>,</span> codebook<span style='color:#d2cd86; '>,</span> distortion<span style='color:#d2cd86; '>,</span> size<span style='color:#d2cd86; '>)</span>
+            <span style='color:#e66170; font-weight:bold; '>print</span><span style='color:#d2cd86; '>(</span><span style='color:#02d045; '>f"</span><span style='color:#00c4c4; '>   </span><span style='color:#02d045; '>{</span><span style='color:#ffffff; '>iterations</span><span style='color:#02d045; '>}</span><span style='color:#00c4c4; '> : </span><span style='color:#02d045; '>{</span><span style='color:#e66170; font-weight:bold; '>len</span><span style='color:#d2cd86; '>(</span><span style='color:#ffffff; '>codebook</span><span style='color:#d2cd86; '>)</span><span style='color:#02d045; '>}</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>)</span>
+        <span style='color:#e66170; font-weight:bold; '>return</span> codebook
+                        </code>
+                    </pre>
+                </div>
+
+                <a href="https://github.com/xywa5000" class="btn github" target="_blank">Cały projekt w repozytorium na GitHubie</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p style="text-align: center; margin-bottom: 0px;">&copy; 2025 Krzysztof Dobrucki. Wszelkie prawa zastrzeżone. v1.0</p>
+    </footer>
+
+</body>
+</html>

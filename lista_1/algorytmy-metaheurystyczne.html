@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krzysztof Dobrucki - Algorytmy Metaheurystyczne</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Algorytmy Metaheurystyczne</h1>
+    </header>
+
+    <div class="container">
+        <nav>
+            <ul>
+                <li><a class="nav-button" href="index.html">Strona Główna</a></li>
+        
+                <li>
+                    <input type="checkbox" id="toggle-projekty">
+                    <label for="toggle-projekty" class="nav-top">Projekty &#9660;</label>
+                    <ul class="submenu">
+                        <li><a class="nav-button" href="projekt-kompilatora.html">Projekt Kompilatora</a></li>
+                        <li><a class="nav-button" href="algorytmy-metaheurystyczne.html">Algorytmy Metaheurystyczne</a></li>
+                        <li><a class="nav-button" href="kodowanie-danych.html">Kodowanie Danych</a></li>
+                    </ul>
+                </li>
+        
+                <li>
+                    <input type="checkbox" id="toggle-zainteresowania">
+                    <label for="toggle-zainteresowania" class="nav-top">Zainteresowania &#9660;</label>
+                    <ul class="submenu">
+                        <li><a class="nav-button" href="zainteresowania-matematyka.html">Matematyka</a></li>
+                        <li><a class="nav-button" href="zainteresowania-informatyka.html">Informatyka</a></li>
+                        <li><a class="nav-button" href="zainteresowania-w-czasie-wolnym.html">W Czasie Wolnym</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <main>
+            <div class="canva">
+                <div class="switch-buttons">
+                    <label for="code-info">Opis Projektu</label>
+                    <label for="code-src">Kod Źródłowy</label>
+                </div>
+            
+                <!-- Radio buttons -->
+                <input type="radio" id="code-info" name="content" checked>
+                <input type="radio" id="code-src" name="content">
+            
+                <div id="code-description" class="content">
+                    <h2>Problem Komiwojażera</h2>
+                    <p>Problem komiwojażera (TSP) na płaszczyźnie euklidesowej polega na znalezieniu najkrótszej trasy, która odwiedza wszystkie punkty (miasta) dokładnie raz i wraca do punktu początkowego. Punkty są rozmieszczone na dwuwymiarowej płaszczyźnie euklidesowej, a odległość między dwoma punktami obliczana jest na podstawie wzoru euklidesowego (odległość prosta w przestrzeni 2D).</p>
+                    <div class="article-photo">
+                        <article>
+                            <h2>Dlaczego Algorytmy Metaheurystyczne?</h2>
+                            <p>Algorytmy metaheurystyczne są powszechnie stosowane do rozwiązania problemu komiwojażera, ponieważ oferują efektywne podejście do problemów optymalizacyjnych, które są trudne do rozwiązania w sposób dokładny w rozsądnym czasie. Problem komiwojażera, będący NP-trudnym, charakteryzuje się ogromną przestrzenią możliwych rozwiązań, której przeszukiwanie w sposób wyczerpujący jest zbyt kosztowne obliczeniowo, zwłaszcza w przypadku dużych instancji.</p>
+                            <p>Metaheurystyki, takie jak algorytmy genetyczne, algorytm symulowanego wyżarzania czy tabu search, są w stanie znaleźć przyzwoite rozwiązania w relatywnie krótkim czasie, nawet w przypadku problemów o bardzo dużej złożoności. Te algorytmy działają poprzez eksplorację przestrzeni rozwiązań, unikając utknięcia w lokalnych minimach, co pozwala na znalezienie globalnych lub bliskich globalnym rozwiązań optymalnych. Dzięki swojej elastyczności i zdolności do adaptacji, algorytmy metaheurystyczne są w stanie dostosować swoje strategie do różnych wariantów problemu, takich jak zmienne warunki początkowe czy różne typy sąsiedztw, co czyni je bardzo efektywnymi narzędziami do rozwiązywania problemu komiwojażera.</p>
+                            <h2>Zastosowane Podejścia</h2>
+                            <details>
+                                <summary>Lista zerowa</summary>
+                                <p>Tworzenie cyklu Hamiltona w oparciu o przeszukiwanie w głąb minimalnego drzewa rozpinającego. Algorytm ten wykorzystuje strategię przeszukiwania grafu, aby znaleźć cykl Hamiltona, przy czym minimalne drzewo rozpinające stanowi podstawę dla wyboru najkrótszych krawędzi.</p>
+                            </details>
+                            <details>
+                                <summary>Lista pierwsza</summary>
+                                <p>Algorytm Local Search z zastosowaniem sąsiedztwa typu inwert(π, i, j). W tym przypadku badane są różne warunki początkowe oraz parametry przeszukiwań sąsiedztwa, które prowadzą do lokalnych optymalnych rozwiązań. Algorytm ten dostosowuje trasę, zmieniając miejscami dwa miasta, co wpływa na skrócenie długości cyklu.</p>
+                            </details>
+                            <details>
+                                <summary>Lista druga</summary>
+                                <p>Algorytm Symulowanego Wyżarzania oraz Algorytm Tabu Search. Badanie różnych kombinacji warunków początkowych i parametrów wejściowych w obu algorytmach, które są wykorzystywane do unikania utknięcia w lokalnych minimach i poszukiwania lepszych rozwiązań w przestrzeni rozwiązań.</p>
+                            </details>
+                            <details>
+                                <summary>Lista trzecia</summary>
+                                <p>Algorytmy Populacyjne oraz Algorytmy Genetyczne. Badanie różnych typów krzyżowania i mutacji, a także zastosowanie Algorytmu Wyspowego, który dzieli populację na mniejsze grupy, co może przyspieszyć konwergencję i zwiększyć różnorodność rozwiązań.</p>
+                            </details>
+                        </article>
+                        <figure class="article-photo-img">
+                            <img src="images/tsp_problem.gif" alt="tsp_problem">
+                        </figure>
+                    </div>
+                </div>
+            
+                <div id="code-source" class="content">
+                    <h2>PMX (Partially Matched Crossover)</h2>
+                    <p>W PMX, celem jest zachowanie częściowo zachowanych cech (np. genów) z rodziców w dziecku. Algorytm losowo wybiera fragment (część ciągu) z jednego z rodziców i przekształca pozostałe elementy, aby zapewnić, że nie pojawią się duplikaty. W tej metodzie zachowywane są unikalne geny, a reszta jest odpowiednio permutowana, co przyczynia się do dobrego zachowania cech w rozwiązaniu końcowym.</p>
+                    <pre class="code-block">
+                        <code>
+    <span style='color:#e66170; font-weight:bold; '>pair</span><span style='color:#d2cd86; '>&lt;</span><span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>vector</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#b060b0; '>></span><span style='color:#d2cd86; '>,</span> <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>vector</span><span style='color:#d2cd86; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#d2cd86; '>></span><span style='color:#d2cd86; '>></span> PMX<span style='color:#d2cd86; '>(</span><span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>vector</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#b060b0; '>></span> first<span style='color:#d2cd86; '>,</span> <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>vector</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#b060b0; '>></span> second<span style='color:#d2cd86; '>)</span>
+    <span style='color:#b060b0; '>{</span>
+        <span style='color:#e66170; font-weight:bold; '>int</span> size <span style='color:#d2cd86; '>=</span> first<span style='color:#d2cd86; '>.</span>size<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
+        <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>vector</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#b060b0; '>></span> child1<span style='color:#d2cd86; '>(</span>size<span style='color:#d2cd86; '>,</span> <span style='color:#d2cd86; '>-</span><span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
+        <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>vector</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#b060b0; '>></span> child2<span style='color:#d2cd86; '>(</span>size<span style='color:#d2cd86; '>,</span> <span style='color:#d2cd86; '>-</span><span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
+    
+        <span style='color:#9999a9; '>// Choose two random points for crossover</span>
+        <span style='color:#e66170; font-weight:bold; '>int</span> point1 <span style='color:#d2cd86; '>=</span> <span style='color:#e66170; font-weight:bold; '>rand</span><span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>%</span> size<span style='color:#b060b0; '>;</span>
+        <span style='color:#e66170; font-weight:bold; '>int</span> point2 <span style='color:#d2cd86; '>=</span> <span style='color:#e66170; font-weight:bold; '>rand</span><span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>%</span> size<span style='color:#b060b0; '>;</span>
+    
+        <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span>point1 <span style='color:#d2cd86; '>></span> point2<span style='color:#d2cd86; '>)</span>
+            <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>swap</span><span style='color:#d2cd86; '>(</span>point1<span style='color:#d2cd86; '>,</span> point2<span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
+    
+        <span style='color:#9999a9; '>// Copy selected range from first parent to children</span>
+        <span style='color:#e66170; font-weight:bold; '>for</span> <span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>int</span> i <span style='color:#d2cd86; '>=</span> point1<span style='color:#b060b0; '>;</span> i <span style='color:#d2cd86; '>&lt;</span><span style='color:#d2cd86; '>=</span> point2<span style='color:#b060b0; '>;</span> <span style='color:#d2cd86; '>+</span><span style='color:#d2cd86; '>+</span>i<span style='color:#d2cd86; '>)</span>
+        <span style='color:#b060b0; '>{</span>
+            child1<span style='color:#d2cd86; '>[</span>i<span style='color:#d2cd86; '>]</span> <span style='color:#d2cd86; '>=</span> first<span style='color:#d2cd86; '>[</span>i<span style='color:#d2cd86; '>]</span><span style='color:#b060b0; '>;</span>
+            child2<span style='color:#d2cd86; '>[</span>i<span style='color:#d2cd86; '>]</span> <span style='color:#d2cd86; '>=</span> second<span style='color:#d2cd86; '>[</span>i<span style='color:#d2cd86; '>]</span><span style='color:#b060b0; '>;</span>
+        <span style='color:#b060b0; '>}</span>
+    
+        <span style='color:#9999a9; '>// Map elements from the selected range in parent 1 to their positions in parent 2</span>
+        <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>unordered_map</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#b060b0; '>></span> mapping<span style='color:#b060b0; '>;</span>
+        <span style='color:#e66170; font-weight:bold; '>for</span> <span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>int</span> i <span style='color:#d2cd86; '>=</span> point1<span style='color:#b060b0; '>;</span> i <span style='color:#d2cd86; '>&lt;</span><span style='color:#d2cd86; '>=</span> point2<span style='color:#b060b0; '>;</span> <span style='color:#d2cd86; '>+</span><span style='color:#d2cd86; '>+</span>i<span style='color:#d2cd86; '>)</span>
+            mapping<span style='color:#d2cd86; '>[</span>second<span style='color:#d2cd86; '>[</span>i<span style='color:#d2cd86; '>]</span><span style='color:#d2cd86; '>]</span> <span style='color:#d2cd86; '>=</span> first<span style='color:#d2cd86; '>[</span>i<span style='color:#d2cd86; '>]</span><span style='color:#b060b0; '>;</span>
+    
+        <span style='color:#9999a9; '>// Fill in the rest of the children using PMX method</span>
+        <span style='color:#e66170; font-weight:bold; '>for</span> <span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>int</span> i <span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>0</span><span style='color:#b060b0; '>;</span> i <span style='color:#d2cd86; '>&lt;</span> size<span style='color:#b060b0; '>;</span> <span style='color:#d2cd86; '>+</span><span style='color:#d2cd86; '>+</span>i<span style='color:#d2cd86; '>)</span>
+        <span style='color:#b060b0; '>{</span>
+            <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span>i <span style='color:#d2cd86; '>&lt;</span> point1 <span style='color:#d2cd86; '>|</span><span style='color:#d2cd86; '>|</span> i <span style='color:#d2cd86; '>></span> point2<span style='color:#d2cd86; '>)</span>
+            <span style='color:#b060b0; '>{</span>
+                <span style='color:#e66170; font-weight:bold; '>int</span> temp <span style='color:#d2cd86; '>=</span> second<span style='color:#d2cd86; '>[</span>i<span style='color:#d2cd86; '>]</span><span style='color:#b060b0; '>;</span>
+                <span style='color:#e66170; font-weight:bold; '>while</span> <span style='color:#d2cd86; '>(</span>mapping<span style='color:#d2cd86; '>.</span><span style='color:#e66170; font-weight:bold; '>find</span><span style='color:#d2cd86; '>(</span>temp<span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>!</span><span style='color:#d2cd86; '>=</span> mapping<span style='color:#d2cd86; '>.</span>end<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span>
+                    temp <span style='color:#d2cd86; '>=</span> mapping<span style='color:#d2cd86; '>[</span>temp<span style='color:#d2cd86; '>]</span><span style='color:#b060b0; '>;</span>
+                child1<span style='color:#d2cd86; '>[</span>i<span style='color:#d2cd86; '>]</span> <span style='color:#d2cd86; '>=</span> temp<span style='color:#b060b0; '>;</span>
+            <span style='color:#b060b0; '>}</span>
+    
+            <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span>i <span style='color:#d2cd86; '>&lt;</span> point1 <span style='color:#d2cd86; '>|</span><span style='color:#d2cd86; '>|</span> i <span style='color:#d2cd86; '>></span> point2<span style='color:#d2cd86; '>)</span>
+            <span style='color:#b060b0; '>{</span>
+                <span style='color:#e66170; font-weight:bold; '>int</span> temp <span style='color:#d2cd86; '>=</span> first<span style='color:#d2cd86; '>[</span>i<span style='color:#d2cd86; '>]</span><span style='color:#b060b0; '>;</span>
+                <span style='color:#e66170; font-weight:bold; '>while</span> <span style='color:#d2cd86; '>(</span>mapping<span style='color:#d2cd86; '>.</span><span style='color:#e66170; font-weight:bold; '>find</span><span style='color:#d2cd86; '>(</span>temp<span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>!</span><span style='color:#d2cd86; '>=</span> mapping<span style='color:#d2cd86; '>.</span>end<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span>
+                    temp <span style='color:#d2cd86; '>=</span> mapping<span style='color:#d2cd86; '>[</span>temp<span style='color:#d2cd86; '>]</span><span style='color:#b060b0; '>;</span>
+                child2<span style='color:#d2cd86; '>[</span>i<span style='color:#d2cd86; '>]</span> <span style='color:#d2cd86; '>=</span> temp<span style='color:#b060b0; '>;</span>
+            <span style='color:#b060b0; '>}</span>
+        <span style='color:#b060b0; '>}</span>
+    
+        <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span>make_pair<span style='color:#d2cd86; '>(</span>child1<span style='color:#d2cd86; '>,</span> child2<span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
+    <span style='color:#b060b0; '>}</span>
+                        </code>
+                    </pre>
+                    <h2>OX (Order Crossover)</h2>
+                    <p>OX polega na wybieraniu fragmentu z jednego z rodziców i kopiowaniu go do dziecka, zachowując kolejność elementów. Następnie dla reszty genów (niebędących w wybranym fragmencie) wstawiane są elementy w kolejności z drugiego rodzica, unikając duplikatów. Główna cecha tego crossa to zachowanie porządku elementów, co jest istotne w problemach takich jak problem komiwojażera.</p>
+                    <pre class="code-block">
+                        <code>
+    <span style='color:#e66170; font-weight:bold; '>pair</span><span style='color:#d2cd86; '>&lt;</span><span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>vector</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#b060b0; '>></span><span style='color:#d2cd86; '>,</span> <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>vector</span><span style='color:#d2cd86; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#d2cd86; '>></span><span style='color:#d2cd86; '>></span> OX<span style='color:#d2cd86; '>(</span><span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>vector</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#b060b0; '>></span> first<span style='color:#d2cd86; '>,</span> <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>vector</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#b060b0; '>></span> second<span style='color:#d2cd86; '>)</span>
+    <span style='color:#b060b0; '>{</span>
+        <span style='color:#e66170; font-weight:bold; '>int</span> size <span style='color:#d2cd86; '>=</span> first<span style='color:#d2cd86; '>.</span>size<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
+        <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>vector</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#b060b0; '>></span> child1<span style='color:#d2cd86; '>(</span>size<span style='color:#d2cd86; '>,</span> <span style='color:#d2cd86; '>-</span><span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
+        <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>vector</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#b060b0; '>></span> child2<span style='color:#d2cd86; '>(</span>size<span style='color:#d2cd86; '>,</span> <span style='color:#d2cd86; '>-</span><span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
+    
+        <span style='color:#9999a9; '>// Choose two random points for crossover</span>
+        <span style='color:#e66170; font-weight:bold; '>int</span> point1 <span style='color:#d2cd86; '>=</span> <span style='color:#e66170; font-weight:bold; '>rand</span><span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>%</span> size<span style='color:#b060b0; '>;</span>
+        <span style='color:#e66170; font-weight:bold; '>int</span> point2 <span style='color:#d2cd86; '>=</span> <span style='color:#e66170; font-weight:bold; '>rand</span><span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>%</span> size<span style='color:#b060b0; '>;</span>
+    
+        <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span>point1 <span style='color:#d2cd86; '>></span> point2<span style='color:#d2cd86; '>)</span>
+            <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>swap</span><span style='color:#d2cd86; '>(</span>point1<span style='color:#d2cd86; '>,</span> point2<span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
+    
+        <span style='color:#9999a9; '>// Copy selected range from first parent to children</span>
+        <span style='color:#e66170; font-weight:bold; '>for</span> <span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>int</span> i <span style='color:#d2cd86; '>=</span> point1<span style='color:#b060b0; '>;</span> i <span style='color:#d2cd86; '>&lt;</span><span style='color:#d2cd86; '>=</span> point2<span style='color:#b060b0; '>;</span> <span style='color:#d2cd86; '>+</span><span style='color:#d2cd86; '>+</span>i<span style='color:#d2cd86; '>)</span>
+        <span style='color:#b060b0; '>{</span>
+            child1<span style='color:#d2cd86; '>[</span>i<span style='color:#d2cd86; '>]</span> <span style='color:#d2cd86; '>=</span> first<span style='color:#d2cd86; '>[</span>i<span style='color:#d2cd86; '>]</span><span style='color:#b060b0; '>;</span>
+            child2<span style='color:#d2cd86; '>[</span>i<span style='color:#d2cd86; '>]</span> <span style='color:#d2cd86; '>=</span> second<span style='color:#d2cd86; '>[</span>i<span style='color:#d2cd86; '>]</span><span style='color:#b060b0; '>;</span>
+        <span style='color:#b060b0; '>}</span>
+    
+        <span style='color:#9999a9; '>// Fill in the rest of the children using OX method</span>
+        <span style='color:#e66170; font-weight:bold; '>for</span> <span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>int</span> i <span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>0</span><span style='color:#b060b0; '>;</span> i <span style='color:#d2cd86; '>&lt;</span> size<span style='color:#b060b0; '>;</span> <span style='color:#d2cd86; '>+</span><span style='color:#d2cd86; '>+</span>i<span style='color:#d2cd86; '>)</span>
+        <span style='color:#b060b0; '>{</span>
+            <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span>i <span style='color:#d2cd86; '>&lt;</span> point1 <span style='color:#d2cd86; '>|</span><span style='color:#d2cd86; '>|</span> i <span style='color:#d2cd86; '>></span> point2<span style='color:#d2cd86; '>)</span>
+            <span style='color:#b060b0; '>{</span>
+                <span style='color:#e66170; font-weight:bold; '>int</span> index <span style='color:#d2cd86; '>=</span> <span style='color:#d2cd86; '>(</span>point2 <span style='color:#d2cd86; '>+</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>%</span> size<span style='color:#b060b0; '>;</span>
+                <span style='color:#e66170; font-weight:bold; '>int</span> temp <span style='color:#d2cd86; '>=</span> second<span style='color:#d2cd86; '>[</span>index<span style='color:#d2cd86; '>]</span><span style='color:#b060b0; '>;</span>
+                <span style='color:#e66170; font-weight:bold; '>while</span> <span style='color:#d2cd86; '>(</span><span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>find</span><span style='color:#d2cd86; '>(</span>child1<span style='color:#d2cd86; '>.</span>begin<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> child1<span style='color:#d2cd86; '>.</span>end<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> temp<span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>!</span><span style='color:#d2cd86; '>=</span> child1<span style='color:#d2cd86; '>.</span>end<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span>
+                <span style='color:#b060b0; '>{</span>
+                    index <span style='color:#d2cd86; '>=</span> <span style='color:#d2cd86; '>(</span>index <span style='color:#d2cd86; '>+</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>%</span> size<span style='color:#b060b0; '>;</span>
+                    temp <span style='color:#d2cd86; '>=</span> second<span style='color:#d2cd86; '>[</span>index<span style='color:#d2cd86; '>]</span><span style='color:#b060b0; '>;</span>
+                <span style='color:#b060b0; '>}</span>
+                child1<span style='color:#d2cd86; '>[</span>i<span style='color:#d2cd86; '>]</span> <span style='color:#d2cd86; '>=</span> temp<span style='color:#b060b0; '>;</span>
+            <span style='color:#b060b0; '>}</span>
+    
+            <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span>i <span style='color:#d2cd86; '>&lt;</span> point1 <span style='color:#d2cd86; '>|</span><span style='color:#d2cd86; '>|</span> i <span style='color:#d2cd86; '>></span> point2<span style='color:#d2cd86; '>)</span>
+            <span style='color:#b060b0; '>{</span>
+                <span style='color:#e66170; font-weight:bold; '>int</span> index <span style='color:#d2cd86; '>=</span> <span style='color:#d2cd86; '>(</span>point2 <span style='color:#d2cd86; '>+</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>%</span> size<span style='color:#b060b0; '>;</span>
+                <span style='color:#e66170; font-weight:bold; '>int</span> temp <span style='color:#d2cd86; '>=</span> first<span style='color:#d2cd86; '>[</span>index<span style='color:#d2cd86; '>]</span><span style='color:#b060b0; '>;</span>
+                <span style='color:#e66170; font-weight:bold; '>while</span> <span style='color:#d2cd86; '>(</span><span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>find</span><span style='color:#d2cd86; '>(</span>child2<span style='color:#d2cd86; '>.</span>begin<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> child2<span style='color:#d2cd86; '>.</span>end<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> temp<span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>!</span><span style='color:#d2cd86; '>=</span> child2<span style='color:#d2cd86; '>.</span>end<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span>
+                <span style='color:#b060b0; '>{</span>
+                    index <span style='color:#d2cd86; '>=</span> <span style='color:#d2cd86; '>(</span>index <span style='color:#d2cd86; '>+</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>%</span> size<span style='color:#b060b0; '>;</span>
+                    temp <span style='color:#d2cd86; '>=</span> first<span style='color:#d2cd86; '>[</span>index<span style='color:#d2cd86; '>]</span><span style='color:#b060b0; '>;</span>
+                <span style='color:#b060b0; '>}</span>
+                child2<span style='color:#d2cd86; '>[</span>i<span style='color:#d2cd86; '>]</span> <span style='color:#d2cd86; '>=</span> temp<span style='color:#b060b0; '>;</span>
+            <span style='color:#b060b0; '>}</span>
+        <span style='color:#b060b0; '>}</span>
+    
+        <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span>make_pair<span style='color:#d2cd86; '>(</span>child1<span style='color:#d2cd86; '>,</span> child2<span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
+    <span style='color:#b060b0; '>}</span>
+                        </code>
+                    </pre>
+                    <h2>CX (Cycle Crossover)</h2>
+                    <p>CX działa poprzez identyfikowanie cykli między rodzicami i wymianę genów zgodnie z tymi cyklami. Cykl to seria genów, które mają powiązane miejsca w obu rodzicach. Każdy cykl zostaje przypisany do jednego z rodziców, co pozwala na generowanie potomków z zachowaniem większej spójności między rodzicami. CX jest szczególnie skuteczny w przypadku problemów, gdzie kolejność elementów ma duże znaczenie i cechy muszą być odpowiednio przekazywane między rodzicami.</p>
+                    <pre class="code-block">
+                        <code>
+    <span style='color:#e66170; font-weight:bold; '>pair</span><span style='color:#d2cd86; '>&lt;</span><span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>vector</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#b060b0; '>></span><span style='color:#d2cd86; '>,</span> <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>vector</span><span style='color:#d2cd86; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#d2cd86; '>></span><span style='color:#d2cd86; '>></span> CX<span style='color:#d2cd86; '>(</span><span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>vector</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#b060b0; '>></span> first<span style='color:#d2cd86; '>,</span> <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>vector</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#b060b0; '>></span> second<span style='color:#d2cd86; '>)</span>
+    <span style='color:#b060b0; '>{</span>
+        <span style='color:#e66170; font-weight:bold; '>int</span> size <span style='color:#d2cd86; '>=</span> first<span style='color:#d2cd86; '>.</span>size<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
+        <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>vector</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#b060b0; '>></span> child1<span style='color:#d2cd86; '>(</span>size<span style='color:#d2cd86; '>,</span> <span style='color:#d2cd86; '>-</span><span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
+        <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>vector</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#b060b0; '>></span> child2<span style='color:#d2cd86; '>(</span>size<span style='color:#d2cd86; '>,</span> <span style='color:#d2cd86; '>-</span><span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
+    
+        <span style='color:#9999a9; '>// Choose a random starting point</span>
+        <span style='color:#e66170; font-weight:bold; '>int</span> start <span style='color:#d2cd86; '>=</span> <span style='color:#e66170; font-weight:bold; '>rand</span><span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>%</span> size<span style='color:#b060b0; '>;</span>
+        <span style='color:#e66170; font-weight:bold; '>int</span> current <span style='color:#d2cd86; '>=</span> start<span style='color:#b060b0; '>;</span>
+        <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>vector</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>bool</span><span style='color:#b060b0; '>></span> visited<span style='color:#d2cd86; '>(</span>size<span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>false</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
+    
+        <span style='color:#9999a9; '>// Perform cycle crossover</span>
+        <span style='color:#e66170; font-weight:bold; '>do</span>
+        <span style='color:#b060b0; '>{</span>
+            child1<span style='color:#d2cd86; '>[</span>current<span style='color:#d2cd86; '>]</span> <span style='color:#d2cd86; '>=</span> first<span style='color:#d2cd86; '>[</span>current<span style='color:#d2cd86; '>]</span><span style='color:#b060b0; '>;</span>
+            child2<span style='color:#d2cd86; '>[</span>current<span style='color:#d2cd86; '>]</span> <span style='color:#d2cd86; '>=</span> second<span style='color:#d2cd86; '>[</span>current<span style='color:#d2cd86; '>]</span><span style='color:#b060b0; '>;</span>
+            visited<span style='color:#d2cd86; '>[</span>current<span style='color:#d2cd86; '>]</span> <span style='color:#d2cd86; '>=</span> <span style='color:#e66170; font-weight:bold; '>true</span><span style='color:#b060b0; '>;</span>
+    
+            <span style='color:#9999a9; '>// Find the corresponding city in the other parent</span>
+            current <span style='color:#d2cd86; '>=</span> <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>find</span><span style='color:#d2cd86; '>(</span>second<span style='color:#d2cd86; '>.</span>begin<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> second<span style='color:#d2cd86; '>.</span>end<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> first<span style='color:#d2cd86; '>[</span>current<span style='color:#d2cd86; '>]</span><span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>-</span> second<span style='color:#d2cd86; '>.</span>begin<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
+        <span style='color:#b060b0; '>}</span> <span style='color:#e66170; font-weight:bold; '>while</span> <span style='color:#d2cd86; '>(</span>current <span style='color:#d2cd86; '>!</span><span style='color:#d2cd86; '>=</span> start <span style='color:#d2cd86; '>&amp;</span><span style='color:#d2cd86; '>&amp;</span> <span style='color:#d2cd86; '>!</span>visited<span style='color:#d2cd86; '>[</span>current<span style='color:#d2cd86; '>]</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
+    
+        <span style='color:#9999a9; '>// Fill in the missing cities in children</span>
+        <span style='color:#e66170; font-weight:bold; '>for</span> <span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>int</span> i <span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>0</span><span style='color:#b060b0; '>;</span> i <span style='color:#d2cd86; '>&lt;</span> size<span style='color:#b060b0; '>;</span> <span style='color:#d2cd86; '>+</span><span style='color:#d2cd86; '>+</span>i<span style='color:#d2cd86; '>)</span>
+        <span style='color:#b060b0; '>{</span>
+            <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>!</span>visited<span style='color:#d2cd86; '>[</span>i<span style='color:#d2cd86; '>]</span><span style='color:#d2cd86; '>)</span>
+            <span style='color:#b060b0; '>{</span>
+                child1<span style='color:#d2cd86; '>[</span>i<span style='color:#d2cd86; '>]</span> <span style='color:#d2cd86; '>=</span> second<span style='color:#d2cd86; '>[</span>i<span style='color:#d2cd86; '>]</span><span style='color:#b060b0; '>;</span>
+                child2<span style='color:#d2cd86; '>[</span>i<span style='color:#d2cd86; '>]</span> <span style='color:#d2cd86; '>=</span> first<span style='color:#d2cd86; '>[</span>i<span style='color:#d2cd86; '>]</span><span style='color:#b060b0; '>;</span>
+            <span style='color:#b060b0; '>}</span>
+        <span style='color:#b060b0; '>}</span>
+    
+        <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span>make_pair<span style='color:#d2cd86; '>(</span>child1<span style='color:#d2cd86; '>,</span> child2<span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
+    <span style='color:#b060b0; '>}</span>
+                        </code>
+                    </pre>
+                </div>
+
+                <a href="https://github.com/xywa5000" class="btn github" target="_blank">Cały projekt w repozytorium na GitHubie</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p style="text-align: center; margin-bottom: 0px;">&copy; 2025 Krzysztof Dobrucki. Wszelkie prawa zastrzeżone. v1.0</p>
+    </footer>
+
+</body>
+</html>
