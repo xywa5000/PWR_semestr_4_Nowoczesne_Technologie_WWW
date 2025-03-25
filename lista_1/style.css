@@ -3,10 +3,8 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    /* font-family: Arial, sans-serif; */
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap');
 
 /* Układ strony */
 body {
@@ -14,7 +12,6 @@ body {
     flex-direction: column;
     min-height: 100vh;
     font-family: 'Raleway'; 
-    font: "Raleway";
 }
 
 /* Header */
@@ -127,7 +124,7 @@ main {
 }
 
 .canva {
-    background: linear-gradient(45deg, #ff0080, white);
+    background: linear-gradient(45deg, #444, white);
     padding: 20px;
     height: 100%;
 }
@@ -169,7 +166,7 @@ summary {
 .about-img img {
     width: 300px;
     height: auto;
-    border-radius: 50%; /* Okrągłe zdjęcie */
+    border-radius: 50%;
 }
 
 /* Sekcja "Work" */
@@ -226,19 +223,19 @@ summary {
 .hobby-img-left img {
     width: 300px;
     height: auto;
-    border-radius: 50%; /* Okrągłe zdjęcie */
+    border-radius: 50%;
 }
 
 .hobby-img-right img {
     width: 300px;
     height: auto;
-    border-radius: 50%; /* Okrągłe zdjęcie */
+    border-radius: 50%;
 }
 
 /* Sekcja "Contact" */
 .contact {
     display: flex;
-    flex-direction: column; /* Domyślnie układ mobilny */
+    flex-direction: column;
     gap: 10px;
     width: 100%;
     padding: 10px;
@@ -255,7 +252,7 @@ summary {
     color: white;
     padding: 15px;
     border-radius: 5px;
-    width: 100%; /* Pełna szerokość */
+    width: 100%;
     transition: 0.3s;
     position: relative;
     margin-top: 5px;
@@ -263,10 +260,10 @@ summary {
 }
 
 /* Kolory przycisków */
-.github { background-color: #444; } /* GitHub: ciemny */
-.linkedin { background-color: #0077b5; } /* LinkedIn: niebieski */
-.mail { background-color: #d44638; } /* Mail: czerwony (Gmail) */
-.youtube { background-color: #ff0000; } /* YouTube: czerwony */
+.github { background-color: #444; }
+.linkedin { background-color: #0077b5; }
+.mail { background-color: #d44638; }
+.youtube { background-color: #ff0000; }
 
 /* Efekt hover dla przycisku mail */
 .btn:hover {
@@ -275,7 +272,6 @@ summary {
 
 
 /* Styl przycisków zmiany widoku */
-
 .content {
     display: none;
     padding: 40px;
@@ -307,10 +303,10 @@ summary {
 }
 .switch-buttons {
     margin-bottom: 20px;
-    display: flex; /* Ustawienie kontenera jako flexbox */
-    justify-content: space-between; /* Rozmieszczenie elementów z równym odstępem */
-    width: 100%;              /* Zajmuje całą szerokość dostępnego miejsca */
-    gap: 20px;                /* Odstęp między elementami */
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    gap: 20px;
 }
 
 .switch-buttons label {
@@ -332,8 +328,8 @@ input[type="radio"] {
 }
 
 .switch-buttons label:hover {
-    background: linear-gradient(45deg, #ff0080, #43005e); /* Gradient na hover */
-    color: white; /* Zmiana koloru tekstu na biały, aby lepiej wyglądał na tle gradientu */
+    background: linear-gradient(45deg, #ff0080, #43005e);
+    color: white;
 }
 
 /* Styl dla sekcji kodu */
@@ -359,7 +355,7 @@ footer {
 }
 
 /* Tryb desktopowy */
-@media (min-width: 768px) {
+@media (min-width: 1000px) {
     header {
         text-align: center;
     }
@@ -412,7 +408,7 @@ footer {
     .about-img img {
         width: 200px;
         height: auto;
-        border-radius: 50%; /* Okrągłe zdjęcie */
+        border-radius: 50%;
     }
 
     .about article {
@@ -484,14 +480,14 @@ footer {
     .hobby-img-left img {
         width: 250px;
         height: auto;
-        border-radius: 50%; /* Okrągłe zdjęcie */
+        border-radius: 50%;
         margin-right: 50px;
     }
 
     .hobby-img-right img {
         width: 250px;
         height: auto;
-        border-radius: 50%; /* Okrągłe zdjęcie */
+        border-radius: 50%;
         margin-left: 50px;
     }
 
