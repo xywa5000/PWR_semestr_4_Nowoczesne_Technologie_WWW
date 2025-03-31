@@ -47,529 +47,528 @@ $background-color_4: #ff0000;
 }
 
 /* Resetowanie domyślnych stylów */
-/* Układ strony */
-/* Header */
-/* Kontener główny */
-/* Nawigacja */
-/* Lista menu */
-/* Pojedyncze opcje menu */
-/* Ostatni element bez obramowania */
-/* Przyciski menu */
-/* Linki w menu */
-/* Efekt wsuwania się podświetlenia */
-/* Ukrywamy domyślnie submenu */
-/* Ukrywamy checkboxy */
-/* Wersja mobilna – rozwijanie menu */
-/* Główna zawartość */
-/* Sekcja "O mnie" */
-/* Sekcja "Work" */
-/* Sekcja "Study" */
-/* Sekcja "Contact" */
-/* Styl przycisków */
-/* Kolory przycisków */
-/* Efekt hover dla przycisku mail */
-/* Styl przycisków zmiany widoku */
-/* Styl dla sekcji kodu */
-/* Stopka */
-/* Tryb desktopowy */
-/* W wersji desktopowej submenu jest zawsze widoczne */
-/* Ukrywamy checkboxy i etykiety w trybie desktop */
-
 * {
-	margin: 0;
-	padding: 0;
-	box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
+/* Układ strony */
 body {
-	display: flex;
-	flex-direction: column;
-	min-height: 100vh;
-	font-family: $font-family_1; // Zmienna
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: $font-family_1; // Zmienna
 }
 
+/* Header */
 header {
-	background: #222;
-	color: $color_1; // Zmienna
-	text-align: center;
-	padding: 15px 0;
-	width: 100%;
+  background: #222;
+  color: $color_1; // Zmienna
+  text-align: center;
+  padding: 15px 0;
+  width: 100%;
 }
 
+/* Kontener główny */
 .container {
-	display: flex;
-	flex-direction: column;
-	flex: 1;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
+/* Nawigacja */
 nav {
-	width: 100%;
-	background: #333;
-	text-align: center;
-	padding: 10px 0;
+  width: 100%;
+  background: #333;
+  text-align: center;
+  padding: 10px 0;
 
-	ul { // Zagnieżdżenie selektorów
-		list-style: none;
-		padding: 0;
+  /* Lista menu */
+  ul { // Zagnieżdżenie selektorów
+    list-style: none;
+    padding: 0;
 
-		li { // Zagnieżdżenie selektorów
-			border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-			padding: 10px 5px;
-			position: relative;
+    /* Pojedyncze opcje menu */
+    li { // Zagnieżdżenie selektorów
+      border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 10px 5px;
+      position: relative;
 
-			&:last-child { // Zagnieżdżenie selektorów
-				border-bottom: none;
-			}
-		}
-	}
+      /* Ostatni element bez obramowania */
+      &:last-child { // Zagnieżdżenie selektorów
+        border-bottom: none;
+      }
+    }
+  }
 }
 
+/* Przyciski menu */
 .nav-top {
-	color: $color_1; // Zmienna
-	text-decoration: none;
-	font-weight: bold;
-	display: block;
-	padding: 8px 15px;
-	cursor: pointer;
-	@include transition(background); // Domieszka
+  color: $color_1; // Zmienna
+  text-decoration: none;
+  font-weight: bold;
+  display: block;
+  padding: 8px 15px;
+  cursor: pointer;
+  @include transition(background); // Domieszka
 }
 
+/* Linki w menu */
 .nav-button {
-	color: $color_1; // Zmienna
-	text-decoration: none;
-	font-weight: bold;
-	display: block;
-	padding: 8px 15px;
-	position: relative;
-	cursor: pointer;
-	z-index: 1;
-	overflow: hidden;
+  color: $color_1; // Zmienna
+  text-decoration: none;
+  font-weight: bold;
+  display: block;
+  padding: 8px 15px;
+  position: relative;
+  cursor: pointer;
+  z-index: 1;
+  overflow: hidden;
 
-	&::before { // Zagnieżdżenie selektorów
-		content: "";
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		background: linear-gradient(45deg, #ff0080, #43005e);
-		z-index: -1;
-		@include transition(transform); // Domieszka
-		transform: translateX(-100%);
-	}
+  /* Efekt wsuwania się podświetlenia */
+  &::before { // Zagnieżdżenie selektorów
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #ff0080, #43005e);
+    z-index: -1;
+    @include transition(transform); // Domieszka
+    transform: translateX(-100%);
+  }
 
-	&:hover { // Zagnieżdżenie selektorów
-		&::before { // Zagnieżdżenie selektorów
-			transform: translateX(0);
-		}
+  &:hover { // Zagnieżdżenie selektorów
+    &::before { // Zagnieżdżenie selektorów
+      transform: translateX(0);
+    }
 
-		color: $color_1; // Zmienna
-	}
+    color: $color_1; // Zmienna
+  }
 }
 
+/* Ukrywamy domyślnie submenu */
 .submenu {
-	display: none;
-	padding-left: 15px;
+  display: none;
+  padding-left: 15px;
 }
 
+/* Ukrywamy checkboxy */
 input[type="checkbox"] {
-	display: none;
+  display: none;
 
-	&:checked { // Zagnieżdżenie selektorów
-		~ {
-			.submenu { // Zagnieżdżenie selektorów
-				display: block;
-			}
-		}
-	}
+  /* Wersja mobilna – rozwijanie menu */
+  &:checked { // Zagnieżdżenie selektorów
+    ~ {
+      .submenu { // Zagnieżdżenie selektorów
+        display: block;
+      }
+    }
+  }
 }
 
+/* Główna zawartość */
 main {
-	flex-grow: 1;
+  flex-grow: 1;
 }
 
 .canva {
-	background: linear-gradient(45deg, #444, white);
-	padding: 20px;
-	height: 100%;
+  background: linear-gradient(45deg, #444, white);
+  padding: 20px;
+  height: 100%;
 }
 
 .canva-main {
-	padding: 20px;
-	height: 100%;
+  padding: 20px;
+  height: 100%;
 }
 
 h2 {
-	margin-top: 15px;
-	margin-bottom: 15px;
+  margin-top: 15px;
+  margin-bottom: 15px;
 }
 
 h3 {
-	margin-top: 15px;
-	margin-bottom: 15px;
+  margin-top: 15px;
+  margin-bottom: 15px;
 }
 
 p {
-	text-align: justify;
-	line-height: 1.5;
-	margin-bottom: 5px;
+  text-align: justify;
+  line-height: 1.5;
+  margin-bottom: 5px;
 }
 
 summary {
-	margin-bottom: 5px;
+  margin-bottom: 5px;
 }
 
+/* Sekcja "O mnie" */
 .about {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	text-align: justify;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: justify;
 
-	img { // Zagnieżdżenie selektorów
-		width: 300px;
-		height: auto;
-		border-radius: 50%;
-	}
+  img { // Zagnieżdżenie selektorów
+    width: 300px;
+    height: auto;
+    border-radius: 50%;
+  }
 }
 
+/* Sekcja "Work" */
 .work {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	text-align: justify;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: justify;
 
-	img { // Zagnieżdżenie selektorów
-		width: 100%;
-		height: auto;
-		margin-top: 40px;
-		margin-bottom: 20px;
-	}
+  img { // Zagnieżdżenie selektorów
+    width: 100%;
+    height: auto;
+    margin-top: 40px;
+    margin-bottom: 20px;
+  }
 }
 
+/* Sekcja "Study" */
 .study {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	text-align: justify;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: justify;
 
-	img { // Zagnieżdżenie selektorów
-		width: 100%;
-		height: auto;
-		margin-top: 40px;
-		margin-bottom: 20px;
-	}
+  img { // Zagnieżdżenie selektorów
+    width: 100%;
+    height: auto;
+    margin-top: 40px;
+    margin-bottom: 20px;
+  }
 }
 
+/* Sekcja "Contact" */
 .article-photo {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	text-align: justify;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: justify;
 
-	img { // Zagnieżdżenie selektorów
-		width: 100%;
-		height: auto;
-		margin-top: 40px;
-		margin-bottom: 20px;
-	}
+  img { // Zagnieżdżenie selektorów
+    width: 100%;
+    height: auto;
+    margin-top: 40px;
+    margin-bottom: 20px;
+  }
 }
 
 .hobby {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	text-align: justify;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: justify;
 
-	img { // Zagnieżdżenie selektorów
-		width: 300px;
-		height: auto;
-		border-radius: 50%;
-	}
+  img { // Zagnieżdżenie selektorów
+    width: 300px;
+    height: auto;
+    border-radius: 50%;
+  }
 }
 
 .contact {
-	display: flex;
-	flex-direction: column;
-	gap: 10px;
-	width: 100%;
-	padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  padding: 10px;
 }
 
+/* Styl przycisków */
 .btn {
-	@extend %btn-base; // Rozszerzenie
+  @extend %btn-base; // Rozszerzenie
 }
 
+/* Kolory przycisków */
 .github {
-	@extend %btn-base; // Rozszerzenie
-	background-color: $background-color_1; // Zmienna
+  @extend %btn-base; // Rozszerzenie
+  background-color: $background-color_1; // Zmienna
 }
 
 .linkedin {
-	@extend %btn-base; // Rozszerzenie
-	background-color: $background-color_2; // Zmienna
+  @extend %btn-base; // Rozszerzenie
+  background-color: $background-color_2; // Zmienna
 }
 
+/* Efekt hover dla przycisku mail */
 .mail {
-	@extend %btn-base; // Rozszerzenie
-	background-color: $background-color_3; // Zmienna
+  @extend %btn-base; // Rozszerzenie
+  background-color: $background-color_3; // Zmienna
 }
 
 .youtube {
-	@extend %btn-base; // Rozszerzenie
-	background-color: $background-color_4; // Zmienna
+  @extend %btn-base; // Rozszerzenie
+  background-color: $background-color_4; // Zmienna
 }
 
+/* Styl przycisków zmiany widoku */
 .content {
-	display: none;
-	padding: 40px;
-	border: 2px solid #333;
-	border-radius: 10px;
-	margin-top: 10px;
-	margin-bottom: 25px;
-	background: #ffffff;
+  display: none;
+  padding: 40px;
+  border: 2px solid #333;
+  border-radius: 10px;
+  margin-top: 10px;
+  margin-bottom: 25px;
+  background: #ffffff;
 }
 
 .content-single {
-	padding: 40px;
-	border: 2px solid #333;
-	border-radius: 10px;
-	margin-top: 10px;
-	margin-bottom: 25px;
-	background: #ffffff;
+  padding: 40px;
+  border: 2px solid #333;
+  border-radius: 10px;
+  margin-top: 10px;
+  margin-bottom: 25px;
+  background: #ffffff;
 }
 
 .content-side {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 #code-info {
-	&:checked { // Zagnieżdżenie selektorów
-		~ {
-			#code-description { // Zagnieżdżenie selektorów
-				display: block;
-			}
-		}
-	}
+  &:checked { // Zagnieżdżenie selektorów
+    ~ {
+      #code-description { // Zagnieżdżenie selektorów
+        display: block;
+      }
+    }
+  }
 }
 
 #code-src {
-	&:checked { // Zagnieżdżenie selektorów
-		~ {
-			#code-source { // Zagnieżdżenie selektorów
-				display: block;
-			}
-		}
-	}
+  &:checked { // Zagnieżdżenie selektorów
+    ~ {
+      #code-source { // Zagnieżdżenie selektorów
+        display: block;
+      }
+    }
+  }
 }
 
 .switch-buttons {
-	margin-bottom: 20px;
-	display: flex;
-	justify-content: space-between;
-	width: 100%;
-	gap: 20px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  gap: 20px;
 
-	label { // Zagnieżdżenie selektorów
-		text-decoration: none;
-		font-size: 18px;
-		font-weight: bold;
-		padding: 10px 20px;
-		background: #444;
-		color: $color_1; // Zmienna
-		border-radius: 5px;
-		margin: 5px;
-		cursor: pointer;
-		display: inline-block;
-		text-align: center;
-		width: 100%;
+  label { // Zagnieżdżenie selektorów
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 10px 20px;
+    background: #444;
+    color: $color_1; // Zmienna
+    border-radius: 5px;
+    margin: 5px;
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
+    width: 100%;
 
-		&:hover { // Zagnieżdżenie selektorów
-			background: linear-gradient(45deg, #ff0080, #43005e);
-			color: $color_1; // Zmienna
-		}
-	}
+    &:hover { // Zagnieżdżenie selektorów
+      background: linear-gradient(45deg, #ff0080, #43005e);
+      color: $color_1; // Zmienna
+    }
+  }
 }
 
 input[type="radio"] {
-	display: none;
+  display: none;
 }
 
+/* Styl dla sekcji kodu */
 .code-block {
-	background: #444;
-	color: $color_2; // Zmienna
-	padding: 10px;
-	border-radius: 5px;
-	font-family: $font-family_2; // Zmienna
-	overflow-x: auto;
-	margin-top: 20px;
-	line-height: 1.3;
-	width: 100%;
+  background: #444;
+  color: $color_2; // Zmienna
+  padding: 10px;
+  border-radius: 5px;
+  font-family: $font-family_2; // Zmienna
+  overflow-x: auto;
+  margin-top: 20px;
+  line-height: 1.3;
+  width: 100%;
 }
 
+/* Stopka */
 footer {
-	background: #222;
-	color: $color_1; // Zmienna
-	text-align: center;
-	padding: 10px 0;
-	width: 100%;
+  background: #222;
+  color: $color_1; // Zmienna
+  text-align: center;
+  padding: 10px 0;
+  width: 100%;
 }
 
+/* Tryb desktopowy */
 @media (min-width: 1000px) { // Zagnieżdżenie selektorów
-	header {
-		text-align: center;
-	}
+  header {
+    text-align: center;
+  }
 
-	.container { // Zagnieżdżenie selektorów
-		flex-direction: row;
-	}
+  .container { // Zagnieżdżenie selektorów
+    flex-direction: row;
+  }
 
-	nav { // Zagnieżdżenie selektorów
-		width: 200px;
-		padding: 0px;
-		text-align: left;
-	}
+  nav { // Zagnieżdżenie selektorów
+    width: 200px;
+    padding: 0px;
+    text-align: left;
+  }
 
-	.submenu { // Zagnieżdżenie selektorów
-		display: block !important;
-	}
+  /* W wersji desktopowej submenu jest zawsze widoczne */
+  .submenu { // Zagnieżdżenie selektorów
+    display: block !important;
+  }
 
-	input[type="checkbox"] { // Zagnieżdżenie selektorów
-		display: none;
-	}
+  /* Ukrywamy checkboxy i etykiety w trybie desktop */
+  input[type="checkbox"] { // Zagnieżdżenie selektorów
+    display: none;
+  }
 
-	label { // Zagnieżdżenie selektorów
-		display: none;
-	}
+  label { // Zagnieżdżenie selektorów
+    display: none;
+  }
 
-	main { // Zagnieżdżenie selektorów
-		flex-grow: 1;
-		display: flex;
-		flex-direction: column;
-	}
+  main { // Zagnieżdżenie selektorów
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
 
-	.main-page { // Zagnieżdżenie selektorów
-		justify-content: space-evenly;
-	}
+  .main-page { // Zagnieżdżenie selektorów
+    justify-content: space-evenly;
+  }
 
-	.canva { // Zagnieżdżenie selektorów
-		background: linear-gradient(45deg, #444, white);
-		padding: 20px;
-		height: 100%;
-	}
+  .canva { // Zagnieżdżenie selektorów
+    background: linear-gradient(45deg, #444, white);
+    padding: 20px;
+    height: 100%;
+  }
 
-	.about { // Zagnieżdżenie selektorów
-		flex-direction: row;
-		align-items: center;
-		text-align: left;
-		text-align: justify;
-		padding: 30px;
+  .about { // Zagnieżdżenie selektorów
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    text-align: justify;
+    padding: 30px;
 
-		article { // Zagnieżdżenie selektorów
-			margin-left: 50px;
-		}
-	}
+    article { // Zagnieżdżenie selektorów
+      margin-left: 50px;
+    }
+  }
 
-	.about-img { // Zagnieżdżenie selektorów
-		img { // Zagnieżdżenie selektorów
-			width: 200px;
-			height: auto;
-			border-radius: 50%;
-		}
-	}
+  .about-img { // Zagnieżdżenie selektorów
+    img { // Zagnieżdżenie selektorów
+      width: 200px;
+      height: auto;
+      border-radius: 50%;
+    }
+  }
 
-	.work { // Zagnieżdżenie selektorów
-		flex-direction: row;
-		align-items: center;
-		text-align: left;
-		text-align: justify;
-		padding: 30px;
+  .work { // Zagnieżdżenie selektorów
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    text-align: justify;
+    padding: 30px;
 
-		article { // Zagnieżdżenie selektorów
-			margin-left: 50px;
-		}
-	}
+    article { // Zagnieżdżenie selektorów
+      margin-left: 50px;
+    }
+  }
 
-	.work-img { // Zagnieżdżenie selektorów
-		img { // Zagnieżdżenie selektorów
-			width: 200px;
-			height: auto;
-		}
-	}
+  .work-img { // Zagnieżdżenie selektorów
+    img { // Zagnieżdżenie selektorów
+      width: 200px;
+      height: auto;
+    }
+  }
 
-	.study { // Zagnieżdżenie selektorów
-		flex-direction: row;
-		align-items: center;
-		text-align: left;
-		text-align: justify;
-		padding: 30px;
+  .study { // Zagnieżdżenie selektorów
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    text-align: justify;
+    padding: 30px;
 
-		article { // Zagnieżdżenie selektorów
-			margin-left: 50px;
-		}
-	}
+    article { // Zagnieżdżenie selektorów
+      margin-left: 50px;
+    }
+  }
 
-	.study-img { // Zagnieżdżenie selektorów
-		img { // Zagnieżdżenie selektorów
-			width: 200px;
-			height: auto;
-		}
-	}
+  .study-img { // Zagnieżdżenie selektorów
+    img { // Zagnieżdżenie selektorów
+      width: 200px;
+      height: auto;
+    }
+  }
 
-	.contact { // Zagnieżdżenie selektorów
-		flex-direction: row;
-	}
+  .contact { // Zagnieżdżenie selektorów
+    flex-direction: row;
+  }
 
-	.article-photo { // Zagnieżdżenie selektorów
-		flex-direction: row;
-		align-items: center;
-		text-align: left;
-		text-align: justify;
+  .article-photo { // Zagnieżdżenie selektorów
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    text-align: justify;
 
-		article { // Zagnieżdżenie selektorów
-			margin-right: 50px;
-		}
-	}
+    article { // Zagnieżdżenie selektorów
+      margin-right: 50px;
+    }
+  }
 
-	.article-photo-img { // Zagnieżdżenie selektorów
-		img { // Zagnieżdżenie selektorów
-			width: 400px;
-		}
-	}
+  .article-photo-img { // Zagnieżdżenie selektorów
+    img { // Zagnieżdżenie selektorów
+      width: 400px;
+    }
+  }
 
-	.hobby { // Zagnieżdżenie selektorów
-		flex-direction: row;
-		align-items: center;
-		text-align: left;
-		text-align: justify;
-		padding-left: 30px;
-		padding-right: 30px;
-	}
+  .hobby { // Zagnieżdżenie selektorów
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    text-align: justify;
+    padding-left: 30px;
+    padding-right: 30px;
+  }
 
-	.hobby-img-left { // Zagnieżdżenie selektorów
-		img { // Zagnieżdżenie selektorów
-			width: 250px;
-			height: auto;
-			border-radius: 50%;
-			margin-right: 50px;
-		}
-	}
+  .hobby-img-left { // Zagnieżdżenie selektorów
+    img { // Zagnieżdżenie selektorów
+      width: 250px;
+      height: auto;
+      border-radius: 50%;
+      margin-right: 50px;
+    }
+  }
 
-	.hobby-img-right { // Zagnieżdżenie selektorów
-		img { // Zagnieżdżenie selektorów
-			width: 250px;
-			height: auto;
-			border-radius: 50%;
-			margin-left: 50px;
-		}
-	}
+  .hobby-img-right { // Zagnieżdżenie selektorów
+    img { // Zagnieżdżenie selektorów
+      width: 250px;
+      height: auto;
+      border-radius: 50%;
+      margin-left: 50px;
+    }
+  }
 
-	.content-side { // Zagnieżdżenie selektorów
-		display: flex;
-		flex-direction: row;
-		align-items: stretch;
-		width: 100%;
-		gap: 20px;
-	}
+  .content-side { // Zagnieżdżenie selektorów
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    width: 100%;
+    gap: 20px;
+  }
 }
