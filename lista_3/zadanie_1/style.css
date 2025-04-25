@@ -1,0 +1,575 @@
+/* Resetowanie domyślnych stylów */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Układ strony */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Raleway';
+}
+
+/* Header */
+header {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    width: 100%;
+}
+
+/* Kontener główny */
+.container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* Nawigacja */
+.main-nav {
+    width: 100%;
+    background: #333;
+    padding: 10px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.nav-links {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+    display: none; /* Ukrywamy domyślnie na mobilnych ekranach */
+    width: 100%;
+}
+
+.nav-links.open {
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-links li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 10px 5px;
+    position: relative;
+}
+
+.nav-links li:last-child {
+    border-bottom: none;
+}
+
+.nav-top {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    display: block;
+    padding: 8px 15px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.nav-button {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    display: block;
+    padding: 8px 15px;
+    position: relative;
+    cursor: pointer;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.nav-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #ff0080, #43005e);
+    z-index: -1;
+    transition: transform 0.3s ease-in-out;
+    transform: translateX(-100%);
+}
+
+.nav-button:hover::before {
+    transform: translateX(0);
+}
+
+.nav-button:hover {
+    color: white;
+}
+
+.submenu {
+    display: none;
+    padding-left: 15px;
+    list-style: none;
+}
+
+.dropdown.open > .submenu {
+    display: block;
+}
+
+.hamburger-menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 21px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: 10px; /* Dodaj margines, aby oddalić od górnej krawędzi */
+}
+
+.hamburger-menu .bar {
+    width: 100%;
+    height: 3px;
+    background-color: white;
+    border-radius: 3px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.hamburger-menu.open .bar:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.hamburger-menu.open .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-menu.open .bar:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+/* Główna zawartość */
+main {
+    flex-grow: 1;
+}
+
+.canva {
+    background: linear-gradient(45deg, #444, white);
+    padding: 20px;
+    height: 100%;
+}
+
+.canva-main {
+    padding: 20px;
+    height: 100%;
+}
+
+h2 {
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+h3 {
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+p {
+    text-align: justify;
+    line-height: 1.5;
+    margin-bottom: 5px;
+}
+
+summary {
+    margin-bottom: 5px;
+}
+
+/* Sekcja "O mnie" */
+.about {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: justify;
+}
+
+.about-img img {
+    width: 300px;
+    height: auto;
+    border-radius: 50%;
+}
+
+/* Sekcja "Work" */
+.work {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: justify;
+}
+
+.work-img img {
+    width: 100%;
+    height: auto;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+/* Sekcja "Study" */
+.study {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: justify;
+}
+
+.study-img img {
+    width: 100%;
+    height: auto;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+.article-photo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: justify;
+}
+
+.article-photo-img img {
+    width: 100%;
+    height: auto;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+.hobby {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: justify;
+}
+
+.hobby-img-left img {
+    width: 300px;
+    height: auto;
+    border-radius: 50%;
+}
+
+.hobby-img-right img {
+    width: 300px;
+    height: auto;
+    border-radius: 50%;
+}
+
+/* Sekcja "Contact" */
+.contact {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    padding: 10px;
+}
+
+/* Styl przycisków */
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    padding: 15px;
+    border-radius: 5px;
+    width: 100%;
+    transition: 0.3s;
+    position: relative;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+/* Kolory przycisków */
+.github { background-color: #444; }
+.linkedin { background-color: #0077b5; }
+.mail { background-color: #d44638; }
+.youtube { background-color: #ff0000; }
+
+/* Efekt hover dla przycisku mail */
+.btn:hover {
+    opacity: 0.8;
+}
+
+/* Styl przycisków zmiany widoku */
+.content {
+    display: none;
+    padding: 40px;
+    border: 2px solid #333;
+    border-radius: 10px;
+    margin-top: 10px;
+    margin-bottom: 25px;
+    background: #ffffff;
+}
+
+.content-single {
+    padding: 40px;
+    border: 2px solid #333;
+    border-radius: 10px;
+    margin-top: 10px;
+    margin-bottom: 25px;
+    background: #ffffff;
+}
+
+.content-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#code-info:checked ~ #code-description,
+#code-src:checked ~ #code-source {
+    display: block;
+}
+.switch-buttons {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    gap: 20px;
+}
+
+.switch-buttons label {
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 10px 20px;
+    background: #444;
+    color: white;
+    border-radius: 5px;
+    margin: 5px;
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
+    width: 100%;
+}
+input[type="radio"] {
+    display: none;
+}
+
+.switch-buttons label:hover {
+    background: linear-gradient(45deg, #ff0080, #43005e);
+    color: white;
+}
+
+/* Styl dla sekcji kodu */
+.code-block {
+    background: #444;
+    color: #dcdcdc;
+    padding: 10px;
+    border-radius: 5px;
+    font-family: monospace;
+    overflow-x: auto;
+    margin-top: 20px;
+    line-height: 1.3;
+    width: 100%;
+}
+
+/* Stopka */
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    width: 100%;
+}
+
+/* Tryb desktopowy */
+@media (min-width: 1000px) {
+    header {
+        text-align: center;
+    }
+
+    .container {
+        flex-direction: row;
+    }
+
+    .main-nav {
+        width: 200px;
+        padding: 0px;
+        align-items: flex-start;
+    }
+
+    .hamburger-menu {
+        display: none; /* Ukrywamy ikonę hamburgera na desktopie */
+    }
+
+    .nav-links {
+        display: flex !important; /* Pokazujemy menu na desktopie */
+        flex-direction: column;
+        text-align: left;
+        width: 100%;
+        list-style: none;
+    }
+
+    .nav-links li {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 10px 15px;
+    }
+
+    .nav-links li:last-child {
+        border-bottom: none;
+    }
+
+    .dropdown {
+        position: relative;
+    }
+
+    .dropdown > a {
+        display: block;
+        padding-right: 25px; /* Miejsce na strzałkę */
+    }
+
+    .dropdown > a::after {
+        content: "▼";
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 0.8em;
+    }
+
+    .dropdown.open > a::after {
+        content: "▲";
+    }
+
+    .submenu {
+        display: none !important; /* Domyślnie ukryte, JS będzie zarządzał widocznością */
+        position: static;
+        background: #333;
+        padding-left: 15px;
+        width: 100%;
+        box-shadow: none;
+        list-style: none;
+    }
+
+    .dropdown.open > .submenu {
+        display: block !important;
+    }
+
+    main {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .main-page {
+        justify-content: space-evenly;
+    }
+
+    .canva {
+        background: linear-gradient(45deg, #444, white);
+        padding: 20px;
+        height: 100%;
+    }
+
+    .about {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        text-align: justify;
+        padding: 30px;
+    }
+
+    .about-img img {
+        width: 200px;
+        height: auto;
+        border-radius: 50%;
+    }
+
+    .about article {
+        margin-left: 50px;
+    }
+
+    .work {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        text-align: justify;
+        padding: 30px;
+    }
+
+    .work-img img {
+        width: 200px;
+        height: auto;
+    }
+
+    .work article {
+        margin-left: 50px;
+    }
+
+    .study {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        text-align: justify;
+        padding: 30px;
+    }
+
+    .study-img img {
+        width: 200px;
+        height: auto;
+    }
+
+    .study article {
+        margin-left: 50px;
+    }
+
+    .contact {
+        flex-direction: row;
+    }
+
+    .article-photo {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        text-align: justify;
+    }
+
+    .article-photo-img img {
+        width: 400px;
+    }
+
+    .article-photo article {
+        margin-right: 50px;
+    }
+
+    .hobby {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        text-align: justify;
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+
+    .hobby-img-left img {
+        width: 250px;
+        height: auto;
+        border-radius: 50%;
+        margin-right: 50px;
+    }
+
+    .hobby-img-right img {
+        width: 250px;
+        height: auto;
+        border-radius: 50%;
+        margin-left: 50px;
+    }
+
+    .content-side {
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        width: 100%;
+        gap: 20px;
+    }
+}
