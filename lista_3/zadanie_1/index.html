@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krzysztof Dobrucki</title>
+    <link href='https://fonts.googleapis.com/css?family=Raleway' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Krzysztof Dobrucki</h1>
+    </header>
+
+    <div class="container">
+        <nav class="main-nav">
+            <button class="hamburger-menu">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </button>
+            <ul class="nav-links">
+                <li><a class="nav-button" href="index.html">Strona Główna</a></li>
+
+                <li class="dropdown">
+                    <a href="#" class="nav-top">Projekty</a>
+                    <ul class="submenu">
+                        <li><a class="nav-button" href="projekt-kompilatora.html">Projekt Kompilatora</a></li>
+                        <li><a class="nav-button" href="algorytmy-metaheurystyczne.html">Algorytmy Metaheurystyczne</a></li>
+                        <li><a class="nav-button" href="kodowanie-danych.html">Kodowanie Danych</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#" class="nav-top">Zainteresowania</a>
+                    <ul class="submenu">
+                        <li><a class="nav-button" href="zainteresowania-matematyka.html">Matematyka</a></li>
+                        <li><a class="nav-button" href="zainteresowania-informatyka.html">Informatyka</a></li>
+                        <li><a class="nav-button" href="zainteresowania-w-czasie-wolnym.html">W Czasie Wolnym</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <main class="main-page">
+            <div class="canva-main">
+                <div class="about">
+                    <figure class="about-img">
+                        <img src="images/profile_photo.jpg" alt="Profile picture">
+                    </figure>
+                    <article>
+                        <h2>O mnie</h2>
+                        <p>Jestem studentem informatyki na Politechnice Wrocławskiej. Moją pasją jest matematyka, szczególnie teoria gier, a także różnorodne zagadnienia z zakresu algorytmów i programowania. Zajmuję się analizą danych, tworzeniem algorytmów głównie w C++ i Python, chociaż czasmi lubię eksperymenty. W wolnych chwilach uwielbiam wędrować po górach, co daje mi okazję do relaksu i spędzenia czasu na świeżym powietrzu. Gram także w szachy, co pozwala mi rozwijać zdolności logicznego myślenia i strategicznego planowania. Dodatkowo, interesuję się grami RPG, które dają mi możliwość kreatywnego wyrażania się w wirtualnych światach. Jestem osobą, która zawsze dąży do rozwoju i chętnie podejmuje wyzwania związane z tworzeniem nowych technologii i rozwiązań w zakresie matematyki i informatyki.</p>
+                    </article>
+                </div>
+
+                <div class="carrer">
+                    <div class="work">
+                        <figure class="work-img">
+                            <img src="images/logo_nokia.jpg" alt="Nokia">
+                        </figure>
+                        <article>
+                            <h2>Praca</h2>
+                            <p>Pracuję obecnie jako tester oprogramowania na przekaźniki sieci 5G, gdzie odpowiadam za testowanie i zapewnianie jakości oprogramowania dla kluczowych komponentów infrastruktury 5G. Wcześniej zdobywałem doświadczenie w Telco Data Science, analizując dane sieciowe i wspierając rozwój algorytmów opartych na analizie dużych zbiorów danych. Moja kariera obecnie jest związana z Nokią, gdzie mam szansę rozwijać się i brać udział w ciekawych projektach takich jak budowanie sieci telefoni na księżycu!</p>
+                        </article>
+                    </div>
+                    <div class="study">
+                        <figure class="study-img">
+                            <img src="images/logo_pwr.jpg" alt="PWR">
+                        </figure>
+                        <article>
+                            <h2>Edukacja</h2>
+                            <p>Ukończyłem XIV Liceum Ogólnokształcące we Wrocławiu, gdzie zdobyłem solidne podstawy w matematyce oraz przedmiotach ścisłych. Obecnie studiuję informatykę algorytmiczną (wydział informatyki i telekomunikacji) na Politechnice Wrocławskiej, gdzie zdobywam wiedzę na temat algorytmiki, teorii grafów czy kryptografii. Obecnie jestem w trakcie pisania pracy inżynierskiej o solverze do popularnej gry logicznej o sumie zerowej. Po ukończeniu studiów planuję zostać na uczelni na drugi stopień.</p>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="contact">
+                    <a href="https://github.com/xywa5000" class="btn github" target="_blank">GitHub</a>
+                    <a href="https://www.linkedin.com/in/krzysztof-dobrucki/" class="btn linkedin" target="_blank">LinkedIn</a>
+                    <div class="btn mail">xywa5000@gmail.com</div>
+                    <a href="https://youtube.com/" class="btn youtube" target="_blank">YouTube</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p style="text-align: center; margin-bottom: 0px;">© 2025 Krzysztof Dobrucki. Wszelkie prawa zastrzeżone. v1.0</p>
+    </footer>
+
+    <script>
+        const hamburgerMenu = document.querySelector('.hamburger-menu');
+        const navLinks = document.querySelector('.nav-links');
+        const dropdownToggles = document.querySelectorAll('.dropdown > a');
+
+        hamburgerMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+
+        dropdownToggles.forEach(toggle => {
+            toggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                const dropdown = toggle.parentNode;
+                dropdown.classList.toggle('open');
+            });
+        });
+    </script>
+
+</body>
+</html>
