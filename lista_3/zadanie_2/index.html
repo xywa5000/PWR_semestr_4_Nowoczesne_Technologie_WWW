@@ -10,10 +10,10 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            justify-content: flex-start; /* Zaczynamy od góry */
+            justify-content: flex-start;
             align-items: center;
             background-color: #f0f0f0;
-            height: 100vh; /* Pełna wysokość viewportu */
+            height: 100vh;
         }
         header, footer {
             width: 100%;
@@ -21,20 +21,27 @@
             color: #fff;
             text-align: center;
             padding: 10px 0;
-            box-sizing: border-box; /* Wliczamy padding i border do szerokości/wysokości */
+            box-sizing: border-box;
+        }
+        header > div {
+            margin-top: 10px;
+        }
+        header label, header select, header button {
+            margin-right: 10px;
+            font-size: 16px;
         }
         header {
-            margin-bottom: 0; /* Usunięto stały margines */
+            margin-bottom: 0;
         }
         footer {
-            margin-top: auto; /* Przypychanie stopki na dół */
+            margin-top: auto;
             position: relative;
             min-height: 40px;
         }
         canvas {
             border: 1px solid #ccc;
             cursor: pointer;
-            margin: 20px 0; /* Dodajemy margines góra i dół dla odstępu */
+            margin: 20px 0;
             box-sizing: border-box;
         }
         #info {
@@ -50,6 +57,16 @@
 <body>
     <header>
         <h1>Układanka</h1>
+        <div>
+            <label for="gridSizeSelect">Rozmiar:</label>
+            <select id="gridSizeSelect">
+                <option value="2">2x2</option>
+                <option value="3" selected>3x3</option>
+                <option value="4">4x4</option>
+                <option value="5">5x5</option>
+            </select>
+            <button id="restartButton">Restart</button>
+        </div>
     </header>
     <canvas id="puzzleCanvas"></canvas>
     <footer>
@@ -63,7 +80,10 @@
         const footer = document.querySelector('footer');
         const ctx = canvas.getContext('2d');
         const infoDiv = document.getElementById('info');
+        const gridSizeSelect = document.getElementById('gridSizeSelect');
+        const restartButton = document.getElementById('restartButton');
         let image = new Image();
+        let tmpGridSize = 3;
         let gridSize = 3;
         let pieces = [];
         let emptyTileIndex;
@@ -76,23 +96,32 @@
             drawPuzzle();
             updateInfo();
         };
-        image.src = 'Eiffel-Paris.jpg'; // Zmień na ścieżkę do Twojego obrazka
+        image.src = 'Colosseum-Rome.jpg'; // Zmień na ścieżkę do Twojego obrazka
+
+        gridSizeSelect.addEventListener('change', function() {
+            tmpGridSize = parseInt(this.value);
+        });
+
+        restartButton.addEventListener('click', function() {
+            gridSize = tmpGridSize;
+            resizeCanvas();
+            initializePuzzle();
+            drawPuzzle();
+            updateInfo();
+        });
 
         function resizeCanvas() {
             const headerHeight = header.offsetHeight;
             const footerHeight = footer.offsetHeight;
-            const availableHeight = window.innerHeight - headerHeight - footerHeight - 40; // Odjęto margines góra i dół canvasa
+            const availableHeight = window.innerHeight - headerHeight - footerHeight - 40;
 
             const imageAspectRatio = image.width / image.height;
 
-            // Ustalamy, czy więcej miejsca jest na szerokość czy na wysokość
             if (canvas.parentElement.offsetWidth / availableHeight > imageAspectRatio) {
-                // Więcej miejsca na szerokość - dopasuj wysokość canvasa
                 canvas.height = availableHeight;
                 canvas.width = availableHeight * imageAspectRatio;
             } else {
-                // Więcej miejsca na wysokość - dopasuj szerokość canvasa
-                canvas.width = Math.min(canvas.parentElement.offsetWidth * 0.95, availableHeight * imageAspectRatio); // Nie przekraczaj szerokości rodzica
+                canvas.width = Math.min(canvas.parentElement.offsetWidth * 0.95, availableHeight * imageAspectRatio);
                 canvas.height = canvas.width / imageAspectRatio;
             }
 
