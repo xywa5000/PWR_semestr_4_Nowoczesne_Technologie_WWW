@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prosta Układanka</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* Zaczynamy od góry */
+            align-items: center;
+            background-color: #f0f0f0;
+            height: 100vh; /* Pełna wysokość viewportu */
+        }
+        header, footer {
+            width: 100%;
+            background-color: #222;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            box-sizing: border-box; /* Wliczamy padding i border do szerokości/wysokości */
+        }
+        header {
+            margin-bottom: 0; /* Usunięto stały margines */
+        }
+        footer {
+            margin-top: auto; /* Przypychanie stopki na dół */
+            position: relative;
+            min-height: 40px;
+        }
+        canvas {
+            border: 1px solid #ccc;
+            cursor: pointer;
+            margin: 20px 0; /* Dodajemy margines góra i dół dla odstępu */
+            box-sizing: border-box;
+        }
+        #info {
+            font-size: 16px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Układanka</h1>
+    </header>
+    <canvas id="puzzleCanvas"></canvas>
+    <footer>
+        <div id="info"></div>
+    </footer>
+
+    <script>
+        const body = document.body;
+        const header = document.querySelector('header');
+        const canvas = document.getElementById('puzzleCanvas');
+        const footer = document.querySelector('footer');
+        const ctx = canvas.getContext('2d');
+        const infoDiv = document.getElementById('info');
+        let image = new Image();
+        let gridSize = 3;
+        let pieces = [];
+        let emptyTileIndex;
+        let pieceWidth;
+        let pieceHeight;
+
+        image.onload = function() {
+            resizeCanvas();
+            initializePuzzle();
+            drawPuzzle();
+            updateInfo();
+        };
+        image.src = 'Eiffel-Paris.jpg'; // Zmień na ścieżkę do Twojego obrazka
+
+        function resizeCanvas() {
+            const headerHeight = header.offsetHeight;
+            const footerHeight = footer.offsetHeight;
+            const availableHeight = window.innerHeight - headerHeight - footerHeight - 40; // Odjęto margines góra i dół canvasa
+
+            const imageAspectRatio = image.width / image.height;
+
+            // Ustalamy, czy więcej miejsca jest na szerokość czy na wysokość
+            if (canvas.parentElement.offsetWidth / availableHeight > imageAspectRatio) {
+                // Więcej miejsca na szerokość - dopasuj wysokość canvasa
+                canvas.height = availableHeight;
+                canvas.width = availableHeight * imageAspectRatio;
+            } else {
+                // Więcej miejsca na wysokość - dopasuj szerokość canvasa
+                canvas.width = Math.min(canvas.parentElement.offsetWidth * 0.95, availableHeight * imageAspectRatio); // Nie przekraczaj szerokości rodzica
+                canvas.height = canvas.width / imageAspectRatio;
+            }
+
+            pieceWidth = canvas.width / gridSize;
+            pieceHeight = canvas.height / gridSize;
+        }
+
+        function initializePuzzle() {
+            pieces = [];
+            for (let i = 0; i < gridSize * gridSize; i++) {
+                const row = Math.floor(i / gridSize);
+                const col = i % gridSize;
+                pieces.push({
+                    index: i,
+                    row: row,
+                    col: col,
+                    x: col * pieceWidth,
+                    y: row * pieceHeight,
+                    isEmpty: false,
+                    isHovered: false
+                });
+            }
+            emptyTileIndex = 0;
+            pieces[0].isEmpty = true;
+        }
+
+        function drawPuzzle() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < pieces.length; i++) {
+                const piece = pieces[i];
+                const drawX = piece.col * pieceWidth;
+                const drawY = piece.row * pieceHeight;
+                if (!piece.isEmpty) {
+                    const sourceX = piece.index % gridSize * (image.width / gridSize);
+                    const sourceY = Math.floor(piece.index / gridSize) * (image.height / gridSize);
+                    ctx.drawImage(image, sourceX, sourceY, image.width / gridSize, image.height / gridSize, drawX, drawY, pieceWidth, pieceHeight);
+                } else {
+                    ctx.fillStyle = 'lightblue';
+                    ctx.fillRect(drawX, drawY, pieceWidth, pieceHeight);
+                }
+                ctx.strokeStyle = '#ccc';
+                ctx.strokeRect(drawX, drawY, pieceWidth, pieceHeight);
+
+                if (!piece.isEmpty && piece.isHovered) {
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+                    ctx.fillRect(drawX, drawY, pieceWidth, pieceHeight);
+                }
+            }
+        }
+
+        function getMousePos(canvas, evt) {
+            const rect = canvas.getBoundingClientRect();
+            return {
+                x: evt.clientX - rect.left,
+                y: evt.clientY - rect.top
+            };
+        }
+
+        function findClickedPiece(mouseX, mouseY) {
+            for (let i = 0; i < pieces.length; i++) {
+                const piece = pieces[i];
+                const drawX = piece.col * pieceWidth;
+                const drawY = piece.row * pieceHeight;
+                if (mouseX >= drawX && mouseX < drawX + pieceWidth &&
+                    mouseY >= drawY && mouseY < drawY + pieceHeight) {
+                    return i;
+                }
+            }
+            return -1;
+        }
+
+        function swapPieces(index1, index2) {
+            const temp = { ...pieces[index1] };
+            pieces[index1] = { ...pieces[index2] };
+            pieces[index2] = temp;
+        }
+
+        function isAdjacent(index1, index2) {
+            const row1 = pieces[index1].row;
+            const col1 = pieces[index1].col;
+            const row2 = pieces[index2].row;
+            const col2 = pieces[index2].col;
+
+            return (Math.abs(row1 - row2) + Math.abs(col1 - col2) === 1);
+        }
+
+        function getAdjacentIndices(emptyIndex) {
+            const row = pieces[emptyIndex].row;
+            const col = pieces[emptyIndex].col;
+            const adjacentIndices = [];
+
+            if (row > 0) {
+                adjacentIndices.push(pieces.findIndex(p => p.row === row - 1 && p.col === col));
+            }
+            if (row < gridSize - 1) {
+                adjacentIndices.push(pieces.findIndex(p => p.row === row + 1 && p.col === col));
+            }
+            if (col > 0) {
+                adjacentIndices.push(pieces.findIndex(p => p.row === row && p.col === col - 1));
+            }
+            if (col < gridSize - 1) {
+                adjacentIndices.push(pieces.findIndex(p => p.row === row && p.col === col + 1));
+            }
+
+            return adjacentIndices;
+        }
+
+        function updateInfo() {
+            const emptyPiece = pieces[emptyTileIndex];
+            const adjacentIndices = getAdjacentIndices(emptyTileIndex);
+            infoDiv.textContent = `Niebieski prostokąt: wiersz ${emptyPiece.row + 1}, kolumna ${emptyPiece.col + 1}. Sąsiednie indeksy: ${adjacentIndices.map(index => pieces[index] ? pieces[index].index + 1 : 'brak').join(', ')}`;
+        }
+
+        canvas.addEventListener('mousemove', function(evt) {
+            const mousePos = getMousePos(canvas, evt);
+            const newHoveredIndex = findClickedPiece(mousePos.x, mousePos.y);
+
+            pieces.forEach(piece => piece.isHovered = false);
+
+            if (newHoveredIndex !== -1 && isAdjacent(newHoveredIndex, emptyTileIndex)) {
+                pieces[newHoveredIndex].isHovered = true;
+                canvas.style.cursor = 'pointer';
+            } else {
+                canvas.style.cursor = 'default';
+            }
+
+            drawPuzzle();
+        });
+
+        canvas.addEventListener('mouseleave', function() {
+            pieces.forEach(piece => piece.isHovered = false);
+            drawPuzzle();
+            canvas.style.cursor = 'default';
+        });
+
+        canvas.addEventListener('click', function(evt) {
+            const mousePos = getMousePos(canvas, evt);
+            const clickedIndex = findClickedPiece(mousePos.x, mousePos.y);
+
+            if (clickedIndex !== -1 && isAdjacent(clickedIndex, emptyTileIndex)) {
+                const emptyRow = pieces[emptyTileIndex].row;
+                const emptyCol = pieces[emptyTileIndex].col;
+
+                pieces[emptyTileIndex].row = pieces[clickedIndex].row;
+                pieces[emptyTileIndex].col = pieces[clickedIndex].col;
+
+                pieces[clickedIndex].row = emptyRow;
+                pieces[clickedIndex].col = emptyCol;
+
+                emptyTileIndex = pieces.findIndex(p => p.isEmpty);
+
+                drawPuzzle();
+                updateInfo();
+            }
+        });
+
+        window.addEventListener('resize', resizeCanvas);
+    </script>
+</body>
+</html>
