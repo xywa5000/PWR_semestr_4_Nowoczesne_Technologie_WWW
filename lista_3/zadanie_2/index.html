@@ -14,43 +14,68 @@
             align-items: center;
             background-color: #f0f0f0;
             height: 100vh;
+            font-family: sans-serif;
         }
         header, footer {
             width: 100%;
             background-color: #222;
             color: #fff;
             text-align: center;
-            padding: 10px 0;
+            padding: 15px 0;
             box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        header h1 {
+            margin-bottom: 10px;
         }
         header > div {
-            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
         }
-        header label, header select, header button {
-            margin-right: 10px;
+        header label {
             font-size: 16px;
+            color: #eee;
         }
-        header {
-            margin-bottom: 0;
+        header select, header button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
         }
-        footer {
-            margin-top: auto;
-            position: relative;
-            min-height: 40px;
+        header select {
+            background-color: #444;
+            color: #eee;
+        }
+        header select option {
+            background-color: #222;
+            color: #eee;
+        }
+        header button {
+            background-color: #555;
+            color: #eee;
+            transition: background-color 0.3s ease;
+        }
+        header button:hover {
+            background-color: #777;
         }
         canvas {
             border: 1px solid #ccc;
             cursor: pointer;
             margin: 20px 0;
             box-sizing: border-box;
+            box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
         }
-        #info {
-            font-size: 16px;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            white-space: nowrap;
+        footer {
+            margin-top: auto;
+            position: relative;
+            min-height: 40px;
+            flex-direction: row;
+            padding: 10px 20px;
         }
     </style>
 </head>
@@ -58,12 +83,19 @@
     <header>
         <h1>Układanka</h1>
         <div>
-            <label for="gridSizeSelect">Rozmiar:</label>
-            <select id="gridSizeSelect">
-                <option value="2">2x2</option>
-                <option value="3" selected>3x3</option>
-                <option value="4">4x4</option>
-                <option value="5">5x5</option>
+            <label for="rowsSelect">Wiersze:</label>
+            <select id="rowsSelect">
+                <option value="2">2</option>
+                <option value="3" selected>3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+            <label for="colsSelect">Kolumny:</label>
+            <select id="colsSelect">
+                <option value="2">2</option>
+                <option value="3" selected>3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
             </select>
             <button id="restartButton">Restart</button>
             <button id="mixButton">Mix</button>
@@ -81,12 +113,16 @@
         const footer = document.querySelector('footer');
         const ctx = canvas.getContext('2d');
         const infoDiv = document.getElementById('info');
-        const gridSizeSelect = document.getElementById('gridSizeSelect');
+        const rowsSelect = document.getElementById('rowsSelect'); // Nowy select dla wierszy
+        const colsSelect = document.getElementById('colsSelect'); // Nowy select dla kolumn
         const restartButton = document.getElementById('restartButton');
         const mixButton = document.getElementById('mixButton');
         let image = new Image();
-        let tmpGridSize = 3;
-        let gridSize = 3;
+        let tmpRows = 3; // Bazowa liczba wierszy
+        let tmpCols = 3; // Bazowa liczba kolumn
+        let gridSize = 3; // Tymczasowo zachowujemy gridSize do obliczeń
+        let numRows = 3; // Aktualna liczba wierszy
+        let numCols = 3; // Aktualna liczba kolumn
         let pieces = [];
         let emptyTileIndex;
         let pieceWidth;
@@ -100,12 +136,18 @@
         };
         image.src = 'Colosseum-Rome.jpg';
 
-        gridSizeSelect.addEventListener('change', function() {
-            tmpGridSize = parseInt(this.value);
+        rowsSelect.addEventListener('change', function() {
+            tmpRows = parseInt(this.value);
+        });
+
+        colsSelect.addEventListener('change', function() {
+            tmpCols = parseInt(this.value);
         });
 
         restartButton.addEventListener('click', function() {
-            gridSize = tmpGridSize;
+            numRows = tmpRows;
+            numCols = tmpCols;
+            gridSize = numRows * numCols; // Aktualizujemy gridSize
             resizeCanvas();
             initializePuzzle();
             drawPuzzle();
@@ -128,19 +170,19 @@
                 canvas.height = canvas.width / imageAspectRatio;
             }
 
-            pieceWidth = canvas.width / gridSize;
-            pieceHeight = canvas.height / gridSize;
+            pieceWidth = canvas.width / numCols; // Używamy numCols
+            pieceHeight = canvas.height / numRows; // Używamy numRows
             drawPuzzle();
         }
 
         function initializePuzzle() {
             pieces = [];
-            for (let i = 0; i < gridSize * gridSize; i++) {
-                const row = Math.floor(i / gridSize);
-                const col = i % gridSize;
+            for (let i = 0; i < numRows * numCols; i++) { // Używamy numRows i numCols
+                const row = Math.floor(i / numCols); // Używamy numCols
+                const col = i % numCols; // Używamy numCols
                 pieces.push({
                     index: i,
-                    targetIndex: i, // Dodajemy docelowy indeks
+                    targetIndex: i,
                     row: row,
                     col: col,
                     x: col * pieceWidth,
@@ -160,9 +202,9 @@
                 const drawX = piece.col * pieceWidth;
                 const drawY = piece.row * pieceHeight;
                 if (!piece.isEmpty) {
-                    const sourceX = piece.index % gridSize * (image.width / gridSize);
-                    const sourceY = Math.floor(piece.index / gridSize) * (image.height / gridSize);
-                    ctx.drawImage(image, sourceX, sourceY, image.width / gridSize, image.height / gridSize, drawX, drawY, pieceWidth, pieceHeight);
+                    const sourceX = piece.index % numCols * (image.width / numCols); // Używamy numCols
+                    const sourceY = Math.floor(piece.index / numCols) * (image.height / numRows); // Używamy numRows
+                    ctx.drawImage(image, sourceX, sourceY, image.width / numCols, image.height / numRows, drawX, drawY, pieceWidth, pieceHeight);
                 } else {
                     ctx.fillStyle = 'lightblue';
                     ctx.fillRect(drawX, drawY, pieceWidth, pieceHeight);
@@ -221,13 +263,13 @@
             if (row > 0) {
                 adjacentIndices.push(pieces.findIndex(p => p.row === row - 1 && p.col === col));
             }
-            if (row < gridSize - 1) {
+            if (row < numRows - 1) { // Używamy numRows
                 adjacentIndices.push(pieces.findIndex(p => p.row === row + 1 && p.col === col));
             }
             if (col > 0) {
                 adjacentIndices.push(pieces.findIndex(p => p.row === row && p.col === col - 1));
             }
-            if (col < gridSize - 1) {
+            if (col < numCols - 1) { // Używamy numCols
                 adjacentIndices.push(pieces.findIndex(p => p.row === row && p.col === col + 1));
             }
 
@@ -242,7 +284,7 @@
 
         function checkWin() {
             for (let i = 0; i < pieces.length; i++) {
-                const expectedIndex = pieces[i].row * gridSize + pieces[i].col;
+                const expectedIndex = pieces[i].row * numCols + pieces[i].col; // Używamy numCols
                 if (pieces[i].index !== expectedIndex && !pieces[i].isEmpty) {
                     return false;
                 }
@@ -291,7 +333,7 @@
 
                 drawPuzzle();
                 updateInfo();
-                checkWin(); // Sprawdzamy wygraną po każdym ruchu
+                checkWin();
             }
         });
 
@@ -318,8 +360,9 @@
             }
             drawPuzzle();
             updateInfo();
-            checkWin(); // Sprawdzamy wygraną po wymieszaniu
+            checkWin();
         }
+
     </script>
 </body>
 </html>
