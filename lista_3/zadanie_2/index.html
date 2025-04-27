@@ -23,7 +23,7 @@
             padding: 20px;
         }
 
-        .main-content > canvas {
+        .main-content>canvas {
             border: 1px solid #ccc;
             cursor: pointer;
             box-sizing: border-box;
@@ -33,14 +33,16 @@
         }
 
         .right-menu {
-            width: 250px; /* Możesz dostosować szerokość menu */
+            width: 250px;
+            /* Możesz dostosować szerokość menu */
             background-color: #333;
             color: #fff;
             padding: 20px;
             box-sizing: border-box;
             display: flex;
             flex-direction: column;
-            align-items: stretch; /* Rozciągnij elementy menu na całą szerokość */
+            align-items: stretch;
+            /* Rozciągnij elementy menu na całą szerokość */
         }
 
         .right-menu h1 {
@@ -86,7 +88,8 @@
         }
 
         #info {
-            margin-top: auto; /* Przyciśnij info do dołu menu */
+            margin-top: auto;
+            /* Przyciśnij info do dołu menu */
             font-size: 14px;
             color: #ddd;
             text-align: center;
@@ -142,6 +145,7 @@
         const resetButton = document.getElementById('resetButton');
         let image = new Image();
         let tmpImageSrc = 'Colosseum-Rome.jpg';
+        let imageScr = 'Colosseum-Rome.jpg';
         let tmpRows = 3;
         let tmpCols = 3;
         let gridSize = 3;
@@ -152,13 +156,64 @@
         let pieceWidth;
         let pieceHeight;
 
+        const GAME_STATE_KEY = 'puzzleGameState';
+
+        // Funkcja do zapisywania stanu gry w localStorage
+        function saveGameState() {
+            const state = {
+                imageSrc: image.src,
+                numRows: numRows,
+                numCols: numCols,
+                pieces: pieces.map(p => ({ ...p })), // Kopia obiektów
+                emptyTileIndex: emptyTileIndex
+            };
+            localStorage.setItem(GAME_STATE_KEY, JSON.stringify(state));
+        }
+
+        // Funkcja do ładowania stanu gry z localStorage
+        function loadGameState() {
+            const storedState = localStorage.getItem(GAME_STATE_KEY);
+            if (storedState) {
+                const state = JSON.parse(storedState);
+                imageSrc = state.imageSrc; // Ustaw tymczasowe źródło obrazu
+                numRows = state.numRows;     // Ustaw tymczasową liczbę wierszy
+                numCols = state.numCols;     // Ustaw tymczasową liczbę kolumn
+                pieces = state.pieces.map(p => ({ ...p }));
+                emptyTileIndex = state.emptyTileIndex;
+                gridSize = numRows * numCols;
+                return true;
+            }
+            return false;
+        }
+
+        function  getImageFromMemory() {
+            const storedState = localStorage.getItem(GAME_STATE_KEY);
+            if (storedState) {
+                try {
+                    const state = JSON.parse(storedState);
+                    return state.imageSrc;
+                } catch (error) {
+                    console.error("Błąd podczas parsowania zapisanego stanu gry:", error);
+                    return null;
+                }
+            }
+            return null; // Brak zapisanego stanu gry
+        }
+
         image.onload = function () {
+            if (!loadGameState()) {
+                initializePuzzle();
+            }
             resizeCanvas();
-            initializePuzzle();
             drawPuzzle();
             updateInfo();
+            saveGameState();
         };
-        image.src = tmpImageSrc;
+        const zapisaneSrc =  getImageFromMemory();
+        if (zapisaneSrc) {
+            imageScr = zapisaneSrc;
+        }
+        image.src = imageScr;
 
         rowsSelect.addEventListener('change', function () {
             tmpRows = parseInt(this.value);
@@ -175,25 +230,30 @@
         newGameButton.addEventListener('click', function () {
             numRows = tmpRows;
             numCols = tmpCols;
+            imageScr = tmpImageSrc;
             image.src = tmpImageSrc;
             gridSize = numRows * numCols;
             resizeCanvas();
             initializePuzzle();
             drawPuzzle();
             updateInfo();
+            saveGameState();
         });
 
         mixButton.addEventListener('click', mixPuzzle);
 
         resetButton.addEventListener('click', function () {
+            localStorage.removeItem(GAME_STATE_KEY);
             numRows = 3;
             numCols = 3;
+            imageScr = 'Colosseum-Rome.jpg';
             image.src = 'Colosseum-Rome.jpg';
             gridSize = numRows * numCols;
             resizeCanvas();
             initializePuzzle();
             drawPuzzle();
             updateInfo();
+            saveGameState();
         });
 
         function resizeCanvas() {
@@ -378,6 +438,7 @@
                 drawPuzzle();
                 updateInfo();
                 checkWin();
+                saveGameState();
             }
         });
 
@@ -405,6 +466,7 @@
             drawPuzzle();
             updateInfo();
             checkWin();
+            saveGameState();
         }
 
     </script>
