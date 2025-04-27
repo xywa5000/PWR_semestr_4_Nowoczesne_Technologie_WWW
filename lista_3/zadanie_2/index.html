@@ -10,137 +10,138 @@
             margin: 0;
             overflow: hidden;
             display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-            align-items: center;
+            font-family: sans-serif;
             background-color: #f0f0f0;
             height: 100vh;
-            font-family: sans-serif;
         }
 
-        header,
-        footer {
-            width: 100%;
-            background-color: #222;
-            color: #fff;
-            text-align: center;
-            padding: 15px 0;
-            box-sizing: border-box;
+        .main-content {
+            flex-grow: 1;
             display: flex;
             justify-content: center;
             align-items: center;
-            flex-direction: column;
+            padding: 20px;
         }
 
-        header h1 {
-            margin-bottom: 10px;
+        .main-content > canvas {
+            border: 1px solid #ccc;
+            cursor: pointer;
+            box-sizing: border-box;
+            box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
+            max-width: 100%;
+            max-height: 100%;
         }
 
-        header>div {
+        .right-menu {
+            width: 250px; /* Możesz dostosować szerokość menu */
+            background-color: #333;
+            color: #fff;
+            padding: 20px;
+            box-sizing: border-box;
             display: flex;
-            gap: 10px;
-            align-items: center;
+            flex-direction: column;
+            align-items: stretch; /* Rozciągnij elementy menu na całą szerokość */
         }
 
-        header label {
+        .right-menu h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .controls label {
             font-size: 16px;
             color: #eee;
         }
 
-        header select,
-        header button {
-            padding: 8px 12px;
+        .controls select,
+        .controls button {
+            padding: 10px 15px;
             border: none;
             border-radius: 5px;
             font-size: 16px;
             cursor: pointer;
-        }
-
-        header select {
-            background-color: #444;
-            color: #eee;
-        }
-
-        header select option {
-            background-color: #222;
-            color: #eee;
-        }
-
-        header button {
             background-color: #555;
             color: #eee;
             transition: background-color 0.3s ease;
         }
 
-        header button:hover {
+        .controls select {
+            background-color: #444;
+        }
+
+        .controls select option {
+            background-color: #222;
+            color: #eee;
+        }
+
+        .controls button:hover {
             background-color: #777;
         }
 
-        canvas {
-            border: 1px solid #ccc;
-            cursor: pointer;
-            margin: 20px 0;
-            box-sizing: border-box;
-            box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
-        }
-
-        footer {
-            margin-top: auto;
-            position: relative;
-            min-height: 40px;
-            flex-direction: row;
-            padding: 10px 20px;
+        #info {
+            margin-top: auto; /* Przyciśnij info do dołu menu */
+            font-size: 14px;
+            color: #ddd;
+            text-align: center;
         }
     </style>
 </head>
 
 <body>
-    <header>
-        <h1>Układanka</h1>
-        <div>
-            <label for="rowsSelect">Wiersze:</label>
+    <div class="main-content">
+        <canvas id="puzzleCanvas"></canvas>
+    </div>
+    <nav class="right-menu">
+        <h1>15 puzzle</h1>
+        <div class="controls">
+            <label for="rowsSelect">Rows:</label>
             <select id="rowsSelect">
                 <option value="2">2</option>
                 <option value="3" selected>3</option>
                 <option value="4">4</option>
                 <option value="5">5</option>
             </select>
-            <label for="colsSelect">Kolumny:</label>
+            <label for="colsSelect">Columns:</label>
             <select id="colsSelect">
                 <option value="2">2</option>
                 <option value="3" selected>3</option>
                 <option value="4">4</option>
                 <option value="5">5</option>
             </select>
-            <label for="imageSelect">Obraz:</label>
+            <label for="imageSelect">Image:</label>
             <select id="imageSelect">
-                <option value="Colosseum-Rome.jpg" selected>Koloseum</option>
-                <option value="Eiffel-Paris.jpg">Wieża Eiffla</option>
-                <option value="Great-Wall-of-China.jpg">Mur Chiński</option>
+                <option value="Colosseum-Rome.jpg" selected>Colosseum</option>
+                <option value="Eiffel-Paris.jpg">Eiffel Tower</option>
+                <option value="Great-Wall-of-China.jpg">Great Wall</option>
+                <option value="New-York.jpg">New York</option>
             </select>
-            <button id="restartButton">Restart</button>
-            <button id="mixButton">Mix</button>
+            <button id="newGameButton">New Game</button>
+            <button id="mixButton">Shuffle</button>
+            <button id="resetButton">Reset</button>
         </div>
-    </header>
-    <canvas id="puzzleCanvas"></canvas>
-    <footer>
         <div id="info"></div>
-    </footer>
+    </nav>
 
     <script>
         const body = document.body;
-        const header = document.querySelector('header');
         const canvas = document.getElementById('puzzleCanvas');
-        const footer = document.querySelector('footer');
-        const ctx = canvas.getContext('2d');
+        const rightMenu = document.querySelector('.right-menu');
         const infoDiv = document.getElementById('info');
         const rowsSelect = document.getElementById('rowsSelect');
         const colsSelect = document.getElementById('colsSelect');
-        const imageSelect = document.getElementById('imageSelect'); // Nowy select dla obrazków
-        const restartButton = document.getElementById('restartButton');
+        const imageSelect = document.getElementById('imageSelect');
+        const newGameButton = document.getElementById('newGameButton');
         const mixButton = document.getElementById('mixButton');
+        const resetButton = document.getElementById('resetButton');
         let image = new Image();
-        let tmpImageSrc = 'Colosseum-Rome.jpg'; // Domyślny obrazek
+        let tmpImageSrc = 'Colosseum-Rome.jpg';
         let tmpRows = 3;
         let tmpCols = 3;
         let gridSize = 3;
@@ -157,7 +158,7 @@
             drawPuzzle();
             updateInfo();
         };
-        image.src = tmpImageSrc; // Ustawiamy domyślny obrazek
+        image.src = tmpImageSrc;
 
         rowsSelect.addEventListener('change', function () {
             tmpRows = parseInt(this.value);
@@ -168,13 +169,13 @@
         });
 
         imageSelect.addEventListener('change', function () {
-            tmpImageSrc = this.value; // Aktualizujemy źródło tymczasowego obrazka
+            tmpImageSrc = this.value;
         });
 
-        restartButton.addEventListener('click', function () {
+        newGameButton.addEventListener('click', function () {
             numRows = tmpRows;
             numCols = tmpCols;
-            image.src = tmpImageSrc; // Ładujemy wybrany obrazek przy restarcie
+            image.src = tmpImageSrc;
             gridSize = numRows * numCols;
             resizeCanvas();
             initializePuzzle();
@@ -184,19 +185,33 @@
 
         mixButton.addEventListener('click', mixPuzzle);
 
+        resetButton.addEventListener('click', function () {
+            numRows = 3;
+            numCols = 3;
+            image.src = 'Colosseum-Rome.jpg';
+            gridSize = numRows * numCols;
+            resizeCanvas();
+            initializePuzzle();
+            drawPuzzle();
+            updateInfo();
+        });
+
         function resizeCanvas() {
-            const headerHeight = header.offsetHeight;
-            const footerHeight = footer.offsetHeight;
-            const availableHeight = window.innerHeight - headerHeight - footerHeight - 40;
+            const availableWidth = window.innerWidth - rightMenu.offsetWidth - 40; // Odjęcie szerokości menu i marginesu
+            const availableHeight = window.innerHeight - 40; // Odjęcie marginesu
             const imageAspectRatio = image.width / image.height;
 
-            if (canvas.parentElement.offsetWidth / availableHeight > imageAspectRatio) {
-                canvas.height = availableHeight;
-                canvas.width = availableHeight * imageAspectRatio;
-            } else {
-                canvas.width = Math.min(canvas.parentElement.offsetWidth * 0.95, availableHeight * imageAspectRatio);
-                canvas.height = canvas.width / imageAspectRatio;
+            let newCanvasWidth = Math.min(availableWidth, availableHeight * imageAspectRatio);
+            let newCanvasHeight = newCanvasWidth / imageAspectRatio;
+
+            // Sprawdzenie, czy nowa wysokość nie przekracza dostępnej wysokości
+            if (newCanvasHeight > availableHeight) {
+                newCanvasHeight = availableHeight;
+                newCanvasWidth = newCanvasHeight * imageAspectRatio;
             }
+
+            canvas.width = newCanvasWidth;
+            canvas.height = newCanvasHeight;
 
             pieceWidth = canvas.width / numCols;
             pieceHeight = canvas.height / numRows;
@@ -224,6 +239,7 @@
         }
 
         function drawPuzzle() {
+            ctx = canvas.getContext('2d');
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             for (let i = 0; i < pieces.length; i++) {
                 const piece = pieces[i];
@@ -234,7 +250,7 @@
                     const sourceY = Math.floor(piece.index / numCols) * (image.height / numRows);
                     ctx.drawImage(image, sourceX, sourceY, image.width / numCols, image.height / numRows, drawX, drawY, pieceWidth, pieceHeight);
                 } else {
-                    ctx.fillStyle = 'lightblue';
+                    ctx.fillStyle = 'darkgrey';
                     ctx.fillRect(drawX, drawY, pieceWidth, pieceHeight);
                 }
                 ctx.strokeStyle = '#ccc';
@@ -307,7 +323,7 @@
         function updateInfo() {
             const emptyPiece = pieces[emptyTileIndex];
             const adjacentIndices = getAdjacentIndices(emptyTileIndex);
-            infoDiv.textContent = `Niebieski prostokąt: wiersz ${emptyPiece.row + 1}, kolumna ${emptyPiece.col + 1}. Sąsiednie indeksy: ${adjacentIndices.map(index => pieces[index] ? pieces[index].index + 1 : 'brak').join(', ')}`;
+            infoDiv.innerHTML = `Blank = (${emptyPiece.row + 1}; ${emptyPiece.col + 1}) <br> Neighbors = {${adjacentIndices.map(index => pieces[index] ? pieces[index].index + 1 : 'brak').join(', ')}}`;
         }
 
         function checkWin() {
