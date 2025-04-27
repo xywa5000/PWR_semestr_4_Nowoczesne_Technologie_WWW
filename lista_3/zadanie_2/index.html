@@ -66,6 +66,7 @@
                 <option value="5">5x5</option>
             </select>
             <button id="restartButton">Restart</button>
+            <button id="mixButton">Mix</button>
         </div>
     </header>
     <canvas id="puzzleCanvas"></canvas>
@@ -82,6 +83,7 @@
         const infoDiv = document.getElementById('info');
         const gridSizeSelect = document.getElementById('gridSizeSelect');
         const restartButton = document.getElementById('restartButton');
+        const mixButton = document.getElementById('mixButton');
         let image = new Image();
         let tmpGridSize = 3;
         let gridSize = 3;
@@ -96,7 +98,7 @@
             drawPuzzle();
             updateInfo();
         };
-        image.src = 'Colosseum-Rome.jpg'; // Zmień na ścieżkę do Twojego obrazka
+        image.src = 'Colosseum-Rome.jpg';
 
         gridSizeSelect.addEventListener('change', function() {
             tmpGridSize = parseInt(this.value);
@@ -110,11 +112,12 @@
             updateInfo();
         });
 
+        mixButton.addEventListener('click', mixPuzzle);
+
         function resizeCanvas() {
             const headerHeight = header.offsetHeight;
             const footerHeight = footer.offsetHeight;
             const availableHeight = window.innerHeight - headerHeight - footerHeight - 40;
-
             const imageAspectRatio = image.width / image.height;
 
             if (canvas.parentElement.offsetWidth / availableHeight > imageAspectRatio) {
@@ -127,6 +130,7 @@
 
             pieceWidth = canvas.width / gridSize;
             pieceHeight = canvas.height / gridSize;
+            drawPuzzle();
         }
 
         function initializePuzzle() {
@@ -136,6 +140,7 @@
                 const col = i % gridSize;
                 pieces.push({
                     index: i,
+                    targetIndex: i, // Dodajemy docelowy indeks
                     row: row,
                     col: col,
                     x: col * pieceWidth,
@@ -235,6 +240,17 @@
             infoDiv.textContent = `Niebieski prostokąt: wiersz ${emptyPiece.row + 1}, kolumna ${emptyPiece.col + 1}. Sąsiednie indeksy: ${adjacentIndices.map(index => pieces[index] ? pieces[index].index + 1 : 'brak').join(', ')}`;
         }
 
+        function checkWin() {
+            for (let i = 0; i < pieces.length; i++) {
+                const expectedIndex = pieces[i].row * gridSize + pieces[i].col;
+                if (pieces[i].index !== expectedIndex && !pieces[i].isEmpty) {
+                    return false;
+                }
+            }
+            alert('Gratulacje! Ułożyłeś układankę!');
+            return true;
+        }
+
         canvas.addEventListener('mousemove', function(evt) {
             const mousePos = getMousePos(canvas, evt);
             const newHoveredIndex = findClickedPiece(mousePos.x, mousePos.y);
@@ -275,10 +291,35 @@
 
                 drawPuzzle();
                 updateInfo();
+                checkWin(); // Sprawdzamy wygraną po każdym ruchu
             }
         });
 
         window.addEventListener('resize', resizeCanvas);
+
+        function mixPuzzle() {
+            for (let i = 0; i < 100; i++) {
+                const adjacentIndices = getAdjacentIndices(emptyTileIndex);
+                if (adjacentIndices.length > 0) {
+                    const randomIndex = Math.floor(Math.random() * adjacentIndices.length);
+                    const swapIndex = adjacentIndices[randomIndex];
+
+                    const emptyRow = pieces[emptyTileIndex].row;
+                    const emptyCol = pieces[emptyTileIndex].col;
+
+                    pieces[emptyTileIndex].row = pieces[swapIndex].row;
+                    pieces[emptyTileIndex].col = pieces[swapIndex].col;
+
+                    pieces[swapIndex].row = emptyRow;
+                    pieces[swapIndex].col = emptyCol;
+
+                    emptyTileIndex = pieces.findIndex(p => p.isEmpty);
+                }
+            }
+            drawPuzzle();
+            updateInfo();
+            checkWin(); // Sprawdzamy wygraną po wymieszaniu
+        }
     </script>
 </body>
 </html>
