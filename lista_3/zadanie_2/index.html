@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +17,9 @@
             height: 100vh;
             font-family: sans-serif;
         }
-        header, footer {
+
+        header,
+        footer {
             width: 100%;
             background-color: #222;
             color: #fff;
@@ -28,41 +31,51 @@
             align-items: center;
             flex-direction: column;
         }
+
         header h1 {
             margin-bottom: 10px;
         }
-        header > div {
+
+        header>div {
             display: flex;
             gap: 10px;
             align-items: center;
         }
+
         header label {
             font-size: 16px;
             color: #eee;
         }
-        header select, header button {
+
+        header select,
+        header button {
             padding: 8px 12px;
             border: none;
             border-radius: 5px;
             font-size: 16px;
             cursor: pointer;
         }
+
         header select {
             background-color: #444;
             color: #eee;
         }
+
         header select option {
             background-color: #222;
             color: #eee;
         }
+
         header button {
             background-color: #555;
             color: #eee;
             transition: background-color 0.3s ease;
         }
+
         header button:hover {
             background-color: #777;
         }
+
         canvas {
             border: 1px solid #ccc;
             cursor: pointer;
@@ -70,6 +83,7 @@
             box-sizing: border-box;
             box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
         }
+
         footer {
             margin-top: auto;
             position: relative;
@@ -79,6 +93,7 @@
         }
     </style>
 </head>
+
 <body>
     <header>
         <h1>Układanka</h1>
@@ -97,6 +112,12 @@
                 <option value="4">4</option>
                 <option value="5">5</option>
             </select>
+            <label for="imageSelect">Obraz:</label>
+            <select id="imageSelect">
+                <option value="Colosseum-Rome.jpg" selected>Koloseum</option>
+                <option value="Eiffel-Paris.jpg">Wieża Eiffla</option>
+                <option value="Great-Wall-of-China.jpg">Mur Chiński</option>
+            </select>
             <button id="restartButton">Restart</button>
             <button id="mixButton">Mix</button>
         </div>
@@ -113,41 +134,48 @@
         const footer = document.querySelector('footer');
         const ctx = canvas.getContext('2d');
         const infoDiv = document.getElementById('info');
-        const rowsSelect = document.getElementById('rowsSelect'); // Nowy select dla wierszy
-        const colsSelect = document.getElementById('colsSelect'); // Nowy select dla kolumn
+        const rowsSelect = document.getElementById('rowsSelect');
+        const colsSelect = document.getElementById('colsSelect');
+        const imageSelect = document.getElementById('imageSelect'); // Nowy select dla obrazków
         const restartButton = document.getElementById('restartButton');
         const mixButton = document.getElementById('mixButton');
         let image = new Image();
-        let tmpRows = 3; // Bazowa liczba wierszy
-        let tmpCols = 3; // Bazowa liczba kolumn
-        let gridSize = 3; // Tymczasowo zachowujemy gridSize do obliczeń
-        let numRows = 3; // Aktualna liczba wierszy
-        let numCols = 3; // Aktualna liczba kolumn
+        let tmpImageSrc = 'Colosseum-Rome.jpg'; // Domyślny obrazek
+        let tmpRows = 3;
+        let tmpCols = 3;
+        let gridSize = 3;
+        let numRows = 3;
+        let numCols = 3;
         let pieces = [];
         let emptyTileIndex;
         let pieceWidth;
         let pieceHeight;
 
-        image.onload = function() {
+        image.onload = function () {
             resizeCanvas();
             initializePuzzle();
             drawPuzzle();
             updateInfo();
         };
-        image.src = 'Colosseum-Rome.jpg';
+        image.src = tmpImageSrc; // Ustawiamy domyślny obrazek
 
-        rowsSelect.addEventListener('change', function() {
+        rowsSelect.addEventListener('change', function () {
             tmpRows = parseInt(this.value);
         });
 
-        colsSelect.addEventListener('change', function() {
+        colsSelect.addEventListener('change', function () {
             tmpCols = parseInt(this.value);
         });
 
-        restartButton.addEventListener('click', function() {
+        imageSelect.addEventListener('change', function () {
+            tmpImageSrc = this.value; // Aktualizujemy źródło tymczasowego obrazka
+        });
+
+        restartButton.addEventListener('click', function () {
             numRows = tmpRows;
             numCols = tmpCols;
-            gridSize = numRows * numCols; // Aktualizujemy gridSize
+            image.src = tmpImageSrc; // Ładujemy wybrany obrazek przy restarcie
+            gridSize = numRows * numCols;
             resizeCanvas();
             initializePuzzle();
             drawPuzzle();
@@ -170,16 +198,16 @@
                 canvas.height = canvas.width / imageAspectRatio;
             }
 
-            pieceWidth = canvas.width / numCols; // Używamy numCols
-            pieceHeight = canvas.height / numRows; // Używamy numRows
+            pieceWidth = canvas.width / numCols;
+            pieceHeight = canvas.height / numRows;
             drawPuzzle();
         }
 
         function initializePuzzle() {
             pieces = [];
-            for (let i = 0; i < numRows * numCols; i++) { // Używamy numRows i numCols
-                const row = Math.floor(i / numCols); // Używamy numCols
-                const col = i % numCols; // Używamy numCols
+            for (let i = 0; i < numRows * numCols; i++) {
+                const row = Math.floor(i / numCols);
+                const col = i % numCols;
                 pieces.push({
                     index: i,
                     targetIndex: i,
@@ -202,8 +230,8 @@
                 const drawX = piece.col * pieceWidth;
                 const drawY = piece.row * pieceHeight;
                 if (!piece.isEmpty) {
-                    const sourceX = piece.index % numCols * (image.width / numCols); // Używamy numCols
-                    const sourceY = Math.floor(piece.index / numCols) * (image.height / numRows); // Używamy numRows
+                    const sourceX = piece.index % numCols * (image.width / numCols);
+                    const sourceY = Math.floor(piece.index / numCols) * (image.height / numRows);
                     ctx.drawImage(image, sourceX, sourceY, image.width / numCols, image.height / numRows, drawX, drawY, pieceWidth, pieceHeight);
                 } else {
                     ctx.fillStyle = 'lightblue';
@@ -263,13 +291,13 @@
             if (row > 0) {
                 adjacentIndices.push(pieces.findIndex(p => p.row === row - 1 && p.col === col));
             }
-            if (row < numRows - 1) { // Używamy numRows
+            if (row < numRows - 1) {
                 adjacentIndices.push(pieces.findIndex(p => p.row === row + 1 && p.col === col));
             }
             if (col > 0) {
                 adjacentIndices.push(pieces.findIndex(p => p.row === row && p.col === col - 1));
             }
-            if (col < numCols - 1) { // Używamy numCols
+            if (col < numCols - 1) {
                 adjacentIndices.push(pieces.findIndex(p => p.row === row && p.col === col + 1));
             }
 
@@ -284,7 +312,7 @@
 
         function checkWin() {
             for (let i = 0; i < pieces.length; i++) {
-                const expectedIndex = pieces[i].row * numCols + pieces[i].col; // Używamy numCols
+                const expectedIndex = pieces[i].row * numCols + pieces[i].col;
                 if (pieces[i].index !== expectedIndex && !pieces[i].isEmpty) {
                     return false;
                 }
@@ -293,7 +321,7 @@
             return true;
         }
 
-        canvas.addEventListener('mousemove', function(evt) {
+        canvas.addEventListener('mousemove', function (evt) {
             const mousePos = getMousePos(canvas, evt);
             const newHoveredIndex = findClickedPiece(mousePos.x, mousePos.y);
 
@@ -309,13 +337,13 @@
             drawPuzzle();
         });
 
-        canvas.addEventListener('mouseleave', function() {
+        canvas.addEventListener('mouseleave', function () {
             pieces.forEach(piece => piece.isHovered = false);
             drawPuzzle();
             canvas.style.cursor = 'default';
         });
 
-        canvas.addEventListener('click', function(evt) {
+        canvas.addEventListener('click', function (evt) {
             const mousePos = getMousePos(canvas, evt);
             const clickedIndex = findClickedPiece(mousePos.x, mousePos.y);
 
@@ -365,4 +393,5 @@
 
     </script>
 </body>
+
 </html>
