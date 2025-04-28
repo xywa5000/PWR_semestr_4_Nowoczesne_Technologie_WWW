@@ -393,7 +393,7 @@ footer {
     }
 
     .main-nav {
-        width: 200px;
+        width: 250px;
         padding: 0px;
         align-items: flex-start;
     }
@@ -406,7 +406,7 @@ footer {
         display: flex !important; /* Pokazujemy menu na desktopie */
         flex-direction: column;
         text-align: left;
-        width: 100%;
+        width: 250px;
         list-style: none;
     }
 
@@ -439,6 +439,7 @@ footer {
 
     .dropdown.open > a::after {
         content: "▲";
+        top: 11%;
     }
 
     .submenu {
