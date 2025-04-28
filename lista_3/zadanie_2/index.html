@@ -7,97 +7,154 @@
     <title>Prosta Układanka</title>
     <style>
         body {
-            margin: 0;
-            overflow: hidden;
-            display: flex;
-            font-family: sans-serif;
-            background-color: #f0f0f0;
-            height: 100vh;
+          margin: 0;
+          display: flex;
+          font-family: sans-serif;
+          background-color: #f0f0f0;
+          height: 100vh;
         }
-
+      
         .main-content {
-            flex-grow: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
+          flex-grow: 1;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          padding: 20px;
+          transition: transform 0.3s ease;
         }
-
+      
+        .main-content.menu-open {
+          transform: translateX(-200px);
+        }
+      
         .main-content>canvas {
-            border: 1px solid #ccc;
-            cursor: pointer;
-            box-sizing: border-box;
-            box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
-            max-width: 100%;
-            max-height: 100%;
+          border: 1px solid #ccc;
+          cursor: pointer;
+          box-sizing: border-box;
+          box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
+          max-width: 100%;
+          max-height: 100%;
         }
-
+      
         .right-menu {
-            width: 250px;
-            /* Możesz dostosować szerokość menu */
-            background-color: #333;
-            color: #fff;
-            padding: 20px;
-            box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            /* Rozciągnij elementy menu na całą szerokość */
+          width: 250px;
+          background-color: #333;
+          color: #fff;
+          padding: 20px;
+          box-sizing: border-box;
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
         }
-
+      
         .right-menu h1 {
-            text-align: center;
-            margin-bottom: 20px;
+          text-align: center;
+          margin-bottom: 20px;
         }
-
+      
         .controls {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin-bottom: 20px;
+          display: flex;
+          flex-direction: column;
+          gap: 15px;
+          margin-bottom: 20px;
         }
-
+      
         .controls label {
-            font-size: 16px;
-            color: #eee;
+          font-size: 16px;
+          color: #eee;
         }
-
+      
         .controls select,
         .controls button {
-            padding: 10px 15px;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            cursor: pointer;
-            background-color: #555;
-            color: #eee;
-            transition: background-color 0.3s ease;
+          padding: 10px 15px;
+          border: none;
+          border-radius: 5px;
+          font-size: 16px;
+          cursor: pointer;
+          background-color: #555;
+          color: #eee;
+          transition: background-color 0.3s ease;
         }
-
+      
         .controls select {
-            background-color: #444;
+          background-color: #444;
         }
-
+      
         .controls select option {
-            background-color: #222;
-            color: #eee;
+          background-color: #222;
+          color: #eee;
         }
-
+      
         .controls button:hover {
-            background-color: #777;
+          background-color: #777;
         }
-
+      
         #info {
-            margin-top: auto;
-            /* Przyciśnij info do dołu menu */
-            font-size: 14px;
-            color: #ddd;
-            text-align: center;
+          margin-top: auto;
+          font-size: 14px;
+          color: #ddd;
+          text-align: center;
         }
-    </style>
+      
+        .mobile-menu-toggle {
+          display: none; /* Domyślnie ukryty na desktopie */
+          position: fixed;
+          top: 15px;
+          right: 15px;
+          background: none;
+          border: none;
+          color: #ff0000;
+          font-size: 1.5em;
+          cursor: pointer;
+          z-index: 101;
+          padding: 10px;
+          transition: color 0.3s ease;
+        }
+      
+        .mobile-menu-toggle.open {
+          color: #eee;
+        }
+      
+        /* Style dla widoku mobilnego */
+        @media (max-width: 899px) {
+          body {
+            flex-direction: column;
+            margin-right: 0; /* Usuwamy margines, bo przycisk jest fixed */
+          }
+      
+          .main-content {
+            flex-grow: 1;
+            padding: 20px;
+          }
+      
+          .right-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 250px; /* Ustawiamy szerokość, ale przesuwamy poza ekran */
+            transform: translateX(250px);
+            padding-top: 60px;
+            transition: transform 0.3s ease;
+          }
+      
+          .right-menu.open {
+            transform: translateX(0); /* Wysuwamy menu */
+          }
+      
+          .mobile-menu-toggle {
+            display: block; /* Pokazujemy przycisk na mobile */
+          }
+      
+          .main-content.menu-open {
+            transform: translateX(-200px); /* Dostosowujemy przesunięcie treści */
+          }
+        }
+      </style>
 </head>
 
 <body>
+    <button class="mobile-menu-toggle">☰</button>
     <div class="main-content">
         <canvas id="puzzleCanvas"></canvas>
     </div>
@@ -143,6 +200,8 @@
         const newGameButton = document.getElementById('newGameButton');
         const mixButton = document.getElementById('mixButton');
         const resetButton = document.getElementById('resetButton');
+        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle'); // Dodajemy odwołanie do przycisku
+
         let image = new Image();
         let tmpImageSrc = 'Colosseum-Rome.jpg';
         let imageScr = 'Colosseum-Rome.jpg';
@@ -186,7 +245,7 @@
             return false;
         }
 
-        function  getImageFromMemory() {
+        function getImageFromMemory() {
             const storedState = localStorage.getItem(GAME_STATE_KEY);
             if (storedState) {
                 try {
@@ -209,7 +268,7 @@
             updateInfo();
             saveGameState();
         };
-        const zapisaneSrc =  getImageFromMemory();
+        const zapisaneSrc = getImageFromMemory();
         if (zapisaneSrc) {
             imageScr = zapisaneSrc;
         }
@@ -257,14 +316,13 @@
         });
 
         function resizeCanvas() {
-            const availableWidth = window.innerWidth - rightMenu.offsetWidth - 40; // Odjęcie szerokości menu i marginesu
-            const availableHeight = window.innerHeight - 40; // Odjęcie marginesu
+            const availableWidth = window.innerWidth - (window.innerWidth < 900 ? 40 : rightMenu.offsetWidth + 40); // Uwzględniamy margines dla przycisku na mobile
+            const availableHeight = window.innerHeight - 40;
             const imageAspectRatio = image.width / image.height;
 
             let newCanvasWidth = Math.min(availableWidth, availableHeight * imageAspectRatio);
             let newCanvasHeight = newCanvasWidth / imageAspectRatio;
 
-            // Sprawdzenie, czy nowa wysokość nie przekracza dostępnej wysokości
             if (newCanvasHeight > availableHeight) {
                 newCanvasHeight = availableHeight;
                 newCanvasWidth = newCanvasHeight * imageAspectRatio;
@@ -468,6 +526,12 @@
             checkWin();
             saveGameState();
         }
+
+        // Obsługa kliknięcia przycisku menu mobilnego
+        mobileMenuToggle.addEventListener('click', function () {
+            rightMenu.classList.toggle('open');
+        });
+
 
     </script>
 </body>
