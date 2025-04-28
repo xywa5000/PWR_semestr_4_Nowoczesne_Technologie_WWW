@@ -72,6 +72,15 @@ header {
     transition: background 0.3s ease;
 }
 
+.nav-top::after {
+    content: "▼"; /* Dodajemy znak strzałki w dół */
+    position: absolute;
+    right: 100px;
+    top: 30px;
+    transform: translateY(-50%);
+    font-size: 0.8em;
+}
+
 .nav-button {
     color: white;
     text-decoration: none;
@@ -432,7 +441,7 @@ footer {
         content: "▼";
         position: absolute;
         right: 10px;
-        top: 50%;
+        top: 30px;
         transform: translateY(-50%);
         font-size: 0.8em;
     }

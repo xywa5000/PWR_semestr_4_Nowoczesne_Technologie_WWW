@@ -41,6 +41,21 @@
                     </ul>
                 </li>
             </ul>
+            <noscript>
+                <style>
+                    .nav-links {
+                        display: flex !important;
+                        flex-direction: column;
+                    }
+                    .submenu {
+                        display: block !important;
+                        padding-left: 15px;
+                    }
+                    .hamburger-menu {
+                        display: none !important;
+                    }
+                </style>
+            </noscript>
         </nav>
 
         <main class="main-page">
@@ -90,23 +105,7 @@
         <p style="text-align: center; margin-bottom: 0px;">© 2025 Krzysztof Dobrucki. Wszelkie prawa zastrzeżone. v1.0</p>
     </footer>
 
-    <script>
-        const hamburgerMenu = document.querySelector('.hamburger-menu');
-        const navLinks = document.querySelector('.nav-links');
-        const dropdownToggles = document.querySelectorAll('.dropdown > a');
-
-        hamburgerMenu.addEventListener('click', () => {
-            navLinks.classList.toggle('open');
-        });
-
-        dropdownToggles.forEach(toggle => {
-            toggle.addEventListener('click', (e) => {
-                e.preventDefault();
-                const dropdown = toggle.parentNode;
-                dropdown.classList.toggle('open');
-            });
-        });
-    </script>
+    <script src="script.js"></script>
 
 </body>
 </html>
