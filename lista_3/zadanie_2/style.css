@@ -1,0 +1,145 @@
+body {
+    margin: 0;
+    display: flex;
+    font-family: sans-serif;
+    background-color: #f0f0f0;
+    height: 100vh;
+}
+
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: transform 0.3s ease;
+}
+
+.main-content.menu-open {
+    transform: translateX(-200px);
+}
+
+.main-content>canvas {
+    border: 1px solid #ccc;
+    cursor: pointer;
+    box-sizing: border-box;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.right-menu {
+    width: 250px;
+    background-color: #333;
+    color: #fff;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.right-menu h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.controls label {
+    font-size: 16px;
+    color: #eee;
+}
+
+.controls select,
+.controls button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #555;
+    color: #eee;
+    transition: background-color 0.3s ease;
+}
+
+.controls select {
+    background-color: #444;
+}
+
+.controls select option {
+    background-color: #222;
+    color: #eee;
+}
+
+.controls button:hover {
+    background-color: #777;
+}
+
+#info {
+    margin-top: auto;
+    font-size: 14px;
+    color: #ddd;
+    text-align: center;
+}
+
+.mobile-menu-toggle {
+    display: none;
+    /* Domyślnie ukryty na desktopie */
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #ff0000;
+    font-size: 1.5em;
+    cursor: pointer;
+    z-index: 101;
+    padding: 10px;
+    transition: color 0.3s ease;
+}
+
+.mobile-menu-toggle.open {
+    color: #eee;
+}
+
+/* Style dla widoku mobilnego */
+@media (max-width: 899px) {
+    body {
+        flex-direction: column;
+        margin-right: 0;
+    }
+
+    .main-content {
+        flex-grow: 1;
+        padding: 20px;
+    }
+
+    .right-menu {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 250px;
+        transform: translateX(250px);
+        padding-top: 60px;
+        transition: transform 0.3s ease;
+    }
+
+    .right-menu.open {
+        transform: translateX(0);
+    }
+
+    .mobile-menu-toggle {
+        display: block;
+    }
+
+    .main-content.menu-open {
+        transform: translateX(-200px);
+    }
+}
