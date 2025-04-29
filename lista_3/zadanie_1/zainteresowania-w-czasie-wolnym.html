@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krzysztof Dobrucki - W czasie wolnym</title>
+    <link href='https://fonts.googleapis.com/css?family=Raleway' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>W Czasie Wolnym</h1>
+    </header>
+
+    <div class="container">
+        <nav class="main-nav">
+            <button class="hamburger-menu">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </button>
+            <ul class="nav-links">
+                <li><a class="nav-button" href="index.html">Strona Główna</a></li>
+
+                <li class="dropdown">
+                    <a href="#" class="nav-top">Projekty</a>
+                    <ul class="submenu">
+                        <li><a class="nav-button" href="projekt-kompilatora.html">Projekt Kompilatora</a></li>
+                        <li><a class="nav-button" href="algorytmy-metaheurystyczne.html">Algorytmy Metaheurystyczne</a></li>
+                        <li><a class="nav-button" href="kodowanie-danych.html">Kodowanie Danych</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#" class="nav-top">Zainteresowania</a>
+                    <ul class="submenu">
+                        <li><a class="nav-button" href="zainteresowania-matematyka.html">Matematyka</a></li>
+                        <li><a class="nav-button" href="zainteresowania-informatyka.html">Informatyka</a></li>
+                        <li><a class="nav-button" href="zainteresowania-w-czasie-wolnym.html">W Czasie Wolnym</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <noscript>
+                <style>
+                    .nav-links {
+                        display: flex !important;
+                        flex-direction: column;
+                    }
+                    .submenu {
+                        display: block !important;
+                        padding-left: 15px;
+                    }
+                    .hamburger-menu {
+                        display: none !important;
+                    }
+                </style>
+            </noscript>
+        </nav>
+
+        <main>
+            <div class="canva">
+                <div class="content-single">
+                    <div class="hobby">
+                        <figure class="hobby-img-left">
+                            <img src="images/profile_photo.jpg" alt="Profile picture">
+                        </figure>
+                        <article>
+                            <h2>Górskie wędrówki</h2>
+                            <p>Od lokalnych Sudetów po Alpy - każde góry warto poznać i sprobować swoich sił. Moje wakacje to górskie wędrówki i nie ma znaczenia czy po lesistych stokach Gór Sowich, czy skalistych szczytach Tatr, a może alpejskich lodowcach, każde góry pomagają odpocząć od zgiełku miasta i naładować baterie na kolejne wyzwania życia codziennego.</p>
+                        </article>
+                    </div>
+                    <div class="hobby">
+                        <article>
+                            <h2>Szachy i nie tylko...</h2>
+                            <p>Nie ma lepszego uczucia niż silnik szachowy na chess.com pokazujący w analizie po partii trzy genialne ruchy. Szachy to gra, która idealnie wpasowuje się w maksymę "Easy to learn, hard to master", co pozwala trenować umysł w ciągłym dążeniu do bycia jeszcze lepszym. Nie ma tu szczęścia, czy zdarzeń losowych. Na 64 polach zawsze wygrywa po prostu lepszy! Pomimo bycia fanem królewskiej gry nigdy nie odmawiam partii go czy reversii.</p>
+                        </article>
+                        <figure class="hobby-img-right">
+                            <img src="images/chess_game.gif" alt="chess_game">
+                        </figure>
+                    </div>
+                    <div class="hobby">
+                        <figure class="hobby-img-left">
+                            <img src="images/rpg_photo.jpg" alt="rpg">
+                        </figure>
+                        <article>
+                            <h2>Let's roll the dice!</h2>
+                            <p>Dobrze mieć grupę znajomych z którymi łączy Cię wspólna pasja, szczególnie jeśli zapewnia ona epickie historie, heroiczne pojedynki i niesamowite zwroty akcji. To wszytsko znajduję co tydzień w świecie DnD, Warhammera, Cthulhu, Wiedźmina i wielu innych... Kto nigdy nie spróbował wcielić się w dostojengo elfiego medyka z łukiem przerzuconym przez plecy lub krasnoludzkiego wojownika z długą brodą i stalowym spojrzeniem nie wie jak wiele w dobrym towarzystwie oferuje zwykła kartka papieru, ołówek i zestaw kości...</p>
+                        </article>
+                    </div>
+                </div>  
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p style="text-align: center; margin-bottom: 0px;">&copy; 2025 Krzysztof Dobrucki. Wszelkie prawa zastrzeżone. v1.0</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

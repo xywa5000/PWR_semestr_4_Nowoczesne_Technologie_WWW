@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krzysztof Dobrucki - Matematyka</title>
+    <link href='https://fonts.googleapis.com/css?family=Raleway' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Matematyka</h1>
+    </header>
+
+    <div class="container">
+        <nav class="main-nav">
+            <button class="hamburger-menu">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </button>
+            <ul class="nav-links">
+                <li><a class="nav-button" href="index.html">Strona Główna</a></li>
+
+                <li class="dropdown">
+                    <a href="#" class="nav-top">Projekty</a>
+                    <ul class="submenu">
+                        <li><a class="nav-button" href="projekt-kompilatora.html">Projekt Kompilatora</a></li>
+                        <li><a class="nav-button" href="algorytmy-metaheurystyczne.html">Algorytmy Metaheurystyczne</a></li>
+                        <li><a class="nav-button" href="kodowanie-danych.html">Kodowanie Danych</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#" class="nav-top">Zainteresowania</a>
+                    <ul class="submenu">
+                        <li><a class="nav-button" href="zainteresowania-matematyka.html">Matematyka</a></li>
+                        <li><a class="nav-button" href="zainteresowania-informatyka.html">Informatyka</a></li>
+                        <li><a class="nav-button" href="zainteresowania-w-czasie-wolnym.html">W Czasie Wolnym</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <noscript>
+                <style>
+                    .nav-links {
+                        display: flex !important;
+                        flex-direction: column;
+                    }
+                    .submenu {
+                        display: block !important;
+                        padding-left: 15px;
+                    }
+                    .hamburger-menu {
+                        display: none !important;
+                    }
+                </style>
+            </noscript>
+        </nav>
+
+        <main>
+            <div class="canva">
+                <div class="switch-buttons">
+                    <label for="code-info">Opis</label>
+                    <label for="code-src">Kod Źródłowy</label>
+                </div>
+            
+                <!-- Radio buttons -->
+                <input type="radio" id="code-info" name="content" checked>
+                <input type="radio" id="code-src" name="content">
+            
+                <div id="code-description" class="content">
+                    <h2>Liczby pierwsze i metody ich wyznaczania</h2>
+                    <p>Liczby pierwsze to podstawowy element teorii liczb – są to liczby naturalne większe od 1, które mają dokładnie dwa dzielniki: 1 i samą siebie. Stanowią one swego rodzaju „atomy” w świecie liczb, ponieważ każdą liczbę naturalną można przedstawić jako iloczyn liczb pierwszych (rozkład na czynniki pierwsze). Ich unikalne właściwości sprawiają, że od wieków fascynują matematyków, a dziś odgrywają kluczową rolę w kryptografii, generowaniu losowych liczb oraz algorytmach komputerowych.</p>
+                    
+                    
+                    <div class="article-photo">
+                        <article>
+                            <h2>Metody sprawdzania, czy liczba jest pierwsza</h2>
+                            <p>Aby sprawdzić, czy dana liczba jest pierwsza, można zastosować różne metody. Najprostszym sposobem jest dzielenie jej przez wszystkie liczby mniejsze od niej – choć jest to podejście intuicyjne, szybko staje się nieefektywne dla dużych liczb. Znacznie lepszą metodą jest sprawdzanie podzielności tylko przez liczby pierwsze nie większe od pierwiastka kwadratowego z badanej liczby. Bardziej zaawansowaną techniką jest Sito Eratostenesa, które pozwala w efektywny sposób znaleźć wszystkie liczby pierwsze do zadanego zakresu. Działa ono poprzez iteracyjne wykreślanie wielokrotności kolejnych liczb pierwszych, aż pozostaną jedynie liczby pierwsze. Dla bardzo dużych liczb, zwłaszcza tych używanych w kryptografii, stosuje się probabilistyczne testy pierwszości, takie jak test Fermata czy test Millera-Rabina, które z dużym prawdopodobieństwem określają, czy liczba jest pierwsza. Z kolei deterministyczny algorytm AKS pozwala ze stuprocentową pewnością stwierdzić, czy liczba jest pierwsza, choć jego praktyczne zastosowanie jest ograniczone przez wysoką złożoność obliczeniową.</p>
+                        </article>
+                        <figure class="article-photo-img">
+                            <img src="images/primes_spiral.jpg" alt="primes_spiral">
+                        </figure>
+                    </div>
+
+                    <h2>Zastosowanie liczb pierwszych</h2>
+                    <p>Liczby pierwsze nie są jedynie teoretycznym obiektem badań – znajdują szerokie zastosowanie w praktyce. W kryptografii asymetrycznej, np. w algorytmie RSA, duże liczby pierwsze są podstawą generowania kluczy szyfrujących. Wykorzystuje się je także w systemach ochrony danych, generowaniu liczb pseudolosowych oraz strukturach danych takich jak tablice mieszające. Choć liczby pierwsze badano od starożytności, nadal kryją one wiele tajemnic, a ich dystrybucja oraz wzorce występowania stanowią otwarte pytania matematyki współczesnej.</p>
+                </div>
+            
+                <div id="code-source" class="content">
+                    <div class="content-side">
+                    <pre class="code-block">
+                        <code>
+    <span style='color:#9999a9; '>// Funkcja pomocnicza dla testu Millera-Rabina</span>
+    <span style='color:#9999a9; '>// Sprawdza czy dany świadek może potwierdzić, że liczba nie jest pierwsza</span>
+    <span style='color:#e66170; font-weight:bold; '>bool</span> millerTestHelper<span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>long</span> <span style='color:#e66170; font-weight:bold; '>long</span> d<span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>long</span> <span style='color:#e66170; font-weight:bold; '>long</span> n<span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
+        <span style='color:#9999a9; '>// Wybierz losowe a w przedziale [2, n-2]</span>
+        <span style='color:#e66170; font-weight:bold; '>long</span> <span style='color:#e66170; font-weight:bold; '>long</span> a <span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>2</span> <span style='color:#d2cd86; '>+</span> <span style='color:#e66170; font-weight:bold; '>rand</span><span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>%</span> <span style='color:#d2cd86; '>(</span>n <span style='color:#d2cd86; '>-</span> <span style='color:#008c00; '>4</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
+    
+        <span style='color:#9999a9; '>// Oblicz a^d % n</span>
+        <span style='color:#e66170; font-weight:bold; '>long</span> <span style='color:#e66170; font-weight:bold; '>long</span> x <span style='color:#d2cd86; '>=</span> power<span style='color:#d2cd86; '>(</span>a<span style='color:#d2cd86; '>,</span> d<span style='color:#d2cd86; '>,</span> n<span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
+    
+        <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span>x <span style='color:#d2cd86; '>=</span><span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>1</span> <span style='color:#d2cd86; '>|</span><span style='color:#d2cd86; '>|</span> x <span style='color:#d2cd86; '>=</span><span style='color:#d2cd86; '>=</span> n <span style='color:#d2cd86; '>-</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span>
+            <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#e66170; font-weight:bold; '>true</span><span style='color:#b060b0; '>;</span>
+    
+        <span style='color:#9999a9; '>// Powtarzaj przez r-1 razy</span>
+        <span style='color:#e66170; font-weight:bold; '>while</span> <span style='color:#d2cd86; '>(</span>d <span style='color:#d2cd86; '>!</span><span style='color:#d2cd86; '>=</span> n <span style='color:#d2cd86; '>-</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
+            x <span style='color:#d2cd86; '>=</span> <span style='color:#d2cd86; '>(</span>x <span style='color:#d2cd86; '>*</span> x<span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>%</span> n<span style='color:#b060b0; '>;</span>
+            d <span style='color:#d2cd86; '>*</span><span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>2</span><span style='color:#b060b0; '>;</span>
+    
+            <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span>x <span style='color:#d2cd86; '>=</span><span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span> <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#e66170; font-weight:bold; '>false</span><span style='color:#b060b0; '>;</span>
+            <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span>x <span style='color:#d2cd86; '>=</span><span style='color:#d2cd86; '>=</span> n <span style='color:#d2cd86; '>-</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span> <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#e66170; font-weight:bold; '>true</span><span style='color:#b060b0; '>;</span>
+        <span style='color:#b060b0; '>}</span>
+    
+        <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#e66170; font-weight:bold; '>false</span><span style='color:#b060b0; '>;</span>
+    <span style='color:#b060b0; '>}</span>
+    
+    <span style='color:#9999a9; '>// Główna funkcja testu Millera-Rabina</span>
+    <span style='color:#e66170; font-weight:bold; '>bool</span> millerTest<span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>long</span> <span style='color:#e66170; font-weight:bold; '>long</span> n<span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>int</span> k<span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
+        <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span>n <span style='color:#d2cd86; '>&lt;</span><span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>1</span> <span style='color:#d2cd86; '>|</span><span style='color:#d2cd86; '>|</span> n <span style='color:#d2cd86; '>=</span><span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>4</span><span style='color:#d2cd86; '>)</span> <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#e66170; font-weight:bold; '>false</span><span style='color:#b060b0; '>;</span>
+        <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span>n <span style='color:#d2cd86; '>&lt;</span><span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>3</span><span style='color:#d2cd86; '>)</span> <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#e66170; font-weight:bold; '>true</span><span style='color:#b060b0; '>;</span>
+    
+        <span style='color:#9999a9; '>// Znajdź d tak, że n-1 = d * 2^r</span>
+        <span style='color:#e66170; font-weight:bold; '>long</span> <span style='color:#e66170; font-weight:bold; '>long</span> d <span style='color:#d2cd86; '>=</span> n <span style='color:#d2cd86; '>-</span> <span style='color:#008c00; '>1</span><span style='color:#b060b0; '>;</span>
+        <span style='color:#e66170; font-weight:bold; '>while</span> <span style='color:#d2cd86; '>(</span>d <span style='color:#d2cd86; '>%</span> <span style='color:#008c00; '>2</span> <span style='color:#d2cd86; '>=</span><span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>0</span><span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
+            d <span style='color:#d2cd86; '>/</span><span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>2</span><span style='color:#b060b0; '>;</span>
+        <span style='color:#b060b0; '>}</span>
+    
+        <span style='color:#9999a9; '>// Wykonaj test Millera-Rabina k razy</span>
+        <span style='color:#e66170; font-weight:bold; '>for</span> <span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>int</span> i <span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>0</span><span style='color:#b060b0; '>;</span> i <span style='color:#d2cd86; '>&lt;</span> k<span style='color:#b060b0; '>;</span> i<span style='color:#d2cd86; '>+</span><span style='color:#d2cd86; '>+</span><span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
+            <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>!</span>millerTestHelper<span style='color:#d2cd86; '>(</span>d<span style='color:#d2cd86; '>,</span> n<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span>
+                <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#e66170; font-weight:bold; '>false</span><span style='color:#b060b0; '>;</span>
+        <span style='color:#b060b0; '>}</span>
+    
+        <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#e66170; font-weight:bold; '>true</span><span style='color:#b060b0; '>;</span>
+    <span style='color:#b060b0; '>}</span>                    
+                        </code>
+                    </pre>
+                    <pre class="code-block">
+                        <code>
+    <span style='color:#e66170; font-weight:bold; '>int</span> power<span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>int</span> a<span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>int</span> n<span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>int</span> p<span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
+        <span style='color:#e66170; font-weight:bold; '>int</span> res <span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>1</span><span style='color:#b060b0; '>;</span>
+        a <span style='color:#d2cd86; '>=</span> a <span style='color:#d2cd86; '>%</span> p<span style='color:#b060b0; '>;</span>
+        <span style='color:#e66170; font-weight:bold; '>while</span> <span style='color:#d2cd86; '>(</span>n <span style='color:#d2cd86; '>></span> <span style='color:#008c00; '>0</span><span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
+            <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span>n <span style='color:#d2cd86; '>&amp;</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span>
+                res <span style='color:#d2cd86; '>=</span> <span style='color:#d2cd86; '>(</span>res <span style='color:#d2cd86; '>*</span> a<span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>%</span> p<span style='color:#b060b0; '>;</span>
+            n <span style='color:#d2cd86; '>=</span> n <span style='color:#d2cd86; '>></span><span style='color:#d2cd86; '>></span> <span style='color:#008c00; '>1</span><span style='color:#b060b0; '>;</span>
+            a <span style='color:#d2cd86; '>=</span> <span style='color:#d2cd86; '>(</span>a <span style='color:#d2cd86; '>*</span> a<span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>%</span> p<span style='color:#b060b0; '>;</span>
+        <span style='color:#b060b0; '>}</span>
+        <span style='color:#e66170; font-weight:bold; '>return</span> res<span style='color:#b060b0; '>;</span>
+    <span style='color:#b060b0; '>}</span>
+    
+    <span style='color:#9999a9; '>// Główna funkcja testu Fermata</span>
+    <span style='color:#e66170; font-weight:bold; '>bool</span> fermatTest<span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>int</span> p<span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>int</span> iterations <span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>5</span><span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
+        <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span>p <span style='color:#d2cd86; '>&lt;</span><span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span> <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#e66170; font-weight:bold; '>false</span><span style='color:#b060b0; '>;</span>
+        <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span>p <span style='color:#d2cd86; '>=</span><span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>2</span><span style='color:#d2cd86; '>)</span> <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#e66170; font-weight:bold; '>true</span><span style='color:#b060b0; '>;</span>
+    
+        <span style='color:#e66170; font-weight:bold; '>for</span> <span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>int</span> i <span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>0</span><span style='color:#b060b0; '>;</span> i <span style='color:#d2cd86; '>&lt;</span> iterations<span style='color:#b060b0; '>;</span> i<span style='color:#d2cd86; '>+</span><span style='color:#d2cd86; '>+</span><span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
+            <span style='color:#e66170; font-weight:bold; '>int</span> a <span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>2</span> <span style='color:#d2cd86; '>+</span> <span style='color:#e66170; font-weight:bold; '>rand</span><span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>%</span> <span style='color:#d2cd86; '>(</span>p <span style='color:#d2cd86; '>-</span> <span style='color:#008c00; '>3</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
+            <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span>power<span style='color:#d2cd86; '>(</span>a<span style='color:#d2cd86; '>,</span> p <span style='color:#d2cd86; '>-</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>,</span> p<span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>!</span><span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span>
+                <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#e66170; font-weight:bold; '>false</span><span style='color:#b060b0; '>;</span>
+        <span style='color:#b060b0; '>}</span>
+        <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#e66170; font-weight:bold; '>true</span><span style='color:#b060b0; '>;</span>
+    <span style='color:#b060b0; '>}</span>
+                        </code>
+                    </pre>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p style="text-align: center; margin-bottom: 0px;">&copy; 2025 Krzysztof Dobrucki. Wszelkie prawa zastrzeżone. v1.0</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
