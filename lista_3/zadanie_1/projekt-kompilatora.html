@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="prism.css">
 </head>
+
 <body>
 
     <header>
@@ -28,7 +30,8 @@
                     <a href="#" class="nav-top">Projekty</a>
                     <ul class="submenu">
                         <li><a class="nav-button" href="projekt-kompilatora.html">Projekt Kompilatora</a></li>
-                        <li><a class="nav-button" href="algorytmy-metaheurystyczne.html">Algorytmy Metaheurystyczne</a></li>
+                        <li><a class="nav-button" href="algorytmy-metaheurystyczne.html">Algorytmy Metaheurystyczne</a>
+                        </li>
                         <li><a class="nav-button" href="kodowanie-danych.html">Kodowanie Danych</a></li>
                     </ul>
                 </li>
@@ -48,10 +51,12 @@
                         display: flex !important;
                         flex-direction: column;
                     }
+
                     .submenu {
                         display: block !important;
                         padding-left: 15px;
                     }
+
                     .hamburger-menu {
                         display: none !important;
                     }
@@ -66,76 +71,114 @@
                     <label for="code-info">Opis Projektu</label>
                     <label for="code-src">Kod Źródłowy</label>
                 </div>
-            
+
                 <!-- Radio buttons -->
                 <input type="radio" id="code-info" name="content" checked>
                 <input type="radio" id="code-src" name="content">
-            
+
                 <div id="code-description" class="content">
                     <div class="article-photo">
                         <article>
-                        <h2>Projekt prostego kompilatora</h2>
-                        <p>Projekt kompilatora prostego języka imperatywnego, który tłumaczy kod źródłowy na instrukcje maszyny wirtualnej, został zrealizowany przy użyciu narzędzi takich jak BISON i FLEX. Kompilator obsługuje wszystkie podstawowe elementy języka, takie jak deklaracje zmiennych, przypisania, instrukcje warunkowe, pętle oraz procedury. Ponadto, kompilator wykrywa błędy w kodzie źródłowym, takie jak nieznane zmienne, wielokrotne deklaracje zmiennych, błędy w wywołaniach procedur i inne typowe błędy kompilacyjne, a także zwraca odpowiednie komunikaty o błędach z wskazaniem konkretnego miejsca w kodzie.</p>
+                            <h2>Projekt prostego kompilatora</h2>
+                            <p>Projekt kompilatora prostego języka imperatywnego, który tłumaczy kod źródłowy na
+                                instrukcje maszyny wirtualnej, został zrealizowany przy użyciu narzędzi takich jak BISON
+                                i FLEX. Kompilator obsługuje wszystkie podstawowe elementy języka, takie jak deklaracje
+                                zmiennych, przypisania, instrukcje warunkowe, pętle oraz procedury. Ponadto, kompilator
+                                wykrywa błędy w kodzie źródłowym, takie jak nieznane zmienne, wielokrotne deklaracje
+                                zmiennych, błędy w wywołaniach procedur i inne typowe błędy kompilacyjne, a także zwraca
+                                odpowiednie komunikaty o błędach z wskazaniem konkretnego miejsca w kodzie.</p>
 
-                        <p>Główne zadanie kompilatora polega na tłumaczeniu kodu źródłowego na instrukcje maszyny wirtualnej, której działanie jest zgodne ze specyfikacją dostarczoną w projekcie. Kod wynikowy jest zoptymalizowany pod kątem wydajności – szczególną uwagę poświęcono optymalizacji operacji matematycznych, takich jak mnożenie i dzielenie, które są realizowane w czasie logarytmicznym względem wartości argumentów, zapewniając szybkie wykonywanie na maszynie wirtualnej.</p>
-                            
-                        <p>Kompilator wykorzystuje odpowiednie struktury danych, takie jak tablice symboli, do zarządzania zmiennymi, procedurami i innymi elementami programu, co zapewnia wydajność i czytelność kodu. Proces kompilacji obejmuje analizę leksykalną, parsowanie składniowe oraz generowanie kodu maszynowego. Program obsługuje wszystkie wymagane błędy kompilacji i informuje użytkownika o miejscach, w których wystąpiły problemy w kodzie źródłowym.</p>
-                            
-                        <p>Po zakończeniu procesu kompilacji, kod źródłowy jest tłumaczony na kod maszynowy za pomocą prostego polecenia w terminalu: kompilator &lt;nazwa pliku wejściowego&gt; &lt;nazwa pliku wyjściowego&gt;. Program jest w pełni funkcjonalny i działa zgodnie z wymaganiami,</p>
-                        
-                        <h2>Zawartość repozytorium</h2>
+                            <p>Główne zadanie kompilatora polega na tłumaczeniu kodu źródłowego na instrukcje maszyny
+                                wirtualnej, której działanie jest zgodne ze specyfikacją dostarczoną w projekcie. Kod
+                                wynikowy jest zoptymalizowany pod kątem wydajności – szczególną uwagę poświęcono
+                                optymalizacji operacji matematycznych, takich jak mnożenie i dzielenie, które są
+                                realizowane w czasie logarytmicznym względem wartości argumentów, zapewniając szybkie
+                                wykonywanie na maszynie wirtualnej.</p>
 
-                        <details>
-                            <summary>ast_tree</summary>
-                            <p>Pliki *.hpp i *.cpp zawierające strukturę klas do tworzenia drzewa AST (Abstract Syntax Tree). Drzewo to reprezentuje strukturę programu źródłowego i jest wykorzystywane podczas dalszej analizy i generowania kodu.</p>
-                        </details>
-                        <details>
-                            <summary>code_generator</summary>
-                            <p>Pliki *.hpp i *.cpp odpowiedzialne za generowanie kodu pośredniego oraz finalnego kodu maszynowego. Funkcje w tych plikach przekształcają analizowany program do formatu, który może być wykonany na maszynie wirtualnej.</p>
+                            <p>Kompilator wykorzystuje odpowiednie struktury danych, takie jak tablice symboli, do
+                                zarządzania zmiennymi, procedurami i innymi elementami programu, co zapewnia wydajność i
+                                czytelność kodu. Proces kompilacji obejmuje analizę leksykalną, parsowanie składniowe
+                                oraz generowanie kodu maszynowego. Program obsługuje wszystkie wymagane błędy kompilacji
+                                i informuje użytkownika o miejscach, w których wystąpiły problemy w kodzie źródłowym.
+                            </p>
+
+                            <p>Po zakończeniu procesu kompilacji, kod źródłowy jest tłumaczony na kod maszynowy za
+                                pomocą prostego polecenia w terminalu: kompilator &lt;nazwa pliku wejściowego&gt;
+                                &lt;nazwa pliku wyjściowego&gt;. Program jest w pełni funkcjonalny i działa zgodnie z
+                                wymaganiami,</p>
+
+                            <h2>Zawartość repozytorium</h2>
+
+                            <details>
+                                <summary>ast_tree</summary>
+                                <p>Pliki *.hpp i *.cpp zawierające strukturę klas do tworzenia drzewa AST (Abstract
+                                    Syntax Tree). Drzewo to reprezentuje strukturę programu źródłowego i jest
+                                    wykorzystywane podczas dalszej analizy i generowania kodu.</p>
                             </details>
-                        <details>
-                            <summary>inout</summary>
-                            <p>Pliki *.hpp i *.cpp, które zawierają funkcje obsługujące wejście i wyjście w programie, umożliwiając wczytywanie plików źródłowych oraz zapisywanie wyników kompilacji do odpowiednich plików wyjściowych.</p>
-                        </details>
-                        <details>
-                            <summary>lexer.l</summary>
-                            <p>Plik zawierający reguły lexera, który analizuje kod źródłowy, dzieląc go na tokeny (czyli najmniejsze jednostki leksykalne), które następnie będą używane przez parser.</p>
-                        </details>
-                        <details>
-                            <summary>Makefile</summary>
-                            <p>Plik konfiguracyjny służący do kompilacji kompilatora. Zawiera zestaw instrukcji, które pozwalają na automatyczne skompilowanie wszystkich plików projektu.</p>
-                        </details>
-                        <details>
-                            <summary>memory_allocator</summary>
-                            <p>Pliki *.hpp i *.cpp, które zawierają funkcje odpowiedzialne za zarządzanie pamięcią podczas analizy, np. alokację pamięci dla zmiennych i struktur danych.</p>
-                        </details>
-                        <details>
-                            <summary>memory_array</summary>
-                            <p>Pliki *.hpp i *.cpp odpowiedzialne za zarządzanie pamięcią podczas tworzenia kodu maszynowego. Obejmuje to manipulację pamięcią podczas generowania instrukcji maszynowych oraz przydzielanie pamięci dla zmiennych i tablic.</p>
-                        </details>
-                        <details>
-                            <summary>parser.y</summary>
-                            <p>Plik zawierający reguły gramatyki języka oraz funkcję main(). Parser analizuje tokeny wygenerowane przez lexera i buduje odpowiednią strukturę danych (AST) na podstawie gramatyki.</p>
-                        </details>
-                        <details>
-                            <summary>README.md</summary>
-                            <p>Plik dokumentacji projektu, który zawiera szczegółowy opis projektu, instrukcje kompilacji, uruchamiania programu oraz informacje o autorze i użytych narzędziach.</p>
-                        </details>
-                        <details>
-                            <summary>semantic_analyser</summary>
-                            <p>Pliki *.hpp i *.cpp, które implementują funkcje do analizy semantycznej kodu źródłowego. Odpowiadają one za sprawdzanie poprawności semantycznej, np. czy zmienne zostały zadeklarowane przed ich użyciem, czy typy danych są zgodne, itp.</p>
-                        </details>
+                            <details>
+                                <summary>code_generator</summary>
+                                <p>Pliki *.hpp i *.cpp odpowiedzialne za generowanie kodu pośredniego oraz finalnego
+                                    kodu maszynowego. Funkcje w tych plikach przekształcają analizowany program do
+                                    formatu, który może być wykonany na maszynie wirtualnej.</p>
+                            </details>
+                            <details>
+                                <summary>inout</summary>
+                                <p>Pliki *.hpp i *.cpp, które zawierają funkcje obsługujące wejście i wyjście w
+                                    programie, umożliwiając wczytywanie plików źródłowych oraz zapisywanie wyników
+                                    kompilacji do odpowiednich plików wyjściowych.</p>
+                            </details>
+                            <details>
+                                <summary>lexer.l</summary>
+                                <p>Plik zawierający reguły lexera, który analizuje kod źródłowy, dzieląc go na tokeny
+                                    (czyli najmniejsze jednostki leksykalne), które następnie będą używane przez parser.
+                                </p>
+                            </details>
+                            <details>
+                                <summary>Makefile</summary>
+                                <p>Plik konfiguracyjny służący do kompilacji kompilatora. Zawiera zestaw instrukcji,
+                                    które pozwalają na automatyczne skompilowanie wszystkich plików projektu.</p>
+                            </details>
+                            <details>
+                                <summary>memory_allocator</summary>
+                                <p>Pliki *.hpp i *.cpp, które zawierają funkcje odpowiedzialne za zarządzanie pamięcią
+                                    podczas analizy, np. alokację pamięci dla zmiennych i struktur danych.</p>
+                            </details>
+                            <details>
+                                <summary>memory_array</summary>
+                                <p>Pliki *.hpp i *.cpp odpowiedzialne za zarządzanie pamięcią podczas tworzenia kodu
+                                    maszynowego. Obejmuje to manipulację pamięcią podczas generowania instrukcji
+                                    maszynowych oraz przydzielanie pamięci dla zmiennych i tablic.</p>
+                            </details>
+                            <details>
+                                <summary>parser.y</summary>
+                                <p>Plik zawierający reguły gramatyki języka oraz funkcję main(). Parser analizuje tokeny
+                                    wygenerowane przez lexera i buduje odpowiednią strukturę danych (AST) na podstawie
+                                    gramatyki.</p>
+                            </details>
+                            <details>
+                                <summary>README.md</summary>
+                                <p>Plik dokumentacji projektu, który zawiera szczegółowy opis projektu, instrukcje
+                                    kompilacji, uruchamiania programu oraz informacje o autorze i użytych narzędziach.
+                                </p>
+                            </details>
+                            <details>
+                                <summary>semantic_analyser</summary>
+                                <p>Pliki *.hpp i *.cpp, które implementują funkcje do analizy semantycznej kodu
+                                    źródłowego. Odpowiadają one za sprawdzanie poprawności semantycznej, np. czy zmienne
+                                    zostały zadeklarowane przed ich użyciem, czy typy danych są zgodne, itp.</p>
+                            </details>
                         </article>
                         <figure class="article-photo-img">
                             <img src="images/compiler_phases.jpg" alt="compiler_phases">
                         </figure>
                     </div>
                 </div>
-            
+
                 <div id="code-source" class="content">
-                    <div class="content-side">
                     <h2>Parser.y</h2>
-                    <p>Poniższy kod to fragment parsera, który jest odpowiedzialny za przetwarzanie deklaracji. Warto zwrócić uwagę na możliwy konflikt z tokenem "SUB", który odpowiada także za znak odejmowania. </p>
+                    <p>Poniższy kod to fragment parsera, który jest odpowiedzialny za przetwarzanie deklaracji. Warto
+                        zwrócić uwagę na możliwy konflikt z tokenem "SUB", który odpowiada także za znak odejmowania.
+                    </p>
                     <pre class="code-block">
                         <code class="language-c">
     declarations: declarations ',' pidentifier
@@ -182,7 +225,10 @@
                         </code>
                     </pre>
                     <h2>Memory_allocator.cpp</h2>
-                    <p>Kod wykorzystuje nowoczesne podejście w C++, używając `std::find_if` i wyrażeń lambda do efektywnego wyszukiwania elementów w wektorach. Funkcja `findInStacks` przeszukuje stosy obiektów `VariableRow`, a `findInNames` szuka nazw w wektorze stringów. Takie rozwiązanie zwiększa czytelność, elastyczność i wydajność kodu.</p>
+                    <p>Kod wykorzystuje nowoczesne podejście w C++, używając `std::find_if` i wyrażeń lambda do
+                        efektywnego wyszukiwania elementów w wektorach. Funkcja `findInStacks` przeszukuje stosy
+                        obiektów `VariableRow`, a `findInNames` szuka nazw w wektorze stringów. Takie rozwiązanie
+                        zwiększa czytelność, elastyczność i wydajność kodu.</p>
                     <pre class="code-block">
                         <code class="language-c">
     std::vector&lt;VariableRow&gt;::iterator Memory::findInStacks(std::string name) {
@@ -199,7 +245,14 @@
                         </code>
                     </pre>
                     <h2>Code_generator.cpp</h2>
-                    <p>Kod funkcji `setRegisterAdress` generuje odpowiednie instrukcje maszynowe w zależności od różnych warunków dotyczących zmiennych i ich indeksów. Funkcja używa rejestrów do przechowywania tymczasowych wartości i wykonuje operacje arytmetyczne (takie jak dodawanie, odejmowanie) oraz operacje na pamięci (ładowanie i zapisywanie danych do pamięci). Dzięki rejestrom możliwe jest optymalizowanie operacji, szczególnie przy zarządzaniu zmiennymi w pamięci, lokalnych i współdzielonych tablicach, co jest kluczowe w kompilatorach na maszyny wirtualne. Rejestry pozwalają na szybsze przetwarzanie instrukcji i efektywne wykorzystanie dostępnej pamięci, co ma duże znaczenie w kontekście wydajności generowanego kodu maszynowego.</p>
+                    <p>Kod funkcji `setRegisterAdress` generuje odpowiednie instrukcje maszynowe w zależności od różnych
+                        warunków dotyczących zmiennych i ich indeksów. Funkcja używa rejestrów do przechowywania
+                        tymczasowych wartości i wykonuje operacje arytmetyczne (takie jak dodawanie, odejmowanie) oraz
+                        operacje na pamięci (ładowanie i zapisywanie danych do pamięci). Dzięki rejestrom możliwe jest
+                        optymalizowanie operacji, szczególnie przy zarządzaniu zmiennymi w pamięci, lokalnych i
+                        współdzielonych tablicach, co jest kluczowe w kompilatorach na maszyny wirtualne. Rejestry
+                        pozwalają na szybsze przetwarzanie instrukcji i efektywne wykorzystanie dostępnej pamięci, co ma
+                        duże znaczenie w kontekście wydajności generowanego kodu maszynowego.</p>
                     <pre class="code-block">
                         <code class="language-c">
     void CodeGenerator::setRegisterAdress(std::vector&lt;ArrayRow&gt;::iterator it, const IdentifierNode* ptr, long long index, std::string curr_proc, MemoryArray* memory_array) {
@@ -274,19 +327,21 @@
                         </code>
                     </pre>
                 </div>
-                </div>
 
-                <a href="https://github.com/xywa5000" class="btn github" target="_blank">Cały projekt w repozytorium na GitHubie</a>
+                <a href="https://github.com/xywa5000" class="btn github" target="_blank">Cały projekt w repozytorium na
+                    GitHubie</a>
             </div>
         </main>
     </div>
 
     <footer>
-        <p style="text-align: center; margin-bottom: 0px;">&copy; 2025 Krzysztof Dobrucki. Wszelkie prawa zastrzeżone. v1.0</p>
+        <p style="text-align: center; margin-bottom: 0px;">&copy; 2025 Krzysztof Dobrucki. Wszelkie prawa zastrzeżone.
+            v1.0</p>
     </footer>
 
     <script src="script.js"></script>
     <script src="prism.js"></script>
 
 </body>
+
 </html>

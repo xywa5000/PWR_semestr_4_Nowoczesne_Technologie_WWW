@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="prism.css">
 </head>
+
 <body>
 
     <header>
@@ -28,7 +30,8 @@
                     <a href="#" class="nav-top">Projekty</a>
                     <ul class="submenu">
                         <li><a class="nav-button" href="projekt-kompilatora.html">Projekt Kompilatora</a></li>
-                        <li><a class="nav-button" href="algorytmy-metaheurystyczne.html">Algorytmy Metaheurystyczne</a></li>
+                        <li><a class="nav-button" href="algorytmy-metaheurystyczne.html">Algorytmy Metaheurystyczne</a>
+                        </li>
                         <li><a class="nav-button" href="kodowanie-danych.html">Kodowanie Danych</a></li>
                     </ul>
                 </li>
@@ -48,10 +51,12 @@
                         display: flex !important;
                         flex-direction: column;
                     }
+
                     .submenu {
                         display: block !important;
                         padding-left: 15px;
                     }
+
                     .hamburger-menu {
                         display: none !important;
                     }
@@ -65,42 +70,63 @@
                     <label for="code-info">Opis</label>
                     <label for="code-src">Kod Źródłowy</label>
                 </div>
-            
+
                 <!-- Radio buttons -->
                 <input type="radio" id="code-info" name="content" checked>
                 <input type="radio" id="code-src" name="content">
-            
+
                 <div id="code-description" class="content">
                     <h2>RSA</h2>
-                    <p>Algorytm RSA jest jednym z najważniejszych algorytmów w dziedzinie kryptografii asymetrycznej. Umożliwia on bezpieczne przesyłanie danych przez internet, zapewniając poufność i integralność informacji. RSA opiera się na trudności rozkładu dużych liczb na czynniki pierwsze, co sprawia, że jest jednym z filarów współczesnych systemów szyfrowania, takich jak protokoły SSL/TLS wykorzystywane w bezpiecznych połączeniach HTTPS.</p>
-                    
+                    <p>Algorytm RSA jest jednym z najważniejszych algorytmów w dziedzinie kryptografii asymetrycznej.
+                        Umożliwia on bezpieczne przesyłanie danych przez internet, zapewniając poufność i integralność
+                        informacji. RSA opiera się na trudności rozkładu dużych liczb na czynniki pierwsze, co sprawia,
+                        że jest jednym z filarów współczesnych systemów szyfrowania, takich jak protokoły SSL/TLS
+                        wykorzystywane w bezpiecznych połączeniach HTTPS.</p>
+
                     <div class="article-photo">
                         <article>
                             <h2>Tworzenie pary kluczy RSA</h2>
-                            <p>Podstawą algorytmu RSA jest wykorzystanie dwóch kluczy – publicznego i prywatnego – które są matematycznie powiązane, ale niemożliwe do wyznaczenia jeden na podstawie drugiego. Klucz publiczny może być ujawniany wszystkim, natomiast klucz prywatny jest utrzymywany w tajemnicy przez właściciela.</p>
+                            <p>Podstawą algorytmu RSA jest wykorzystanie dwóch kluczy – publicznego i prywatnego – które
+                                są matematycznie powiązane, ale niemożliwe do wyznaczenia jeden na podstawie drugiego.
+                                Klucz publiczny może być ujawniany wszystkim, natomiast klucz prywatny jest utrzymywany
+                                w tajemnicy przez właściciela.</p>
 
                             <h3>Proces generowania pary kluczy RSA składa się z kilku etapów:</h3>
 
                             <ol>
                                 <li>
                                     <strong>Wybór dwóch dużych liczb pierwszych (p i q):</strong>
-                                    <p>Pierwszym krokiem jest wybranie dwóch dużych liczb pierwszych, które będą użyte do generowania kluczy. Ich rozmiar ma kluczowe znaczenie dla bezpieczeństwa, dlatego powinny być one odpowiednio duże – współczesne systemy RSA wykorzystują liczby pierwsze o długości kilku setek bitów.</p>
+                                    <p>Pierwszym krokiem jest wybranie dwóch dużych liczb pierwszych, które będą użyte
+                                        do generowania kluczy. Ich rozmiar ma kluczowe znaczenie dla bezpieczeństwa,
+                                        dlatego powinny być one odpowiednio duże – współczesne systemy RSA wykorzystują
+                                        liczby pierwsze o długości kilku setek bitów.</p>
                                 </li>
                                 <li>
                                     <strong>Obliczenie modułu n:</strong>
-                                    <p>Następnie, oblicza się wartość <em>n = p × q</em>, która jest częścią zarówno klucza publicznego, jak i prywatnego. Moduł <em>n</em> jest używany w procesie szyfrowania i odszyfrowywania.</p>
+                                    <p>Następnie, oblicza się wartość <em>n = p × q</em>, która jest częścią zarówno
+                                        klucza publicznego, jak i prywatnego. Moduł <em>n</em> jest używany w procesie
+                                        szyfrowania i odszyfrowywania.</p>
                                 </li>
                                 <li>
                                     <strong>Obliczenie funkcji Eulera:</strong>
-                                    <p>Funkcja Eulera dla liczby <em>n</em>, oznaczana <em>ϕ(n)</em>, jest obliczana jako <em>ϕ(n) = (p − 1) × (q − 1)</em>. Funkcja ta jest ważna do określenia odpowiednich wartości dla klucza publicznego i prywatnego.</p>
+                                    <p>Funkcja Eulera dla liczby <em>n</em>, oznaczana <em>ϕ(n)</em>, jest obliczana
+                                        jako <em>ϕ(n) = (p − 1) × (q − 1)</em>. Funkcja ta jest ważna do określenia
+                                        odpowiednich wartości dla klucza publicznego i prywatnego.</p>
                                 </li>
                                 <li>
                                     <strong>Wybór wykładnika publicznego e:</strong>
-                                    <p>Wykładnik publiczny <em>e</em> musi być liczbą względnie pierwszą względem <em>ϕ(n)</em> (czyli ich największy wspólny dzielnik to 1), a jego wartość powinna być mniejsza od <em>ϕ(n)</em>. Zazwyczaj wybiera się wartość <em>e = 65537</em>, ponieważ jest to liczba mała, co przyspiesza proces szyfrowania.</p>
+                                    <p>Wykładnik publiczny <em>e</em> musi być liczbą względnie pierwszą względem
+                                        <em>ϕ(n)</em> (czyli ich największy wspólny dzielnik to 1), a jego wartość
+                                        powinna być mniejsza od <em>ϕ(n)</em>. Zazwyczaj wybiera się wartość <em>e =
+                                            65537</em>, ponieważ jest to liczba mała, co przyspiesza proces szyfrowania.
+                                    </p>
                                 </li>
                                 <li>
                                     <strong>Obliczenie wykładnika prywatnego d:</strong>
-                                    <p>Wykładnik prywatny <em>d</em> jest obliczany jako odwrotność <em>e</em> modulo <em>ϕ(n)</em>, czyli <em>d × e ≡ 1 (mod ϕ(n))</em>. Wartość <em>d</em> jest tajna i stanowi klucz prywatny.</p>
+                                    <p>Wykładnik prywatny <em>d</em> jest obliczany jako odwrotność <em>e</em> modulo
+                                        <em>ϕ(n)</em>, czyli <em>d × e ≡ 1 (mod ϕ(n))</em>. Wartość <em>d</em> jest
+                                        tajna i stanowi klucz prywatny.
+                                    </p>
                                 </li>
                             </ol>
                         </article>
@@ -110,11 +136,16 @@
                     </div>
 
                     <h2>Zastosowanie kluczy publicznego i prywatnego</h2>
-                    <p>Klucz publiczny może być udostępniany wszystkim, a jego rolą jest szyfrowanie wiadomości. Gdy ktoś chce wysłać zaszyfrowaną wiadomość do właściciela klucza, używa jego klucza publicznego do zaszyfrowania danych. Tylko właściciel odpowiedniego klucza prywatnego będzie w stanie odszyfrować wiadomość. Z kolei klucz prywatny jest używany do odszyfrowania otrzymanej wiadomości lub do podpisywania danych. Podpis cyfrowy generowany za pomocą klucza prywatnego pozwala odbiorcy sprawdzić, że wiadomość pochodzi od właściciela klucza, używając do tego klucza publicznego.</p>
+                    <p>Klucz publiczny może być udostępniany wszystkim, a jego rolą jest szyfrowanie wiadomości. Gdy
+                        ktoś chce wysłać zaszyfrowaną wiadomość do właściciela klucza, używa jego klucza publicznego do
+                        zaszyfrowania danych. Tylko właściciel odpowiedniego klucza prywatnego będzie w stanie
+                        odszyfrować wiadomość. Z kolei klucz prywatny jest używany do odszyfrowania otrzymanej
+                        wiadomości lub do podpisywania danych. Podpis cyfrowy generowany za pomocą klucza prywatnego
+                        pozwala odbiorcy sprawdzić, że wiadomość pochodzi od właściciela klucza, używając do tego klucza
+                        publicznego.</p>
                 </div>
-            
+
                 <div id="code-source" class="content">
-                    <div class="content-side">
                     <pre class="code-block">
                         <code class="language-python">
     def generate_keypair(p, q):
@@ -159,18 +190,19 @@
         return (d * e) % phi_n == 1, (d * e) % phi_n
                         </code>
                     </pre>
-                    </div>
                 </div>
             </div>
         </main>
     </div>
 
     <footer>
-        <p style="text-align: center; margin-bottom: 0px;">&copy; 2025 Krzysztof Dobrucki. Wszelkie prawa zastrzeżone. v1.0</p>
+        <p style="text-align: center; margin-bottom: 0px;">&copy; 2025 Krzysztof Dobrucki. Wszelkie prawa zastrzeżone.
+            v1.0</p>
     </footer>
 
     <script src="script.js"></script>
     <script src="prism.js"></script>
 
 </body>
+
 </html>

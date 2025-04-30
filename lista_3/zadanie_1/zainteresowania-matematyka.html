@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="prism.css">
 </head>
+
 <body>
 
     <header>
@@ -28,7 +30,8 @@
                     <a href="#" class="nav-top">Projekty</a>
                     <ul class="submenu">
                         <li><a class="nav-button" href="projekt-kompilatora.html">Projekt Kompilatora</a></li>
-                        <li><a class="nav-button" href="algorytmy-metaheurystyczne.html">Algorytmy Metaheurystyczne</a></li>
+                        <li><a class="nav-button" href="algorytmy-metaheurystyczne.html">Algorytmy Metaheurystyczne</a>
+                        </li>
                         <li><a class="nav-button" href="kodowanie-danych.html">Kodowanie Danych</a></li>
                     </ul>
                 </li>
@@ -48,10 +51,12 @@
                         display: flex !important;
                         flex-direction: column;
                     }
+
                     .submenu {
                         display: block !important;
                         padding-left: 15px;
                     }
+
                     .hamburger-menu {
                         display: none !important;
                     }
@@ -65,20 +70,37 @@
                     <label for="code-info">Opis</label>
                     <label for="code-src">Kod Źródłowy</label>
                 </div>
-            
+
                 <!-- Radio buttons -->
                 <input type="radio" id="code-info" name="content" checked>
                 <input type="radio" id="code-src" name="content">
-            
+
                 <div id="code-description" class="content">
                     <h2>Liczby pierwsze i metody ich wyznaczania</h2>
-                    <p>Liczby pierwsze to podstawowy element teorii liczb – są to liczby naturalne większe od 1, które mają dokładnie dwa dzielniki: 1 i samą siebie. Stanowią one swego rodzaju „atomy” w świecie liczb, ponieważ każdą liczbę naturalną można przedstawić jako iloczyn liczb pierwszych (rozkład na czynniki pierwsze). Ich unikalne właściwości sprawiają, że od wieków fascynują matematyków, a dziś odgrywają kluczową rolę w kryptografii, generowaniu losowych liczb oraz algorytmach komputerowych.</p>
-                    
-                    
+                    <p>Liczby pierwsze to podstawowy element teorii liczb – są to liczby naturalne większe od 1, które
+                        mają dokładnie dwa dzielniki: 1 i samą siebie. Stanowią one swego rodzaju „atomy” w świecie
+                        liczb, ponieważ każdą liczbę naturalną można przedstawić jako iloczyn liczb pierwszych (rozkład
+                        na czynniki pierwsze). Ich unikalne właściwości sprawiają, że od wieków fascynują matematyków, a
+                        dziś odgrywają kluczową rolę w kryptografii, generowaniu losowych liczb oraz algorytmach
+                        komputerowych.</p>
+
+
                     <div class="article-photo">
                         <article>
                             <h2>Metody sprawdzania, czy liczba jest pierwsza</h2>
-                            <p>Aby sprawdzić, czy dana liczba jest pierwsza, można zastosować różne metody. Najprostszym sposobem jest dzielenie jej przez wszystkie liczby mniejsze od niej – choć jest to podejście intuicyjne, szybko staje się nieefektywne dla dużych liczb. Znacznie lepszą metodą jest sprawdzanie podzielności tylko przez liczby pierwsze nie większe od pierwiastka kwadratowego z badanej liczby. Bardziej zaawansowaną techniką jest Sito Eratostenesa, które pozwala w efektywny sposób znaleźć wszystkie liczby pierwsze do zadanego zakresu. Działa ono poprzez iteracyjne wykreślanie wielokrotności kolejnych liczb pierwszych, aż pozostaną jedynie liczby pierwsze. Dla bardzo dużych liczb, zwłaszcza tych używanych w kryptografii, stosuje się probabilistyczne testy pierwszości, takie jak test Fermata czy test Millera-Rabina, które z dużym prawdopodobieństwem określają, czy liczba jest pierwsza. Z kolei deterministyczny algorytm AKS pozwala ze stuprocentową pewnością stwierdzić, czy liczba jest pierwsza, choć jego praktyczne zastosowanie jest ograniczone przez wysoką złożoność obliczeniową.</p>
+                            <p>Aby sprawdzić, czy dana liczba jest pierwsza, można zastosować różne metody. Najprostszym
+                                sposobem jest dzielenie jej przez wszystkie liczby mniejsze od niej – choć jest to
+                                podejście intuicyjne, szybko staje się nieefektywne dla dużych liczb. Znacznie lepszą
+                                metodą jest sprawdzanie podzielności tylko przez liczby pierwsze nie większe od
+                                pierwiastka kwadratowego z badanej liczby. Bardziej zaawansowaną techniką jest Sito
+                                Eratostenesa, które pozwala w efektywny sposób znaleźć wszystkie liczby pierwsze do
+                                zadanego zakresu. Działa ono poprzez iteracyjne wykreślanie wielokrotności kolejnych
+                                liczb pierwszych, aż pozostaną jedynie liczby pierwsze. Dla bardzo dużych liczb,
+                                zwłaszcza tych używanych w kryptografii, stosuje się probabilistyczne testy pierwszości,
+                                takie jak test Fermata czy test Millera-Rabina, które z dużym prawdopodobieństwem
+                                określają, czy liczba jest pierwsza. Z kolei deterministyczny algorytm AKS pozwala ze
+                                stuprocentową pewnością stwierdzić, czy liczba jest pierwsza, choć jego praktyczne
+                                zastosowanie jest ograniczone przez wysoką złożoność obliczeniową.</p>
                         </article>
                         <figure class="article-photo-img">
                             <img src="images/primes_spiral.jpg" alt="primes_spiral">
@@ -86,11 +108,15 @@
                     </div>
 
                     <h2>Zastosowanie liczb pierwszych</h2>
-                    <p>Liczby pierwsze nie są jedynie teoretycznym obiektem badań – znajdują szerokie zastosowanie w praktyce. W kryptografii asymetrycznej, np. w algorytmie RSA, duże liczby pierwsze są podstawą generowania kluczy szyfrujących. Wykorzystuje się je także w systemach ochrony danych, generowaniu liczb pseudolosowych oraz strukturach danych takich jak tablice mieszające. Choć liczby pierwsze badano od starożytności, nadal kryją one wiele tajemnic, a ich dystrybucja oraz wzorce występowania stanowią otwarte pytania matematyki współczesnej.</p>
+                    <p>Liczby pierwsze nie są jedynie teoretycznym obiektem badań – znajdują szerokie zastosowanie w
+                        praktyce. W kryptografii asymetrycznej, np. w algorytmie RSA, duże liczby pierwsze są podstawą
+                        generowania kluczy szyfrujących. Wykorzystuje się je także w systemach ochrony danych,
+                        generowaniu liczb pseudolosowych oraz strukturach danych takich jak tablice mieszające. Choć
+                        liczby pierwsze badano od starożytności, nadal kryją one wiele tajemnic, a ich dystrybucja oraz
+                        wzorce występowania stanowią otwarte pytania matematyki współczesnej.</p>
                 </div>
-            
+
                 <div id="code-source" class="content">
-                    <div class="content-side">
                     <pre class="code-block">
                         <code class="language-c">
     // Funkcja pomocnicza dla testu Millera-Rabina
@@ -166,18 +192,19 @@
     }
                         </code>
                     </pre>
-                    </div>
                 </div>
             </div>
         </main>
     </div>
 
     <footer>
-        <p style="text-align: center; margin-bottom: 0px;">&copy; 2025 Krzysztof Dobrucki. Wszelkie prawa zastrzeżone. v1.0</p>
+        <p style="text-align: center; margin-bottom: 0px;">&copy; 2025 Krzysztof Dobrucki. Wszelkie prawa zastrzeżone.
+            v1.0</p>
     </footer>
 
     <script src="script.js"></script>
     <script src="prism.js"></script>
 
 </body>
+
 </html>

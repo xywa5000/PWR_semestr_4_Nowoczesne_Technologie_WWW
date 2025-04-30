@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="prism.css">
 </head>
+
 <body>
 
     <header>
@@ -28,7 +30,8 @@
                     <a href="#" class="nav-top">Projekty</a>
                     <ul class="submenu">
                         <li><a class="nav-button" href="projekt-kompilatora.html">Projekt Kompilatora</a></li>
-                        <li><a class="nav-button" href="algorytmy-metaheurystyczne.html">Algorytmy Metaheurystyczne</a></li>
+                        <li><a class="nav-button" href="algorytmy-metaheurystyczne.html">Algorytmy Metaheurystyczne</a>
+                        </li>
                         <li><a class="nav-button" href="kodowanie-danych.html">Kodowanie Danych</a></li>
                     </ul>
                 </li>
@@ -48,10 +51,12 @@
                         display: flex !important;
                         flex-direction: column;
                     }
+
                     .submenu {
                         display: block !important;
                         padding-left: 15px;
                     }
+
                     .hamburger-menu {
                         display: none !important;
                     }
@@ -65,58 +70,77 @@
                     <label for="code-info">Opis Projektu</label>
                     <label for="code-src">Kod Źródłowy</label>
                 </div>
-            
+
                 <!-- Radio buttons -->
                 <input type="radio" id="code-info" name="content" checked>
                 <input type="radio" id="code-src" name="content">
-            
+
                 <div id="code-description" class="content">
                     <div class="article-photo">
                         <article>
                             <h2>Kodowanie Danych</h2>
-                            <p>To proces reprezentowania informacji w określonym formacie, który umożliwia jej efektywne przechowywanie, przesyłanie lub przetwarzanie. Może mieć na celu zwiększenie bezpieczeństwa, poprawę odporności na błędy (np. kodowanie korekcyjne) lub optymalizację pod kątem wydajności.</p>
+                            <p>To proces reprezentowania informacji w określonym formacie, który umożliwia jej efektywne
+                                przechowywanie, przesyłanie lub przetwarzanie. Może mieć na celu zwiększenie
+                                bezpieczeństwa, poprawę odporności na błędy (np. kodowanie korekcyjne) lub optymalizację
+                                pod kątem wydajności.</p>
                             <h2>Kompresja Danych</h2>
-                            <p>To technika zmniejszania rozmiaru danych poprzez eliminację nadmiarowości (kompresja bezstratna, np. Huffman, LZW) lub poprzez utratę części informacji mniej istotnych dla odbiorcy (kompresja stratna, np. JPEG, MP3). Celem kompresji jest ograniczenie ilości miejsca potrzebnego do przechowywania danych oraz zmniejszenie czasu ich przesyłania w sieciach komputerowych.</p>
+                            <p>To technika zmniejszania rozmiaru danych poprzez eliminację nadmiarowości (kompresja
+                                bezstratna, np. Huffman, LZW) lub poprzez utratę części informacji mniej istotnych dla
+                                odbiorcy (kompresja stratna, np. JPEG, MP3). Celem kompresji jest ograniczenie ilości
+                                miejsca potrzebnego do przechowywania danych oraz zmniejszenie czasu ich przesyłania w
+                                sieciach komputerowych.</p>
                             <h2>Co jest w repozytorium?</h2>
                             <details>
                                 <summary>Lista pierwsza</summary>
-                                <p>Entropia i entropia warunkowa podanego pliku. Analiza ilości informacji w pliku oraz wpływ kontekstu na kompresję. Metody oceny stopnia skompresowania danych i ich przewidywalności.</p>
+                                <p>Entropia i entropia warunkowa podanego pliku. Analiza ilości informacji w pliku oraz
+                                    wpływ kontekstu na kompresję. Metody oceny stopnia skompresowania danych i ich
+                                    przewidywalności.</p>
                                 <p><strong>Lista na zaliczenie.</strong></p>
                             </details>
-                        
+
                             <details>
                                 <summary>Lista druga</summary>
-                                <p>Adaptacyjne kodowanie Huffmana. Dynamiczna metoda kompresji danych, która dostosowuje kodowanie do zmieniających się statystyk źródła, co pozwala na efektywniejsze wykorzystanie bitów.</p>
+                                <p>Adaptacyjne kodowanie Huffmana. Dynamiczna metoda kompresji danych, która dostosowuje
+                                    kodowanie do zmieniających się statystyk źródła, co pozwala na efektywniejsze
+                                    wykorzystanie bitów.</p>
                                 <p><strong>Lista na ocenę: 4.</strong></p>
                             </details>
-                        
+
                             <details>
                                 <summary>Lista trzecia</summary>
-                                <p>Algorytm LZW oraz kodowania uniwersalne: delta, gamma, omega, kodowanie Fibonacciego. Analiza ich zastosowania w kompresji danych oraz skuteczności dla różnych typów informacji.</p>
+                                <p>Algorytm LZW oraz kodowania uniwersalne: delta, gamma, omega, kodowanie Fibonacciego.
+                                    Analiza ich zastosowania w kompresji danych oraz skuteczności dla różnych typów
+                                    informacji.</p>
                                 <p><strong>Lista na ocenę: 5.</strong></p>
                             </details>
-                        
+
                             <details>
                                 <summary>Lista czwarta</summary>
-                                <p>Predykatory JPEG-LS, w tym 7 standardowych oraz nowy standard. Badanie ich skuteczności w redukcji błędów predykcji oraz ich wpływu na stopień kompresji obrazów.</p>
+                                <p>Predykatory JPEG-LS, w tym 7 standardowych oraz nowy standard. Badanie ich
+                                    skuteczności w redukcji błędów predykcji oraz ich wpływu na stopień kompresji
+                                    obrazów.</p>
                                 <p><strong>Lista na zaliczenie.</strong></p>
                             </details>
-                        
+
                             <details>
                                 <summary>Lista piąta</summary>
-                                <p>Kwantyzacja równomierna oraz kwantyzacja wektorowa wraz z algorytmem Linndego-Buza-Graya (LBG). Analiza ich zastosowań w redukcji ilości danych przy zachowaniu kluczowych informacji.</p>
+                                <p>Kwantyzacja równomierna oraz kwantyzacja wektorowa wraz z algorytmem
+                                    Linndego-Buza-Graya (LBG). Analiza ich zastosowań w redukcji ilości danych przy
+                                    zachowaniu kluczowych informacji.</p>
                                 <p><strong>Lista na ocenę: 5.</strong></p>
                             </details>
-                        
+
                             <details>
                                 <summary>Lista szósta</summary>
-                                <p>Filtry górno- i dolnoprzepustowe. Badanie ich zastosowania w przetwarzaniu sygnałów oraz obrazu, w tym eliminacji szumów i poprawy jakości danych.</p>
+                                <p>Filtry górno- i dolnoprzepustowe. Badanie ich zastosowania w przetwarzaniu sygnałów
+                                    oraz obrazu, w tym eliminacji szumów i poprawy jakości danych.</p>
                                 <p><strong>Lista na ocenę: 4.</strong></p>
                             </details>
-                        
+
                             <details>
                                 <summary>Lista siódma</summary>
-                                <p>Badanie podatności na szum cyklicznego kodu Hamminga (8,4). Analiza jego skuteczności w wykrywaniu i korygowaniu błędów w transmisji danych.</p>
+                                <p>Badanie podatności na szum cyklicznego kodu Hamminga (8,4). Analiza jego skuteczności
+                                    w wykrywaniu i korygowaniu błędów w transmisji danych.</p>
                                 <p><strong>Lista na zaliczenie.</strong></p>
                             </details>
                         </article>
@@ -125,11 +149,16 @@
                         </figure>
                     </div>
                 </div>
-            
+
                 <div id="code-source" class="content">
                     <h2>Entropia</h2>
-                    <p>Entropia pliku to miara nieuporządkowania lub ilości informacji w pliku, obliczana na podstawie rozkładu prawdopodobieństwa występowania poszczególnych symboli (np. bajtów). Wysoka entropia oznacza, że dane są bardziej losowe (np. plik skompresowany lub zaszyfrowany), a niska entropia wskazuje na bardziej przewidywalną strukturę (np. tekst w języku naturalnym).</p>
-                    <p>Entropia warunkowa określa ilość dodatkowej informacji potrzebnej do przewidzenia wartości symbolu przy znajomości poprzednich symboli. Mierzy zależności między elementami pliku – im mniejsza, tym bardziej przewidywalna struktura danych.</p>
+                    <p>Entropia pliku to miara nieuporządkowania lub ilości informacji w pliku, obliczana na podstawie
+                        rozkładu prawdopodobieństwa występowania poszczególnych symboli (np. bajtów). Wysoka entropia
+                        oznacza, że dane są bardziej losowe (np. plik skompresowany lub zaszyfrowany), a niska entropia
+                        wskazuje na bardziej przewidywalną strukturę (np. tekst w języku naturalnym).</p>
+                    <p>Entropia warunkowa określa ilość dodatkowej informacji potrzebnej do przewidzenia wartości
+                        symbolu przy znajomości poprzednich symboli. Mierzy zależności między elementami pliku – im
+                        mniejsza, tym bardziej przewidywalna struktura danych.</p>
                     <pre class="code-block">
                         <code class="language-cpp">
     // Funkcja obliczająca entropię
@@ -158,7 +187,11 @@
                         </code>
                     </pre>
                     <h2>Algorytm LBG</h2>
-                    <p>To metoda kwantyzacji wektorowej stosowana w kompresji danych i rozpoznawaniu wzorców. Polega na iteracyjnym dzieleniu przestrzeni cech na klastry za pomocą algorytmu k-średnich, minimalizując błąd kwantyzacji. Algorytm rozpoczyna się od początkowego centroidu i stopniowo go rozszczepia, dopasowując do rozkładu danych. Dzięki temu pozwala efektywnie redukować liczbę reprezentowanych wektorów przy zachowaniu istotnych informacji.</p>
+                    <p>To metoda kwantyzacji wektorowej stosowana w kompresji danych i rozpoznawaniu wzorców. Polega na
+                        iteracyjnym dzieleniu przestrzeni cech na klastry za pomocą algorytmu k-średnich, minimalizując
+                        błąd kwantyzacji. Algorytm rozpoczyna się od początkowego centroidu i stopniowo go rozszczepia,
+                        dopasowując do rozkładu danych. Dzięki temu pozwala efektywnie redukować liczbę reprezentowanych
+                        wektorów przy zachowaniu istotnych informacji.</p>
                     <pre class="code-block">
                         <code class="language-python">
     # Algorytm LBG do kwantyzacji wektorów pikseli.
@@ -176,17 +209,20 @@
                     </pre>
                 </div>
 
-                <a href="https://github.com/xywa5000" class="btn github" target="_blank">Cały projekt w repozytorium na GitHubie</a>
+                <a href="https://github.com/xywa5000" class="btn github" target="_blank">Cały projekt w repozytorium na
+                    GitHubie</a>
             </div>
         </main>
     </div>
 
     <footer>
-        <p style="text-align: center; margin-bottom: 0px;">&copy; 2025 Krzysztof Dobrucki. Wszelkie prawa zastrzeżone. v1.0</p>
+        <p style="text-align: center; margin-bottom: 0px;">&copy; 2025 Krzysztof Dobrucki. Wszelkie prawa zastrzeżone.
+            v1.0</p>
     </footer>
 
     <script src="script.js"></script>
     <script src="prism.js"></script>
 
 </body>
+
 </html>
