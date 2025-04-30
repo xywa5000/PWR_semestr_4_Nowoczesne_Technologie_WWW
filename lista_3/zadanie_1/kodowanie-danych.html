@@ -6,6 +6,7 @@
     <title>Krzysztof Dobrucki - Kodowanie Danych</title>
     <link href='https://fonts.googleapis.com/css?family=Raleway' rel='stylesheet'>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="prism.css">
 </head>
 <body>
 
@@ -130,47 +131,47 @@
                     <p>Entropia pliku to miara nieuporządkowania lub ilości informacji w pliku, obliczana na podstawie rozkładu prawdopodobieństwa występowania poszczególnych symboli (np. bajtów). Wysoka entropia oznacza, że dane są bardziej losowe (np. plik skompresowany lub zaszyfrowany), a niska entropia wskazuje na bardziej przewidywalną strukturę (np. tekst w języku naturalnym).</p>
                     <p>Entropia warunkowa określa ilość dodatkowej informacji potrzebnej do przewidzenia wartości symbolu przy znajomości poprzednich symboli. Mierzy zależności między elementami pliku – im mniejsza, tym bardziej przewidywalna struktura danych.</p>
                     <pre class="code-block">
-                        <code>
-    <span style='color:#9999a9; '>// Funkcja obliczająca entropię</span>
-    <span style='color:#e66170; font-weight:bold; '>double</span> entropy<span style='color:#d2cd86; '>(</span><span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>map</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>unsigned</span> <span style='color:#e66170; font-weight:bold; '>char</span><span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#b060b0; '>></span><span style='color:#d2cd86; '>&amp;</span> freq<span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>int</span> num_of_symbols<span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
-        <span style='color:#e66170; font-weight:bold; '>double</span> H <span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>0</span><span style='color:#b060b0; '>;</span>
-        <span style='color:#e66170; font-weight:bold; '>for</span> <span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>const</span> <span style='color:#e66170; font-weight:bold; '>auto</span><span style='color:#d2cd86; '>&amp;</span> <span style='color:#e66170; font-weight:bold; '>pair</span> <span style='color:#b060b0; '>:</span> freq<span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
-            <span style='color:#e66170; font-weight:bold; '>double</span> probability <span style='color:#d2cd86; '>=</span> <span style='color:#e66170; font-weight:bold; '>static_cast</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>double</span><span style='color:#b060b0; '>></span><span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>pair</span><span style='color:#d2cd86; '>.</span>second<span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>/</span> num_of_symbols<span style='color:#b060b0; '>;</span>
-            H <span style='color:#d2cd86; '>+</span><span style='color:#d2cd86; '>=</span> probability <span style='color:#d2cd86; '>*</span> <span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>-</span>log2<span style='color:#d2cd86; '>(</span>probability<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-        <span style='color:#b060b0; '>}</span>
-        <span style='color:#e66170; font-weight:bold; '>return</span> H<span style='color:#b060b0; '>;</span>
-    <span style='color:#b060b0; '>}</span>
+                        <code class="language-cpp">
+    // Funkcja obliczająca entropię
+    double entropy(std::map&lt;unsigned char, int&gt;&amp; freq, int num_of_symbols) {
+        double H = 0;
+        for (const auto&amp; pair : freq) {
+            double probability = static_cast&lt;double&gt;(pair.second) / num_of_symbols;
+            H += probability * (-log2(probability));
+        }
+        return H;
+    }
     
-    <span style='color:#9999a9; '>// Funkcja obliczająca warunkową entropię</span>
-    <span style='color:#e66170; font-weight:bold; '>double</span> cond_entropy<span style='color:#d2cd86; '>(</span><span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>map</span><span style='color:#d2cd86; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>unsigned</span> <span style='color:#e66170; font-weight:bold; '>char</span><span style='color:#d2cd86; '>,</span> <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>map</span><span style='color:#d2cd86; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>unsigned</span> <span style='color:#e66170; font-weight:bold; '>char</span><span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#d2cd86; '>></span><span style='color:#d2cd86; '>></span><span style='color:#d2cd86; '>&amp;</span> cond_freq<span style='color:#d2cd86; '>,</span> <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>map</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>unsigned</span> <span style='color:#e66170; font-weight:bold; '>char</span><span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>int</span><span style='color:#b060b0; '>></span><span style='color:#d2cd86; '>&amp;</span> freq<span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>int</span> num_of_symbols<span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
-        <span style='color:#e66170; font-weight:bold; '>double</span> H <span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>0</span><span style='color:#b060b0; '>;</span>
-        <span style='color:#e66170; font-weight:bold; '>for</span> <span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>const</span> <span style='color:#e66170; font-weight:bold; '>auto</span><span style='color:#d2cd86; '>&amp;</span> i <span style='color:#b060b0; '>:</span> freq<span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
-            <span style='color:#e66170; font-weight:bold; '>double</span> symbol_entropy <span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>0</span><span style='color:#b060b0; '>;</span>
-            <span style='color:#e66170; font-weight:bold; '>for</span> <span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>const</span> <span style='color:#e66170; font-weight:bold; '>auto</span><span style='color:#d2cd86; '>&amp;</span> j <span style='color:#b060b0; '>:</span> cond_freq<span style='color:#d2cd86; '>[</span>i<span style='color:#d2cd86; '>.</span>first<span style='color:#d2cd86; '>]</span><span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
-                <span style='color:#e66170; font-weight:bold; '>double</span> probability <span style='color:#d2cd86; '>=</span> <span style='color:#e66170; font-weight:bold; '>static_cast</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>double</span><span style='color:#b060b0; '>></span><span style='color:#d2cd86; '>(</span>j<span style='color:#d2cd86; '>.</span>second<span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>/</span> i<span style='color:#d2cd86; '>.</span>second<span style='color:#b060b0; '>;</span>
-                symbol_entropy <span style='color:#d2cd86; '>+</span><span style='color:#d2cd86; '>=</span> probability <span style='color:#d2cd86; '>*</span> <span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>-</span>log2<span style='color:#d2cd86; '>(</span>probability<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-            <span style='color:#b060b0; '>}</span>
-            H <span style='color:#d2cd86; '>+</span><span style='color:#d2cd86; '>=</span> <span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>static_cast</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>double</span><span style='color:#b060b0; '>></span><span style='color:#d2cd86; '>(</span>i<span style='color:#d2cd86; '>.</span>second<span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>/</span> num_of_symbols<span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>*</span> symbol_entropy<span style='color:#b060b0; '>;</span>
-        <span style='color:#b060b0; '>}</span>
-        <span style='color:#e66170; font-weight:bold; '>return</span> H<span style='color:#b060b0; '>;</span>
-    <span style='color:#b060b0; '>}</span>
+    // Funkcja obliczająca warunkową entropię
+    double cond_entropy(std::map&lt;unsigned char, std::map&lt;unsigned char, int&gt;&gt;&amp; cond_freq, std::map&lt;unsigned char, int&gt;&amp; freq, int num_of_symbols) {
+        double H = 0;
+        for (const auto&amp; i : freq) {
+            double symbol_entropy = 0;
+            for (const auto&amp; j : cond_freq[i.first]) {
+                double probability = static_cast&lt;double&gt;(j.second) / i.second;
+                symbol_entropy += probability * (-log2(probability));
+            }
+            H += (static_cast&lt;double&gt;(i.second) / num_of_symbols) * symbol_entropy;
+        }
+        return H;
+    }
                         </code>
                     </pre>
                     <h2>Algorytm LBG</h2>
                     <p>To metoda kwantyzacji wektorowej stosowana w kompresji danych i rozpoznawaniu wzorców. Polega na iteracyjnym dzieleniu przestrzeni cech na klastry za pomocą algorytmu k-średnich, minimalizując błąd kwantyzacji. Algorytm rozpoczyna się od początkowego centroidu i stopniowo go rozszczepia, dopasowując do rozkładu danych. Dzięki temu pozwala efektywnie redukować liczbę reprezentowanych wektorów przy zachowaniu istotnych informacji.</p>
                     <pre class="code-block">
-                        <code>
-    <span style='color:#9999a9; '># Algorytm LBG do kwantyzacji wektorów pikseli.</span>
-    <span style='color:#e66170; font-weight:bold; '>def</span> LBG<span style='color:#d2cd86; '>(</span>pixels<span style='color:#d2cd86; '>,</span> iterations<span style='color:#d2cd86; '>,</span> eps<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>:</span>
-        size <span style='color:#d2cd86; '>=</span> <span style='color:#e66170; font-weight:bold; '>len</span><span style='color:#d2cd86; '>(</span>pixels<span style='color:#d2cd86; '>)</span>
-        codebook <span style='color:#d2cd86; '>=</span> <span style='color:#d2cd86; '>[</span><span style='color:#d2cd86; '>]</span>
-        codebook<span style='color:#d2cd86; '>.</span>append<span style='color:#d2cd86; '>(</span>avg<span style='color:#d2cd86; '>(</span>pixels<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span>
-        distortion <span style='color:#d2cd86; '>=</span> first_distortion<span style='color:#d2cd86; '>(</span>pixels<span style='color:#d2cd86; '>,</span> codebook<span style='color:#d2cd86; '>[</span><span style='color:#008c00; '>0</span><span style='color:#d2cd86; '>]</span><span style='color:#d2cd86; '>,</span> size<span style='color:#d2cd86; '>)</span>
-        <span style='color:#e66170; font-weight:bold; '>print</span><span style='color:#d2cd86; '>(</span><span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>   iterations : codebook</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>)</span>
-        <span style='color:#e66170; font-weight:bold; '>while</span> <span style='color:#e66170; font-weight:bold; '>len</span><span style='color:#d2cd86; '>(</span>codebook<span style='color:#d2cd86; '>)</span> <span style='color:#00dddd; '>&lt;</span> iterations<span style='color:#d2cd86; '>:</span>
-            codebook<span style='color:#d2cd86; '>,</span> distortion <span style='color:#d2cd86; '>=</span> divide<span style='color:#d2cd86; '>(</span>pixels<span style='color:#d2cd86; '>,</span> codebook<span style='color:#d2cd86; '>,</span> distortion<span style='color:#d2cd86; '>,</span> size<span style='color:#d2cd86; '>)</span>
-            <span style='color:#e66170; font-weight:bold; '>print</span><span style='color:#d2cd86; '>(</span><span style='color:#02d045; '>f"</span><span style='color:#00c4c4; '>   </span><span style='color:#02d045; '>{</span><span style='color:#ffffff; '>iterations</span><span style='color:#02d045; '>}</span><span style='color:#00c4c4; '> : </span><span style='color:#02d045; '>{</span><span style='color:#e66170; font-weight:bold; '>len</span><span style='color:#d2cd86; '>(</span><span style='color:#ffffff; '>codebook</span><span style='color:#d2cd86; '>)</span><span style='color:#02d045; '>}</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>)</span>
-        <span style='color:#e66170; font-weight:bold; '>return</span> codebook
+                        <code class="language-python">
+    # Algorytm LBG do kwantyzacji wektorów pikseli.
+    def LBG(pixels, iterations, eps):
+        size = len(pixels)
+        codebook = []
+        codebook.append(avg(pixels))
+        distortion = first_distortion(pixels, codebook[0], size)
+        print("   iterations : codebook")
+        while len(codebook) &lt; iterations:
+            codebook, distortion = divide(pixels, codebook, distortion, size)
+            print(f"   {iterations} : {len(codebook)}")
+        return codebook
                         </code>
                     </pre>
                 </div>
@@ -185,6 +186,7 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="prism.js"></script>
 
 </body>
 </html>

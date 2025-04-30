@@ -577,7 +577,7 @@ footer {
 
     .content-side {
         display: flex;
-        flex-direction: row;
+        flex-direction: column;
         align-items: stretch;
         width: 100%;
         gap: 20px;

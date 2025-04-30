@@ -6,6 +6,7 @@
     <title>Krzysztof Dobrucki - Informatyka</title>
     <link href='https://fonts.googleapis.com/css?family=Raleway' rel='stylesheet'>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="prism.css">
 </head>
 <body>
 
@@ -115,47 +116,47 @@
                 <div id="code-source" class="content">
                     <div class="content-side">
                     <pre class="code-block">
-                        <code>
-            <span style='color:#e66170; font-weight:bold; '>def</span> generate_keypair<span style='color:#d2cd86; '>(</span>p<span style='color:#d2cd86; '>,</span> q<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>:</span>
-            <span style='color:#02d045; '>"""</span><span style='color:#00c4c4; '></span>
-    <span style='color:#00c4c4; '>        Generuje parę kluczy (publiczny i prywatny) na podstawie dwóch (różnych!) liczb pierwszych</span>
-    <span style='color:#00c4c4; '>        </span><span style='color:#02d045; '>"""</span>
-            <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#e66170; font-weight:bold; '>not</span> <span style='color:#d2cd86; '>(</span>miller_rabin_test<span style='color:#d2cd86; '>(</span>p<span style='color:#d2cd86; '>)</span> <span style='color:#e66170; font-weight:bold; '>and</span> miller_rabin_test<span style='color:#d2cd86; '>(</span>q<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>:</span>
-                <span style='color:#e66170; font-weight:bold; '>raise</span> ValueError<span style='color:#d2cd86; '>(</span><span style='color:#02d045; '>'</span><span style='color:#00c4c4; '>Both numbers must be prime.</span><span style='color:#02d045; '>'</span><span style='color:#d2cd86; '>)</span>
-            <span style='color:#e66170; font-weight:bold; '>elif</span> p <span style='color:#00dddd; '>==</span> q<span style='color:#d2cd86; '>:</span>
-                <span style='color:#e66170; font-weight:bold; '>raise</span> ValueError<span style='color:#d2cd86; '>(</span><span style='color:#02d045; '>'</span><span style='color:#00c4c4; '>p and q cannot be equal</span><span style='color:#02d045; '>'</span><span style='color:#d2cd86; '>)</span>
-            n <span style='color:#d2cd86; '>=</span> p <span style='color:#00dddd; '>*</span> q
-            phi <span style='color:#d2cd86; '>=</span> <span style='color:#d2cd86; '>(</span>p<span style='color:#00dddd; '>-</span><span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span> <span style='color:#00dddd; '>*</span> <span style='color:#d2cd86; '>(</span>q<span style='color:#00dddd; '>-</span><span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span>
-            e <span style='color:#d2cd86; '>=</span> random<span style='color:#d2cd86; '>.</span>randrange<span style='color:#d2cd86; '>(</span><span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>,</span> phi<span style='color:#d2cd86; '>)</span>
-            g <span style='color:#d2cd86; '>=</span> gcd<span style='color:#d2cd86; '>(</span>e<span style='color:#d2cd86; '>,</span> phi<span style='color:#d2cd86; '>)</span>
-            <span style='color:#e66170; font-weight:bold; '>while</span> g <span style='color:#00dddd; '>!=</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>:</span>
-                e <span style='color:#d2cd86; '>=</span> random<span style='color:#d2cd86; '>.</span>randrange<span style='color:#d2cd86; '>(</span><span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>,</span> phi<span style='color:#d2cd86; '>)</span>
-                g <span style='color:#d2cd86; '>=</span> gcd<span style='color:#d2cd86; '>(</span>e<span style='color:#d2cd86; '>,</span> phi<span style='color:#d2cd86; '>)</span>
-            d <span style='color:#d2cd86; '>=</span> mod_inverse<span style='color:#d2cd86; '>(</span>e<span style='color:#d2cd86; '>,</span> phi<span style='color:#d2cd86; '>)</span>
-            <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>(</span>n<span style='color:#d2cd86; '>,</span> e<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> <span style='color:#d2cd86; '>(</span>n<span style='color:#d2cd86; '>,</span> d<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span>
+                        <code class="language-python">
+    def generate_keypair(p, q):
+        """
+        Generuje parę kluczy (publiczny i prywatny) na podstawie dwóch (różnych!) liczb pierwszych
+        """
+        if not (miller_rabin_test(p) and miller_rabin_test(q)):
+            raise ValueError('Both numbers must be prime.')
+        elif p == q:
+            raise ValueError('p and q cannot be equal')
+        n = p * q
+        phi = (p-1) * (q-1)
+        e = random.randrange(1, phi)
+        g = gcd(e, phi)
+        while g != 1:
+            e = random.randrange(1, phi)
+            g = gcd(e, phi)
+        d = mod_inverse(e, phi)
+        return ((n, e), (n, d))
                         </code>
                     </pre>
                     <pre class="code-block">
-                        <code>
-            <span style='color:#e66170; font-weight:bold; '>def</span> modular_exponentiation<span style='color:#d2cd86; '>(</span>a<span style='color:#d2cd86; '>,</span> k<span style='color:#d2cd86; '>,</span> n<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>:</span>
-            <span style='color:#02d045; '>"""</span><span style='color:#00c4c4; '></span>
-    <span style='color:#00c4c4; '>        Wylicza (a ** k) % n w spsoób, który minimalizuje ryzyko przepełnienia typu zmiennych</span>
-    <span style='color:#00c4c4; '>        </span><span style='color:#02d045; '>"""</span>
-            result <span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>1</span>
-            a <span style='color:#d2cd86; '>=</span> a <span style='color:#00dddd; '>%</span> n
-            <span style='color:#e66170; font-weight:bold; '>while</span> k <span style='color:#00dddd; '>></span> <span style='color:#008c00; '>0</span><span style='color:#d2cd86; '>:</span>
-                <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span>k <span style='color:#00dddd; '>%</span> <span style='color:#008c00; '>2</span><span style='color:#d2cd86; '>)</span> <span style='color:#00dddd; '>==</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>:</span>  <span style='color:#9999a9; '># Jeśli k jest nieparzyste, pomnóż wynik przez a</span>
-                    result <span style='color:#d2cd86; '>=</span> <span style='color:#d2cd86; '>(</span>result <span style='color:#00dddd; '>*</span> a<span style='color:#d2cd86; '>)</span> <span style='color:#00dddd; '>%</span> n
-                k <span style='color:#d2cd86; '>=</span> k <span style='color:#00dddd; '>>></span> <span style='color:#008c00; '>1</span>  <span style='color:#9999a9; '># Podziel k przez 2</span>
-                a <span style='color:#d2cd86; '>=</span> <span style='color:#d2cd86; '>(</span>a <span style='color:#00dddd; '>*</span> a<span style='color:#d2cd86; '>)</span> <span style='color:#00dddd; '>%</span> n  <span style='color:#9999a9; '># Podnieś a do kwadratu</span>
-            <span style='color:#e66170; font-weight:bold; '>return</span> result
-            
-            
-            <span style='color:#e66170; font-weight:bold; '>def</span> verify_keys<span style='color:#d2cd86; '>(</span>e<span style='color:#d2cd86; '>,</span> d<span style='color:#d2cd86; '>,</span> phi_n<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>:</span>
-                <span style='color:#02d045; '>"""</span><span style='color:#00c4c4; '></span>
-    <span style='color:#00c4c4; '>            Sprawdza, czy d⋅e ≡ 1 (mod φ(n))</span>
-    <span style='color:#00c4c4; '>            </span><span style='color:#02d045; '>"""</span>
-                <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#d2cd86; '>(</span>d <span style='color:#00dddd; '>*</span> e<span style='color:#d2cd86; '>)</span> <span style='color:#00dddd; '>%</span> phi_n <span style='color:#00dddd; '>==</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>,</span> <span style='color:#d2cd86; '>(</span>d <span style='color:#00dddd; '>*</span> e<span style='color:#d2cd86; '>)</span> <span style='color:#00dddd; '>%</span> phi_n
+                        <code class="language-python">
+    def modular_exponentiation(a, k, n):
+        """
+        Wylicza (a ** k) % n w sposób, który minimalizuje ryzyko przepełnienia typu zmiennych
+        """
+        result = 1
+        a = a % n
+        while k &gt; 0:
+            if (k % 2) == 1:  # Jeśli k jest nieparzyste, pomnóż wynik przez a
+                result = (result * a) % n
+            k = k &gt;&gt; 1  # Podziel k przez 2
+            a = (a * a) % n  # Podnieś a do kwadratu
+        return result
+    
+    
+    def verify_keys(e, d, phi_n):
+        """
+        Sprawdza, czy d⋅e ≡ 1 (mod φ(n))
+        """
+        return (d * e) % phi_n == 1, (d * e) % phi_n
                         </code>
                     </pre>
                     </div>
@@ -169,6 +170,7 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="prism.js"></script>
 
 </body>
 </html>

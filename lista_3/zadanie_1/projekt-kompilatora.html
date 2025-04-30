@@ -6,6 +6,7 @@
     <title>Krzysztof Dobrucki - Projekt Kompilatora</title>
     <link href='https://fonts.googleapis.com/css?family=Raleway' rel='stylesheet'>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="prism.css">
 </head>
 <body>
 
@@ -132,145 +133,147 @@
                 </div>
             
                 <div id="code-source" class="content">
+                    <div class="content-side">
                     <h2>Parser.y</h2>
                     <p>Poniższy kod to fragment parsera, który jest odpowiedzialny za przetwarzanie deklaracji. Warto zwrócić uwagę na możliwy konflikt z tokenem "SUB", który odpowiada także za znak odejmowania. </p>
                     <pre class="code-block">
-                        <code>
-    <span style='color:#e34adc; '>      declarations:</span> declarations <span style='color:#00c4c4; '>','</span> pidentifier
-    <span style='color:#b060b0; '>{</span>
-        $<span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>declarations<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>new</span> DeclarationNode<span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>new</span> IdentifierNode<span style='color:#d2cd86; '>(</span>$<span style='color:#008c00; '>3</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span><span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>,</span><span style='color:#d2cd86; '>-</span><span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>,</span><span style='color:#008c00; '>0</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-        $$ <span style='color:#d2cd86; '>=</span> $<span style='color:#008c00; '>1</span><span style='color:#b060b0; '>;</span>
-    <span style='color:#b060b0; '>}</span>
-    <span style='color:#d2cd86; '>|</span> declarations <span style='color:#00c4c4; '>','</span> pidentifier <span style='color:#00c4c4; '>'['</span> num <span style='color:#00c4c4; '>':'</span> num <span style='color:#00c4c4; '>']'</span>
-    <span style='color:#b060b0; '>{</span> 
-        $<span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>declarations<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>new</span> DeclarationNode<span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>new</span> IdentifierNode<span style='color:#d2cd86; '>(</span>$<span style='color:#008c00; '>3</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span>$<span style='color:#008c00; '>5</span><span style='color:#d2cd86; '>,</span>$<span style='color:#008c00; '>7</span><span style='color:#d2cd86; '>,</span><span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-        $$ <span style='color:#d2cd86; '>=</span> $<span style='color:#008c00; '>1</span><span style='color:#b060b0; '>;</span>
-    <span style='color:#b060b0; '>}</span>
-    <span style='color:#d2cd86; '>|</span> declarations <span style='color:#00c4c4; '>','</span> pidentifier <span style='color:#00c4c4; '>'['</span> SUB num <span style='color:#00c4c4; '>':'</span> num <span style='color:#00c4c4; '>']'</span>
-    <span style='color:#b060b0; '>{</span> 
-        $<span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>declarations<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>new</span> DeclarationNode<span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>new</span> IdentifierNode<span style='color:#d2cd86; '>(</span>$<span style='color:#008c00; '>3</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span><span style='color:#d2cd86; '>-</span>$<span style='color:#008c00; '>6</span><span style='color:#d2cd86; '>,</span>$<span style='color:#008c00; '>8</span><span style='color:#d2cd86; '>,</span><span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-        $$ <span style='color:#d2cd86; '>=</span> $<span style='color:#008c00; '>1</span><span style='color:#b060b0; '>;</span>
-    <span style='color:#b060b0; '>}</span>
-    <span style='color:#d2cd86; '>|</span> declarations <span style='color:#00c4c4; '>','</span> pidentifier <span style='color:#00c4c4; '>'['</span> SUB num <span style='color:#00c4c4; '>':'</span> SUB num <span style='color:#00c4c4; '>']'</span>
-    <span style='color:#b060b0; '>{</span> 
-        $<span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>declarations<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>new</span> DeclarationNode<span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>new</span> IdentifierNode<span style='color:#d2cd86; '>(</span>$<span style='color:#008c00; '>3</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span><span style='color:#d2cd86; '>-</span>$<span style='color:#008c00; '>6</span><span style='color:#d2cd86; '>,</span><span style='color:#d2cd86; '>-</span>$<span style='color:#008c00; '>9</span><span style='color:#d2cd86; '>,</span><span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-        $$ <span style='color:#d2cd86; '>=</span> $<span style='color:#008c00; '>1</span><span style='color:#b060b0; '>;</span>
-    <span style='color:#b060b0; '>}</span>
-    <span style='color:#d2cd86; '>|</span> pidentifier
-    <span style='color:#b060b0; '>{</span>
-        $$ <span style='color:#d2cd86; '>=</span> <span style='color:#e66170; font-weight:bold; '>new</span> DeclarationsNode<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-        $$<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>declarations<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>new</span> DeclarationNode<span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>new</span> IdentifierNode<span style='color:#d2cd86; '>(</span>$<span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span><span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>,</span><span style='color:#d2cd86; '>-</span><span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>,</span><span style='color:#008c00; '>0</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-    <span style='color:#b060b0; '>}</span>
-    <span style='color:#d2cd86; '>|</span> pidentifier <span style='color:#00c4c4; '>'['</span> num <span style='color:#00c4c4; '>':'</span> num <span style='color:#00c4c4; '>']'</span>
-    <span style='color:#b060b0; '>{</span>
-        $$ <span style='color:#d2cd86; '>=</span> <span style='color:#e66170; font-weight:bold; '>new</span> DeclarationsNode<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-        $$<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>declarations<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>new</span> DeclarationNode<span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>new</span> IdentifierNode<span style='color:#d2cd86; '>(</span>$<span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span>$<span style='color:#008c00; '>3</span><span style='color:#d2cd86; '>,</span>$<span style='color:#008c00; '>5</span><span style='color:#d2cd86; '>,</span><span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-    <span style='color:#b060b0; '>}</span>
-    <span style='color:#d2cd86; '>|</span> pidentifier <span style='color:#00c4c4; '>'['</span> SUB num <span style='color:#00c4c4; '>':'</span> num <span style='color:#00c4c4; '>']'</span>
-    <span style='color:#b060b0; '>{</span>
-        $$ <span style='color:#d2cd86; '>=</span> <span style='color:#e66170; font-weight:bold; '>new</span> DeclarationsNode<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-        $$<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>declarations<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>new</span> DeclarationNode<span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>new</span> IdentifierNode<span style='color:#d2cd86; '>(</span>$<span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span><span style='color:#d2cd86; '>-</span>$<span style='color:#008c00; '>4</span><span style='color:#d2cd86; '>,</span>$<span style='color:#008c00; '>6</span><span style='color:#d2cd86; '>,</span><span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-    <span style='color:#b060b0; '>}</span>
-    <span style='color:#d2cd86; '>|</span> pidentifier <span style='color:#00c4c4; '>'['</span> SUB num <span style='color:#00c4c4; '>':'</span> SUB num <span style='color:#00c4c4; '>']'</span>
-    <span style='color:#b060b0; '>{</span>
-        $$ <span style='color:#d2cd86; '>=</span> <span style='color:#e66170; font-weight:bold; '>new</span> DeclarationsNode<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-        $$<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>declarations<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>new</span> DeclarationNode<span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>new</span> IdentifierNode<span style='color:#d2cd86; '>(</span>$<span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span><span style='color:#d2cd86; '>-</span>$<span style='color:#008c00; '>4</span><span style='color:#d2cd86; '>,</span><span style='color:#d2cd86; '>-</span>$<span style='color:#008c00; '>7</span><span style='color:#d2cd86; '>,</span><span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-    <span style='color:#b060b0; '>}</span>
-    <span style='color:#b060b0; '>;</span>
+                        <code class="language-c">
+    declarations: declarations ',' pidentifier
+    {
+        $1-&gt;declarations.push_back(new DeclarationNode(new IdentifierNode($3),1,-1,0));
+        $$ = $1;
+    }
+    | declarations ',' pidentifier '[' num ':' num ']'
+    { 
+        $1-&gt;declarations.push_back(new DeclarationNode(new IdentifierNode($3),$5,$7,1));
+        $$ = $1;
+    }
+    | declarations ',' pidentifier '[' SUB num ':' num ']'
+    { 
+        $1-&gt;declarations.push_back(new DeclarationNode(new IdentifierNode($3),-$6,$8,1));
+        $$ = $1;
+    }
+    | declarations ',' pidentifier '[' SUB num ':' SUB num ']'
+    { 
+        $1-&gt;declarations.push_back(new DeclarationNode(new IdentifierNode($3),-$6,-$9,1));
+        $$ = $1;
+    }
+    | pidentifier
+    {
+        $$ = new DeclarationsNode();
+        $$-&gt;declarations.push_back(new DeclarationNode(new IdentifierNode($1),1,-1,0));
+    }
+    | pidentifier '[' num ':' num ']'
+    {
+        $$ = new DeclarationsNode();
+        $$-&gt;declarations.push_back(new DeclarationNode(new IdentifierNode($1),$3,$5,1));
+    }
+    | pidentifier '[' SUB num ':' num ']'
+    {
+        $$ = new DeclarationsNode();
+        $$-&gt;declarations.push_back(new DeclarationNode(new IdentifierNode($1),-$4,$6,1));
+    }
+    | pidentifier '[' SUB num ':' SUB num ']'
+    {
+        $$ = new DeclarationsNode();
+        $$-&gt;declarations.push_back(new DeclarationNode(new IdentifierNode($1),-$4,-$7,1));
+    }
+    ;
                         </code>
                     </pre>
                     <h2>Memory_allocator.cpp</h2>
                     <p>Kod wykorzystuje nowoczesne podejście w C++, używając `std::find_if` i wyrażeń lambda do efektywnego wyszukiwania elementów w wektorach. Funkcja `findInStacks` przeszukuje stosy obiektów `VariableRow`, a `findInNames` szuka nazw w wektorze stringów. Takie rozwiązanie zwiększa czytelność, elastyczność i wydajność kodu.</p>
                     <pre class="code-block">
-                        <code>
-    <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>vector</span><span style='color:#b060b0; '>&lt;</span>VariableRow<span style='color:#b060b0; '>></span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>iterator</span> Memory<span style='color:#b060b0; '>::</span>findInStacks<span style='color:#d2cd86; '>(</span><span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>string</span> name<span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
-        <span style='color:#e66170; font-weight:bold; '>auto</span> it <span style='color:#d2cd86; '>=</span> <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>find_if</span><span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>this</span><span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>stacks<span style='color:#d2cd86; '>[</span><span style='color:#e66170; font-weight:bold; '>this</span><span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>stacks<span style='color:#d2cd86; '>.</span>size<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>-</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>]</span><span style='color:#d2cd86; '>.</span>begin<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>this</span><span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>stacks<span style='color:#d2cd86; '>[</span><span style='color:#e66170; font-weight:bold; '>this</span><span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>stacks<span style='color:#d2cd86; '>.</span>size<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>-</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>]</span><span style='color:#d2cd86; '>.</span>end<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> <span style='color:#d2cd86; '>[</span><span style='color:#d2cd86; '>&amp;</span>name<span style='color:#d2cd86; '>]</span><span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>const</span> VariableRow<span style='color:#d2cd86; '>&amp;</span> row<span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
-                <span style='color:#e66170; font-weight:bold; '>return</span> row<span style='color:#d2cd86; '>.</span>name <span style='color:#d2cd86; '>=</span><span style='color:#d2cd86; '>=</span> name<span style='color:#b060b0; '>;</span>
-            <span style='color:#b060b0; '>}</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-    <span style='color:#b060b0; '>}</span>
+                        <code class="language-c">
+    std::vector&lt;VariableRow&gt;::iterator Memory::findInStacks(std::string name) {
+        auto it = std::find_if(this-&gt;stacks[this-&gt;stacks.size() - 1].begin(), this-&gt;stacks[this-&gt;stacks.size() - 1].end(), [&amp;name](const VariableRow&amp; row) {
+            return row.name == name;
+        });
+    }
     
-    <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>vector</span><span style='color:#b060b0; '>&lt;</span><span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>string</span><span style='color:#b060b0; '>></span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>iterator</span> Memory<span style='color:#b060b0; '>::</span>findInNames<span style='color:#d2cd86; '>(</span><span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>string</span> name<span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
-        <span style='color:#e66170; font-weight:bold; '>auto</span> it <span style='color:#d2cd86; '>=</span> <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>find_if</span><span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>this</span><span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>names<span style='color:#d2cd86; '>.</span>begin<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>this</span><span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>names<span style='color:#d2cd86; '>.</span>end<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> <span style='color:#d2cd86; '>[</span><span style='color:#d2cd86; '>&amp;</span>name<span style='color:#d2cd86; '>]</span><span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>const</span> <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>string</span><span style='color:#d2cd86; '>&amp;</span> row<span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
-                <span style='color:#e66170; font-weight:bold; '>return</span> row <span style='color:#d2cd86; '>=</span><span style='color:#d2cd86; '>=</span> name<span style='color:#b060b0; '>;</span>
-            <span style='color:#b060b0; '>}</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-    <span style='color:#b060b0; '>}</span>
+    std::vector&lt;std::string&gt;::iterator Memory::findInNames(std::string name) {
+        auto it = std::find_if(this-&gt;names.begin(), this-&gt;names.end(), [&amp;name](const std::string&amp; row) {
+            return row == name;
+        });
+    }
                         </code>
                     </pre>
                     <h2>Code_generator.cpp</h2>
                     <p>Kod funkcji `setRegisterAdress` generuje odpowiednie instrukcje maszynowe w zależności od różnych warunków dotyczących zmiennych i ich indeksów. Funkcja używa rejestrów do przechowywania tymczasowych wartości i wykonuje operacje arytmetyczne (takie jak dodawanie, odejmowanie) oraz operacje na pamięci (ładowanie i zapisywanie danych do pamięci). Dzięki rejestrom możliwe jest optymalizowanie operacji, szczególnie przy zarządzaniu zmiennymi w pamięci, lokalnych i współdzielonych tablicach, co jest kluczowe w kompilatorach na maszyny wirtualne. Rejestry pozwalają na szybsze przetwarzanie instrukcji i efektywne wykorzystanie dostępnej pamięci, co ma duże znaczenie w kontekście wydajności generowanego kodu maszynowego.</p>
                     <pre class="code-block">
-                        <code>
-    <span style='color:#e66170; font-weight:bold; '>void</span> CodeGenerator<span style='color:#b060b0; '>::</span>setRegisterAdress<span style='color:#d2cd86; '>(</span><span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>vector</span><span style='color:#b060b0; '>&lt;</span>ArrayRow<span style='color:#b060b0; '>></span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>iterator</span> it<span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>const</span> IdentifierNode<span style='color:#d2cd86; '>*</span> ptr<span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>long</span> <span style='color:#e66170; font-weight:bold; '>long</span> index<span style='color:#d2cd86; '>,</span> <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>string</span> curr_proc<span style='color:#d2cd86; '>,</span> MemoryArray<span style='color:#d2cd86; '>*</span> memory_array<span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
-        <span style='color:#e66170; font-weight:bold; '>if</span><span style='color:#d2cd86; '>(</span>it<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>isArray <span style='color:#d2cd86; '>=</span><span style='color:#d2cd86; '>=</span> <span style='color:#e66170; font-weight:bold; '>false</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>{</span>
-            <span style='color:#e66170; font-weight:bold; '>if</span><span style='color:#d2cd86; '>(</span>it<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>isShare <span style='color:#d2cd86; '>=</span><span style='color:#d2cd86; '>=</span> <span style='color:#e66170; font-weight:bold; '>false</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>{</span>
-                code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>SET</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> it<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>num<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>STORE</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> index<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-            <span style='color:#b060b0; '>}</span>
-            <span style='color:#e66170; font-weight:bold; '>else</span><span style='color:#b060b0; '>{</span>
-                code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>LOAD</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> it<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>num<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>STORE</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> index<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-            <span style='color:#b060b0; '>}</span>
-        <span style='color:#b060b0; '>}</span>
-        <span style='color:#e66170; font-weight:bold; '>else</span><span style='color:#b060b0; '>{</span>
-            <span style='color:#e66170; font-weight:bold; '>if</span><span style='color:#d2cd86; '>(</span>ptr<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>index<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>type<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>=</span><span style='color:#d2cd86; '>=</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>ValueNode</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>{</span>
-                <span style='color:#e66170; font-weight:bold; '>const</span> ValueNode<span style='color:#d2cd86; '>*</span> index_ptr <span style='color:#d2cd86; '>=</span> <span style='color:#e66170; font-weight:bold; '>dynamic_cast</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>const</span> ValueNode<span style='color:#d2cd86; '>*</span><span style='color:#b060b0; '>></span><span style='color:#d2cd86; '>(</span>ptr<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>index<span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                <span style='color:#e66170; font-weight:bold; '>if</span><span style='color:#d2cd86; '>(</span>it<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>isShare <span style='color:#d2cd86; '>=</span><span style='color:#d2cd86; '>=</span> <span style='color:#e66170; font-weight:bold; '>false</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>{</span>
-                    code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>SET</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> index_ptr<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>value<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                    code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>SUB</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> it<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>num <span style='color:#d2cd86; '>-</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                    code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>ADD</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> it<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>num <span style='color:#d2cd86; '>-</span> <span style='color:#008c00; '>2</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                    code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>STORE</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> index<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                <span style='color:#b060b0; '>}</span>
-                <span style='color:#e66170; font-weight:bold; '>else</span><span style='color:#b060b0; '>{</span>
-                    code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>SET</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> index_ptr<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>value<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                    code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>SUBI</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> it<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>num <span style='color:#d2cd86; '>-</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                    code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>ADDI</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> it<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>num<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                    code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>STORE</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> index<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                <span style='color:#b060b0; '>}</span>
-            <span style='color:#b060b0; '>}</span>
-            <span style='color:#e66170; font-weight:bold; '>else</span><span style='color:#b060b0; '>{</span>
-                <span style='color:#e66170; font-weight:bold; '>const</span> IdentifierNode<span style='color:#d2cd86; '>*</span> index_ptr <span style='color:#d2cd86; '>=</span> <span style='color:#e66170; font-weight:bold; '>dynamic_cast</span><span style='color:#b060b0; '>&lt;</span><span style='color:#e66170; font-weight:bold; '>const</span> IdentifierNode<span style='color:#d2cd86; '>*</span><span style='color:#b060b0; '>></span><span style='color:#d2cd86; '>(</span>ptr<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>index<span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                <span style='color:#00dddd; '>std</span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>vector</span><span style='color:#b060b0; '>&lt;</span>ArrayRow<span style='color:#b060b0; '>></span><span style='color:#b060b0; '>::</span><span style='color:#e66170; font-weight:bold; '>iterator</span> it_index <span style='color:#d2cd86; '>=</span> findInArrayRow<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>*</span><span style='color:#d2cd86; '>(</span>index_ptr<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>name<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> memory_array<span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                <span style='color:#e66170; font-weight:bold; '>if</span><span style='color:#d2cd86; '>(</span>it<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>isShare <span style='color:#d2cd86; '>=</span><span style='color:#d2cd86; '>=</span> <span style='color:#e66170; font-weight:bold; '>false</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>{</span>
-                    <span style='color:#e66170; font-weight:bold; '>if</span><span style='color:#d2cd86; '>(</span>it_index<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>isShare <span style='color:#d2cd86; '>=</span><span style='color:#d2cd86; '>=</span> <span style='color:#e66170; font-weight:bold; '>false</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>{</span>
-                        <span style='color:#9999a9; '>//tab: local</span>
-                        <span style='color:#9999a9; '>//index: local</span>
-                        code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>LOAD</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> it_index<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>num<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                        code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>SUB</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> it<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>num <span style='color:#d2cd86; '>-</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                        code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>ADD</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> it<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>num <span style='color:#d2cd86; '>-</span> <span style='color:#008c00; '>2</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                        code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>STORE</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> index<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                    <span style='color:#b060b0; '>}</span>
-                    <span style='color:#e66170; font-weight:bold; '>else</span><span style='color:#b060b0; '>{</span>
-                        <span style='color:#9999a9; '>//tab: local</span>
-                        <span style='color:#9999a9; '>//index: shared</span>
-                        code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>LOADI</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> it_index<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>num<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                        code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>SUB</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> it<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>num <span style='color:#d2cd86; '>-</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                        code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>ADD</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> it<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>num <span style='color:#d2cd86; '>-</span> <span style='color:#008c00; '>2</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                        code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>STORE</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> index<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                    <span style='color:#b060b0; '>}</span>
-                <span style='color:#b060b0; '>}</span>
-                <span style='color:#e66170; font-weight:bold; '>else</span><span style='color:#b060b0; '>{</span>
-                    <span style='color:#e66170; font-weight:bold; '>if</span><span style='color:#d2cd86; '>(</span>it_index<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>isShare <span style='color:#d2cd86; '>=</span><span style='color:#d2cd86; '>=</span> <span style='color:#e66170; font-weight:bold; '>false</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>{</span>
-                        <span style='color:#9999a9; '>//tab: shared</span>
-                        <span style='color:#9999a9; '>//index: local</span>
-                        code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>LOAD</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> it_index<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>num<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                        code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>SUBI</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> it<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>num <span style='color:#d2cd86; '>-</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                        code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>ADDI</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> it<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>num<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                        code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>STORE</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> index<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                    <span style='color:#b060b0; '>}</span>
-                    <span style='color:#e66170; font-weight:bold; '>else</span><span style='color:#b060b0; '>{</span>
-                        <span style='color:#9999a9; '>//tab: shared</span>
-                        <span style='color:#9999a9; '>//index: shared</span>
-                        code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>LOADI</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> it_index<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>num<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                        code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>SUBI</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> it<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>num <span style='color:#d2cd86; '>-</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                        code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>ADDI</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> it<span style='color:#d2cd86; '>-</span><span style='color:#d2cd86; '>></span>num<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                        code<span style='color:#d2cd86; '>.</span>push_back<span style='color:#d2cd86; '>(</span>CodeRow<span style='color:#d2cd86; '>(</span>setIterator<span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>,</span> curr_proc<span style='color:#d2cd86; '>,</span> <span style='color:#02d045; '>"</span><span style='color:#00c4c4; '>STORE</span><span style='color:#02d045; '>"</span><span style='color:#d2cd86; '>,</span> index<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-                    <span style='color:#b060b0; '>}</span>
-                <span style='color:#b060b0; '>}</span>
-            <span style='color:#b060b0; '>}</span>
-        <span style='color:#b060b0; '>}</span>
-    <span style='color:#b060b0; '>}</span>
+                        <code class="language-c">
+    void CodeGenerator::setRegisterAdress(std::vector&lt;ArrayRow&gt;::iterator it, const IdentifierNode* ptr, long long index, std::string curr_proc, MemoryArray* memory_array) {
+        if(it-&gt;isArray == false){
+            if(it-&gt;isShare == false){
+                code.push_back(CodeRow(setIterator(), curr_proc, "SET", it-&gt;num));
+                code.push_back(CodeRow(setIterator(), curr_proc, "STORE", index));
+            }
+            else{
+                code.push_back(CodeRow(setIterator(), curr_proc, "LOAD", it-&gt;num));
+                code.push_back(CodeRow(setIterator(), curr_proc, "STORE", index));
+            }
+        }
+        else{
+            if(ptr-&gt;index-&gt;type() == "ValueNode"){
+                const ValueNode* index_ptr = dynamic_cast&lt;const ValueNode*&gt;(ptr-&gt;index);
+                if(it-&gt;isShare == false){
+                    code.push_back(CodeRow(setIterator(), curr_proc, "SET", index_ptr-&gt;value));
+                    code.push_back(CodeRow(setIterator(), curr_proc, "SUB", it-&gt;num - 1));
+                    code.push_back(CodeRow(setIterator(), curr_proc, "ADD", it-&gt;num - 2));
+                    code.push_back(CodeRow(setIterator(), curr_proc, "STORE", index));
+                }
+                else{
+                    code.push_back(CodeRow(setIterator(), curr_proc, "SET", index_ptr-&gt;value));
+                    code.push_back(CodeRow(setIterator(), curr_proc, "SUBI", it-&gt;num - 1));
+                    code.push_back(CodeRow(setIterator(), curr_proc, "ADDI", it-&gt;num));
+                    code.push_back(CodeRow(setIterator(), curr_proc, "STORE", index));
+                }
+            }
+            else{
+                const IdentifierNode* index_ptr = dynamic_cast&lt;const IdentifierNode*&gt;(ptr-&gt;index);
+                std::vector&lt;ArrayRow&gt;::iterator it_index = findInArrayRow(*(index_ptr-&gt;name), curr_proc, memory_array);
+                if(it-&gt;isShare == false){
+                    if(it_index-&gt;isShare == false){
+                        //tab: local
+                        //index: local
+                        code.push_back(CodeRow(setIterator(), curr_proc, "LOAD", it_index-&gt;num));
+                        code.push_back(CodeRow(setIterator(), curr_proc, "SUB", it-&gt;num - 1));
+                        code.push_back(CodeRow(setIterator(), curr_proc, "ADD", it-&gt;num - 2));
+                        code.push_back(CodeRow(setIterator(), curr_proc, "STORE", index));
+                    }
+                    else{
+                        //tab: local
+                        //index: shared
+                        code.push_back(CodeRow(setIterator(), curr_proc, "LOADI", it_index-&gt;num));
+                        code.push_back(CodeRow(setIterator(), curr_proc, "SUB", it-&gt;num - 1));
+                        code.push_back(CodeRow(setIterator(), curr_proc, "ADD", it-&gt;num - 2));
+                        code.push_back(CodeRow(setIterator(), curr_proc, "STORE", index));
+                    }
+                }
+                else{
+                    if(it_index-&gt;isShare == false){
+                        //tab: shared
+                        //index: local
+                        code.push_back(CodeRow(setIterator(), curr_proc, "LOAD", it_index-&gt;num));
+                        code.push_back(CodeRow(setIterator(), curr_proc, "SUBI", it-&gt;num - 1));
+                        code.push_back(CodeRow(setIterator(), curr_proc, "ADDI", it-&gt;num));
+                        code.push_back(CodeRow(setIterator(), curr_proc, "STORE", index));
+                    }
+                    else{
+                        //tab: shared
+                        //index: shared
+                        code.push_back(CodeRow(setIterator(), curr_proc, "LOADI", it_index-&gt;num));
+                        code.push_back(CodeRow(setIterator(), curr_proc, "SUBI", it-&gt;num - 1));
+                        code.push_back(CodeRow(setIterator(), curr_proc, "ADDI", it-&gt;num));
+                        code.push_back(CodeRow(setIterator(), curr_proc, "STORE", index));
+                    }
+                }
+            }
+        }
+    }
                         </code>
                     </pre>
+                </div>
                 </div>
 
                 <a href="https://github.com/xywa5000" class="btn github" target="_blank">Cały projekt w repozytorium na GitHubie</a>
@@ -283,6 +286,7 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="prism.js"></script>
 
 </body>
 </html>

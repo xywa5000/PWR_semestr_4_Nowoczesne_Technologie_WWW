@@ -6,6 +6,7 @@
     <title>Krzysztof Dobrucki - Matematyka</title>
     <link href='https://fonts.googleapis.com/css?family=Raleway' rel='stylesheet'>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="prism.css">
 </head>
 <body>
 
@@ -91,78 +92,78 @@
                 <div id="code-source" class="content">
                     <div class="content-side">
                     <pre class="code-block">
-                        <code>
-    <span style='color:#9999a9; '>// Funkcja pomocnicza dla testu Millera-Rabina</span>
-    <span style='color:#9999a9; '>// Sprawdza czy dany świadek może potwierdzić, że liczba nie jest pierwsza</span>
-    <span style='color:#e66170; font-weight:bold; '>bool</span> millerTestHelper<span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>long</span> <span style='color:#e66170; font-weight:bold; '>long</span> d<span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>long</span> <span style='color:#e66170; font-weight:bold; '>long</span> n<span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
-        <span style='color:#9999a9; '>// Wybierz losowe a w przedziale [2, n-2]</span>
-        <span style='color:#e66170; font-weight:bold; '>long</span> <span style='color:#e66170; font-weight:bold; '>long</span> a <span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>2</span> <span style='color:#d2cd86; '>+</span> <span style='color:#e66170; font-weight:bold; '>rand</span><span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>%</span> <span style='color:#d2cd86; '>(</span>n <span style='color:#d2cd86; '>-</span> <span style='color:#008c00; '>4</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
+                        <code class="language-c">
+    // Funkcja pomocnicza dla testu Millera-Rabina
+    // Sprawdza czy dany świadek może potwierdzić, że liczba nie jest pierwsza to jest bardzo dluga linijka zobaczymy jak sie zachowa na stonie ala ma kota a basia ma psa abcdefg
+    bool millerTestHelper(long long d, long long n) {
+        // Wybierz losowe a w przedziale [2, n-2]
+        long long a = 2 + rand() % (n - 4);
     
-        <span style='color:#9999a9; '>// Oblicz a^d % n</span>
-        <span style='color:#e66170; font-weight:bold; '>long</span> <span style='color:#e66170; font-weight:bold; '>long</span> x <span style='color:#d2cd86; '>=</span> power<span style='color:#d2cd86; '>(</span>a<span style='color:#d2cd86; '>,</span> d<span style='color:#d2cd86; '>,</span> n<span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
+        // Oblicz a^d % n
+        long long x = power(a, d, n);
     
-        <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span>x <span style='color:#d2cd86; '>=</span><span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>1</span> <span style='color:#d2cd86; '>|</span><span style='color:#d2cd86; '>|</span> x <span style='color:#d2cd86; '>=</span><span style='color:#d2cd86; '>=</span> n <span style='color:#d2cd86; '>-</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span>
-            <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#e66170; font-weight:bold; '>true</span><span style='color:#b060b0; '>;</span>
+        if (x == 1 || x == n - 1)
+            return true;
     
-        <span style='color:#9999a9; '>// Powtarzaj przez r-1 razy</span>
-        <span style='color:#e66170; font-weight:bold; '>while</span> <span style='color:#d2cd86; '>(</span>d <span style='color:#d2cd86; '>!</span><span style='color:#d2cd86; '>=</span> n <span style='color:#d2cd86; '>-</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
-            x <span style='color:#d2cd86; '>=</span> <span style='color:#d2cd86; '>(</span>x <span style='color:#d2cd86; '>*</span> x<span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>%</span> n<span style='color:#b060b0; '>;</span>
-            d <span style='color:#d2cd86; '>*</span><span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>2</span><span style='color:#b060b0; '>;</span>
+        // Powtarzaj przez r-1 razy
+        while (d != n - 1) {
+            x = (x * x) % n;
+            d *= 2;
     
-            <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span>x <span style='color:#d2cd86; '>=</span><span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span> <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#e66170; font-weight:bold; '>false</span><span style='color:#b060b0; '>;</span>
-            <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span>x <span style='color:#d2cd86; '>=</span><span style='color:#d2cd86; '>=</span> n <span style='color:#d2cd86; '>-</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span> <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#e66170; font-weight:bold; '>true</span><span style='color:#b060b0; '>;</span>
-        <span style='color:#b060b0; '>}</span>
+            if (x == 1) return false;
+            if (x == n - 1) return true;
+        }
     
-        <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#e66170; font-weight:bold; '>false</span><span style='color:#b060b0; '>;</span>
-    <span style='color:#b060b0; '>}</span>
+        return false;
+    }
     
-    <span style='color:#9999a9; '>// Główna funkcja testu Millera-Rabina</span>
-    <span style='color:#e66170; font-weight:bold; '>bool</span> millerTest<span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>long</span> <span style='color:#e66170; font-weight:bold; '>long</span> n<span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>int</span> k<span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
-        <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span>n <span style='color:#d2cd86; '>&lt;</span><span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>1</span> <span style='color:#d2cd86; '>|</span><span style='color:#d2cd86; '>|</span> n <span style='color:#d2cd86; '>=</span><span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>4</span><span style='color:#d2cd86; '>)</span> <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#e66170; font-weight:bold; '>false</span><span style='color:#b060b0; '>;</span>
-        <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span>n <span style='color:#d2cd86; '>&lt;</span><span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>3</span><span style='color:#d2cd86; '>)</span> <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#e66170; font-weight:bold; '>true</span><span style='color:#b060b0; '>;</span>
+    // Główna funkcja testu Millera-Rabina
+    bool millerTest(long long n, int k) {
+        if (n &lt;= 1 || n == 4) return false;
+        if (n &lt;= 3) return true;
     
-        <span style='color:#9999a9; '>// Znajdź d tak, że n-1 = d * 2^r</span>
-        <span style='color:#e66170; font-weight:bold; '>long</span> <span style='color:#e66170; font-weight:bold; '>long</span> d <span style='color:#d2cd86; '>=</span> n <span style='color:#d2cd86; '>-</span> <span style='color:#008c00; '>1</span><span style='color:#b060b0; '>;</span>
-        <span style='color:#e66170; font-weight:bold; '>while</span> <span style='color:#d2cd86; '>(</span>d <span style='color:#d2cd86; '>%</span> <span style='color:#008c00; '>2</span> <span style='color:#d2cd86; '>=</span><span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>0</span><span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
-            d <span style='color:#d2cd86; '>/</span><span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>2</span><span style='color:#b060b0; '>;</span>
-        <span style='color:#b060b0; '>}</span>
+        // Znajdź d tak, że n-1 = d * 2^r
+        long long d = n - 1;
+        while (d % 2 == 0) {
+            d /= 2;
+        }
     
-        <span style='color:#9999a9; '>// Wykonaj test Millera-Rabina k razy</span>
-        <span style='color:#e66170; font-weight:bold; '>for</span> <span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>int</span> i <span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>0</span><span style='color:#b060b0; '>;</span> i <span style='color:#d2cd86; '>&lt;</span> k<span style='color:#b060b0; '>;</span> i<span style='color:#d2cd86; '>+</span><span style='color:#d2cd86; '>+</span><span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
-            <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>!</span>millerTestHelper<span style='color:#d2cd86; '>(</span>d<span style='color:#d2cd86; '>,</span> n<span style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>)</span>
-                <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#e66170; font-weight:bold; '>false</span><span style='color:#b060b0; '>;</span>
-        <span style='color:#b060b0; '>}</span>
+        // Wykonaj test Millera-Rabina k razy
+        for (int i = 0; i &lt; k; i++) {
+            if (!millerTestHelper(d, n))
+                return false;
+        }
     
-        <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#e66170; font-weight:bold; '>true</span><span style='color:#b060b0; '>;</span>
-    <span style='color:#b060b0; '>}</span>                    
+        return true;
+    }
                         </code>
                     </pre>
                     <pre class="code-block">
-                        <code>
-    <span style='color:#e66170; font-weight:bold; '>int</span> power<span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>int</span> a<span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>int</span> n<span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>int</span> p<span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
-        <span style='color:#e66170; font-weight:bold; '>int</span> res <span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>1</span><span style='color:#b060b0; '>;</span>
-        a <span style='color:#d2cd86; '>=</span> a <span style='color:#d2cd86; '>%</span> p<span style='color:#b060b0; '>;</span>
-        <span style='color:#e66170; font-weight:bold; '>while</span> <span style='color:#d2cd86; '>(</span>n <span style='color:#d2cd86; '>></span> <span style='color:#008c00; '>0</span><span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
-            <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span>n <span style='color:#d2cd86; '>&amp;</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span>
-                res <span style='color:#d2cd86; '>=</span> <span style='color:#d2cd86; '>(</span>res <span style='color:#d2cd86; '>*</span> a<span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>%</span> p<span style='color:#b060b0; '>;</span>
-            n <span style='color:#d2cd86; '>=</span> n <span style='color:#d2cd86; '>></span><span style='color:#d2cd86; '>></span> <span style='color:#008c00; '>1</span><span style='color:#b060b0; '>;</span>
-            a <span style='color:#d2cd86; '>=</span> <span style='color:#d2cd86; '>(</span>a <span style='color:#d2cd86; '>*</span> a<span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>%</span> p<span style='color:#b060b0; '>;</span>
-        <span style='color:#b060b0; '>}</span>
-        <span style='color:#e66170; font-weight:bold; '>return</span> res<span style='color:#b060b0; '>;</span>
-    <span style='color:#b060b0; '>}</span>
+                        <code class="language-c">
+    int power(int a, int n, int p) {
+        int res = 1;
+        a = a % p;
+        while (n &gt; 0) {
+            if (n &amp; 1)
+                res = (res * a) % p;
+            n = n &gt;&gt; 1;
+            a = (a * a) % p;
+        }
+        return res;
+    }
     
-    <span style='color:#9999a9; '>// Główna funkcja testu Fermata</span>
-    <span style='color:#e66170; font-weight:bold; '>bool</span> fermatTest<span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>int</span> p<span style='color:#d2cd86; '>,</span> <span style='color:#e66170; font-weight:bold; '>int</span> iterations <span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>5</span><span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
-        <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span>p <span style='color:#d2cd86; '>&lt;</span><span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span> <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#e66170; font-weight:bold; '>false</span><span style='color:#b060b0; '>;</span>
-        <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span>p <span style='color:#d2cd86; '>=</span><span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>2</span><span style='color:#d2cd86; '>)</span> <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#e66170; font-weight:bold; '>true</span><span style='color:#b060b0; '>;</span>
+    // Główna funkcja testu Fermata
+    bool fermatTest(int p, int iterations = 5) {
+        if (p &lt;= 1) return false;
+        if (p == 2) return true;
     
-        <span style='color:#e66170; font-weight:bold; '>for</span> <span style='color:#d2cd86; '>(</span><span style='color:#e66170; font-weight:bold; '>int</span> i <span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>0</span><span style='color:#b060b0; '>;</span> i <span style='color:#d2cd86; '>&lt;</span> iterations<span style='color:#b060b0; '>;</span> i<span style='color:#d2cd86; '>+</span><span style='color:#d2cd86; '>+</span><span style='color:#d2cd86; '>)</span> <span style='color:#b060b0; '>{</span>
-            <span style='color:#e66170; font-weight:bold; '>int</span> a <span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>2</span> <span style='color:#d2cd86; '>+</span> <span style='color:#e66170; font-weight:bold; '>rand</span><span style='color:#d2cd86; '>(</span><span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>%</span> <span style='color:#d2cd86; '>(</span>p <span style='color:#d2cd86; '>-</span> <span style='color:#008c00; '>3</span><span style='color:#d2cd86; '>)</span><span style='color:#b060b0; '>;</span>
-            <span style='color:#e66170; font-weight:bold; '>if</span> <span style='color:#d2cd86; '>(</span>power<span style='color:#d2cd86; '>(</span>a<span style='color:#d2cd86; '>,</span> p <span style='color:#d2cd86; '>-</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>,</span> p<span style='color:#d2cd86; '>)</span> <span style='color:#d2cd86; '>!</span><span style='color:#d2cd86; '>=</span> <span style='color:#008c00; '>1</span><span style='color:#d2cd86; '>)</span>
-                <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#e66170; font-weight:bold; '>false</span><span style='color:#b060b0; '>;</span>
-        <span style='color:#b060b0; '>}</span>
-        <span style='color:#e66170; font-weight:bold; '>return</span> <span style='color:#e66170; font-weight:bold; '>true</span><span style='color:#b060b0; '>;</span>
-    <span style='color:#b060b0; '>}</span>
+        for (int i = 0; i &lt; iterations; i++) {
+            int a = 2 + rand() % (p - 3);
+            if (power(a, p - 1, p) != 1)
+                return false;
+        }
+        return true;
+    }
                         </code>
                     </pre>
                     </div>
@@ -176,6 +177,7 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="prism.js"></script>
 
 </body>
 </html>
