@@ -1,21 +1,33 @@
 from pydantic import BaseModel, validator
-from typing import Optional
+from typing import Optional, Literal
+from enum import Enum
 
-allowed_categories = {
-    "action", "comedy", "criminal", "family",
-    "horror", "romantic", "sci-fi", "thriller"
-}
+allowed_categories = [
+    "action", "comedy", "criminal", "family", "horror", "romantic", "sci-fi", "thriller"
+]
 
 class UserCreate(BaseModel):
     username: str
-    email: str
+    password: str
+    role: Optional[Literal["user", "admin"]] = "user"  # domyślnie zwykły user
 
-class UserOut(UserCreate):
+class UserOut(BaseModel):
     id: int
+    username: str
+    role: str
+
     class Config:
         orm_mode = True
 
-class MovieCreate(BaseModel):
+class Token(BaseModel):
+    access_token: str
+    token_type: str
+
+class TokenData(BaseModel):
+    username: str | None = None
+
+
+class MovieBase(BaseModel):
     title: str
     description: str
     release_year: int
@@ -24,21 +36,28 @@ class MovieCreate(BaseModel):
     @validator("category")
     def validate_category(cls, v):
         if v not in allowed_categories:
-            raise ValueError(f"Invalid category. Choose from: {', '.join(allowed_categories)}")
+            raise ValueError(f"Invalid category. Must be one of: {', '.join(allowed_categories)}")
         return v
 
-class MovieOut(MovieCreate):
+class MovieCreate(MovieBase):
+    pass
+
+class Movie(MovieBase):
     id: int
     class Config:
         orm_mode = True
 
-class ReviewCreate(BaseModel):
+
+class ReviewBase(BaseModel):
     content: str
     rating: int
-    user_id: int
+
+class ReviewCreate(ReviewBase):
     movie_id: int
 
-class ReviewOut(ReviewCreate):
+class Review(ReviewBase):
     id: int
+    user_id: int
+    movie_id: int
     class Config:
         orm_mode = True

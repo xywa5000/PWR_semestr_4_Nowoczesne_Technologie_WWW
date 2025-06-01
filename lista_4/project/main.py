@@ -1,4 +1,5 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Depends
+from auth import get_current_user
 import models
 from database import engine
 from routers import users, movies, reviews

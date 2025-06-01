@@ -1,51 +1,56 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 from sqlalchemy import asc, desc
-from database import SessionLocal
-import models, schemas
+from typing import Optional, Literal
+import models, schemas, auth
+from database import get_db
 
-router = APIRouter(prefix="/movies", tags=["Movies"])
+router = APIRouter(prefix="/movies", tags=["Movies"], dependencies=[Depends(auth.get_current_user)])
 
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
-
-@router.post("/", response_model=schemas.MovieOut)
-def create_movie(movie: schemas.MovieCreate, db: Session = Depends(get_db)):
+@router.post("/", response_model=schemas.Movie)
+def create_movie(
+    movie: schemas.MovieCreate,
+    db: Session = Depends(get_db),
+    _: models.User = Depends(auth.get_current_admin)
+):
     db_movie = models.Movie(**movie.dict())
     db.add(db_movie)
     db.commit()
     db.refresh(db_movie)
     return db_movie
 
-@router.get("/", response_model=list[schemas.MovieOut])
-def get_movies(
-    category: str = Query(None),
-    sort: str = Query("asc", regex="^(asc|desc)$"),
+
+@router.get("/", response_model=list[schemas.Movie])
+def list_movies(
+    db: Session = Depends(get_db),
+    category: Optional[str] = Query(None),
+    sort_by: Optional[Literal["release_year", "category"]] = "release_year",
+    sort_order: Optional[Literal["asc", "desc"]] = "asc",
     skip: int = 0,
-    limit: int = 10,
-    db: Session = Depends(get_db)
+    limit: int = 100,
+    _: models.User = Depends(auth.get_current_user)  # każdy zalogowany użytkownik
 ):
     query = db.query(models.Movie)
-
+    
     if category:
-        if category not in schemas.allowed_categories:
-            raise HTTPException(status_code=400, detail="Invalid category.")
         query = query.filter(models.Movie.category == category)
+    
+    if sort_by:
+        order = asc(getattr(models.Movie, sort_by)) if sort_order == "asc" else desc(getattr(models.Movie, sort_by))
+        query = query.order_by(order)
+    
+    return query.offset(skip).limit(limit).all()
 
-    query = query.order_by(asc(models.Movie.release_year) if sort == "asc" else desc(models.Movie.release_year))
-    query = query.offset(skip).limit(limit)
-
-    return query.all()
 
 @router.delete("/{movie_id}")
-def delete_movie(movie_id: int, db: Session = Depends(get_db)):
-    movie = db.query(models.Movie).get(movie_id)
+def delete_movie(
+    movie_id: int,
+    db: Session = Depends(get_db),
+    _: models.User = Depends(auth.get_current_admin)
+):
+    movie = db.query(models.Movie).filter(models.Movie.id == movie_id).first()
     if not movie:
-        raise HTTPException(404, "Movie not found")
+        raise HTTPException(status_code=404, detail="Movie not found")
     db.delete(movie)
     db.commit()
-    return {"message": "Movie deleted"}
+    return {"detail": "Movie deleted"}
