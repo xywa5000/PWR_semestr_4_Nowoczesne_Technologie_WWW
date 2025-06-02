@@ -42,9 +42,9 @@ def list_movies(
     return query.offset(skip).limit(limit).all()
 
 
-@router.delete("/{movie_id}")
+@router.delete("/")
 def delete_movie(
-    movie_id: int,
+    movie_id: int = Query(...),
     db: Session = Depends(get_db),
     _: models.User = Depends(auth.get_current_admin)
 ):

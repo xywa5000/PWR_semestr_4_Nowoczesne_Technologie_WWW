@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy.orm import Session
 from database import get_db
 import models, schemas, auth
@@ -36,8 +36,8 @@ def list_users(db: Session = Depends(get_db), _: models.User = Depends(auth.get_
     return db.query(models.User).all()
 
 # Admin-only: delete any user
-@router.delete("/{user_id}")
-def delete_user(user_id: int, db: Session = Depends(get_db), _: models.User = Depends(auth.get_current_admin)):
+@router.delete("/")
+def delete_user(user_id: int = Query(...), db: Session = Depends(get_db), _: models.User = Depends(auth.get_current_admin)):
     user = db.query(models.User).filter(models.User.id == user_id).first()
     if not user:
         raise HTTPException(status_code=404, detail="User not found")

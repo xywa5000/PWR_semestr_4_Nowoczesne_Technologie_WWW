@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy.orm import Session
 import models, schemas, auth
 from database import get_db
@@ -30,9 +30,9 @@ def list_reviews(db: Session = Depends(get_db), _: models.User = Depends(auth.ge
 
 
 # Usuwanie recenzji – tylko autor albo admin
-@router.delete("/{review_id}")
+@router.delete("/")
 def delete_review(
-    review_id: int,
+    review_id: int = Query(...),
     db: Session = Depends(get_db),
     current_user: models.User = Depends(auth.get_current_user)
 ):
