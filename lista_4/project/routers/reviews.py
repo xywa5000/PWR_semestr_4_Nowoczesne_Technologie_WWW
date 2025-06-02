@@ -1,9 +1,11 @@
 from fastapi import APIRouter, Depends, HTTPException, status, Query
+from typing import Optional, Literal
 from sqlalchemy.orm import Session
+from sqlalchemy import asc, desc
 import models, schemas, auth
 from database import get_db
 
-router = APIRouter(prefix="/reviews", tags=["Reviews"], dependencies=[Depends(auth.get_current_user)])
+router = APIRouter(prefix="/reviews", tags=["Reviews"], dependencies=[])
 
 # Dodanie recenzji – każdy zalogowany użytkownik
 @router.post("/", response_model=schemas.Review)
@@ -22,11 +24,25 @@ def create_review(
     db.refresh(new_review)
     return new_review
 
-
-# Wyświetlanie wszystkich recenzji – wszyscy użytkownicy
+# Wyświetlanie wszystkich recenzji – każdy zalogowany użytkownik
 @router.get("/", response_model=list[schemas.Review])
-def list_reviews(db: Session = Depends(get_db), _: models.User = Depends(auth.get_current_user)):
-    return db.query(models.Review).all()
+def list_reviews(
+    db: Session = Depends(get_db),
+    movie_id: Optional[int] = Query(None),
+    sort_order: Optional[Literal["asc", "desc"]] = "desc",  # sortowanie od najlepszych domyślnie
+    skip: int = 0,
+    limit: int = 100,
+    _: models.User = Depends(auth.get_current_user)
+):
+    query = db.query(models.Review)
+    
+    if movie_id:
+        query = query.filter(models.Review.movie_id == movie_id)
+    
+    order = asc(models.Review.rating) if sort_order == "asc" else desc(models.Review.rating)
+    query = query.order_by(order)
+
+    return query.offset(skip).limit(limit).all()
 
 
 # Usuwanie recenzji – tylko autor albo admin

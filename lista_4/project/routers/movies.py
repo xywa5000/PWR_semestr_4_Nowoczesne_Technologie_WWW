@@ -1,11 +1,11 @@
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy.orm import Session
 from sqlalchemy import asc, desc
 from typing import Optional, Literal
 import models, schemas, auth
 from database import get_db
 
-router = APIRouter(prefix="/movies", tags=["Movies"], dependencies=[Depends(auth.get_current_user)])
+router = APIRouter(prefix="/movies", tags=["Movies"], dependencies=[])
 
 @router.post("/", response_model=schemas.Movie)
 def create_movie(
@@ -43,14 +43,14 @@ def list_movies(
 
 
 @router.delete("/")
-def delete_movie(
-    movie_id: int = Query(...),
-    db: Session = Depends(get_db),
-    _: models.User = Depends(auth.get_current_admin)
-):
+def delete_movie(movie_id: int = Query(...), db: Session = Depends(get_db), _: models.User = Depends(auth.get_current_admin)):
     movie = db.query(models.Movie).filter(models.Movie.id == movie_id).first()
     if not movie:
         raise HTTPException(status_code=404, detail="Movie not found")
+
+    # Usuń wszystkie recenzje tego filmu
+    db.query(models.Review).filter(models.Review.movie_id == movie_id).delete()
+
     db.delete(movie)
     db.commit()
-    return {"detail": "Movie deleted"}
+    return {"detail": "Movie and its reviews deleted"}
