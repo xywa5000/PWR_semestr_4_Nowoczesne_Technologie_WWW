@@ -18,6 +18,13 @@ def create_review(
     if not movie:
         raise HTTPException(status_code=404, detail="Movie not found")
 
+    existing_review = db.query(models.Review).filter(
+        models.Review.movie_id == review.movie_id,
+        models.Review.user_id == current_user.id
+    ).first()
+    if existing_review:
+        raise HTTPException(status_code=400, detail="You have already reviewed this movie")
+
     new_review = models.Review(**review.dict(), user_id=current_user.id)
     db.add(new_review)
     db.commit()

@@ -1,4 +1,4 @@
-from pydantic import BaseModel, validator
+from pydantic import BaseModel, Field, validator
 from typing import Optional, Literal
 from enum import Enum
 
@@ -50,7 +50,7 @@ class Movie(MovieBase):
 
 class ReviewBase(BaseModel):
     content: str
-    rating: int
+    rating: int = Field(..., ge=1, le=10)  # ocena od 1 do 10
 
 class ReviewCreate(ReviewBase):
     movie_id: int
