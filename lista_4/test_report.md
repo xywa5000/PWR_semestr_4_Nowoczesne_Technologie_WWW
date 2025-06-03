@@ -1,10 +1,18 @@
-Testy w formacie:
+# Raport
+
+## Format testów
 
 * **ID testu**
 * **Opis**
 * **Metoda HTTP i endpoint**
 * **Dane wejściowe**
 * **Oczekiwany wynik**
+
+## Uruchamianie
+
+```
+  pytest test_scenarios.py --tb=short -v --disable-warnings
+```
 
 ---
 
